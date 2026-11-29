@@ -6,7 +6,7 @@
 
 **Does:**
 
-- Runs the [personas](../audience/personas.md) that the brief names, using the `audience-panel` skill. Each persona does the same tasks:
+- Runs the [personas](../audience/personas.md) that the brief names. Each persona does the same tasks:
   1. find the piece;
   2. read it;
   3. explain the mechanism in their own words;

@@ -2,10 +2,10 @@
 
 ## Brief
 
-*Delivery Lead and Designer (Claude), 28 November 2026. Base: main after T-006. Mode: dual (Claude designs and reviews, Codex builds). The author accepted the design on 28 November 2026 ([PDR-010](../decisions/pdr-010-v4-acceptance-and-edition.md)), with the edition label, browser support and English note decided at the same time.*
+*Delivery Lead and Designer, 28 November 2026. Base: main after T-006. The author accepted the design on 28 November 2026 ([PDR-010](../decisions/pdr-010-v4-acceptance-and-edition.md)), with the edition label, browser support and English note decided at the same time.*
 
 - **Goal.** Phase 1's reader interface is live and then frozen (roadmap rule 4). A reader on a phone or a desktop gets a book-like page and a quiet interface: one serif column, a chapter opener, a next-chapter card, a bottom sheet for contents and text settings, one style for figures, code and tables, part openers, honest status labels, and a GitHub route for reporting a problem.
-- **Executor.** Developer (Codex).
+- **Executor.** Developer.
 - **Design of record.** [`docs/design/v4/reader-v4-design.html`](../design/v4/reader-v4-design.html). Open it in a browser. It has 39 frames with English reviewer captions, the layout and motion tables, and an acceptance table that matches the slices below. Values come from the Editorial Reader design system (author-private artifact), which since 28 November also documents the seven V4 components and the V4 sizes ([status](../design/v4-status.md#design-system-follow-up)). Its tokens are copied into the design file. Where this brief and the design file disagree, the design file wins; report the conflict in the Handoff.
 - **Inputs.**
   - [PRD](../product/volume-one-public-edition.md): R01–R16.
@@ -95,7 +95,7 @@ The earlier reader was strong on behaviour, edge cases, accessibility and tests.
 
 ### Extra layers
 
-- **Designer check (Claude)** on every slice: compare against the design file at the four widths, then Pass, Pass with follow-ups, or Fix and recheck.
+- **Designer check** on every slice: compare against the design file at the four widths, then Pass, Pass with follow-ups, or Fix and recheck.
 - **Audience panel** after slices 3 and 6, with personas P1, P2 and P4.
 - **PM stage check** after slice 8: walk the PRD journeys on the deployed preview. Device checks on a real iPhone and iPad before the final Pass: Songti SC on iOS, serif strokes in dark mode, the feel of the sheet, and text-spacing-trim and hanging-punctuation.
 - **Freeze.** After the final Pass, typography, colour and layout changes need a decision record approved by the author.

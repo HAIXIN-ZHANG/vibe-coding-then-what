@@ -10,10 +10,10 @@
 **Does:**
 
 - Implements the brief in the task's worktree. Checks the directory, branch, base commit and status before editing.
-- Follows the [content contract](../content-contract.md) and the `chapter-intake` skill when admitting manuscripts. Never bypasses source hashes or the allowlist.
+- Follows the [content contract](../content-contract.md) when admitting manuscripts. Never bypasses source hashes or the allowlist.
 - Runs the acceptance commands and records their real output, including anything not run.
 - After a Pass and the author's authorisation, opens the PR, waits for the required CI on the exact head, and squash-merges.
-- Uses the `release-check` skill for releases. Deployment needs its own authorisation.
+- Follows the [release runbook](../release.md) for releases. Deployment needs its own authorisation.
 
 **Does not:**
 

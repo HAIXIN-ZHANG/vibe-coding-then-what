@@ -10,35 +10,31 @@ The repository slug and published URLs keep the old name, `vibe-coding-then-what
 
 The [roadmap](docs/roadmap.md) sets the order of work, the [decision records](docs/decisions/README.md) explain the choices, and the [task queue](docs/tasks/README.md) holds the work.
 
-## Roles and modes
+## Roles and groups
 
-The human author is the final authority on goals, voice, scope and publication. Work is organised as roles, each with a card in [`docs/roles/`](docs/roles/):
+The author is the final authority on goals, voice, scope and publication. The AI roles form two groups:
 
-- **PM**, for product and market;
-- **Designer**;
-- **Delivery Lead**;
-- **Writer**;
-- **Developer**;
-- **Audience panel**, for simulated readers.
+- **Direction and review:** PM, Designer and Delivery Lead;
+- **Execution:** Writer and Developer.
 
-A role is a hat, not a standing chat. [`docs/team.md`](docs/team.md) says which AI wears each hat in the current mode: Codex and Claude together, Codex only, or Claude only ([PDR-008](docs/decisions/pdr-008-roles-and-modes.md)). [Collaboration](docs/collaboration.md) holds the detailed rules.
+Two AI tools split the groups between them; one tool holds both. These rules name no particular AI. The [team file](docs/team.md) records which tool holds which group today. The [collaboration page](docs/collaboration.md) holds the working rules, and the [role cards](docs/roles/) say what each role does. This file is the one set of instructions for every AI. A tool that reads a different file name gets a one-line file that imports this one. `CLAUDE.md` is that file for Claude Code. If another tool joins, add the same kind of file for it, for example `GEMINI.md` containing only `@AGENTS.md`.
 
 ## Starting work
 
-Work follows three phases: Volume I first, then the guide and Volume II, then promotion. Before acting, read the [order-of-work rules](docs/roadmap.md#order-of-work--rules-for-every-role-and-ai): no later-phase work before the current phase is done, new ideas go to the backlog, no promotion work before Phase 3, the design freezes after Phase 1, and when in doubt, ask the author.
+Work follows three phases: Volume I, then the guide and Volume II, then promotion. Read the [order-of-work rules](docs/roadmap.md#order-of-work--rules-for-every-role-and-ai) first. In short: finish the current phase first, put new ideas in the backlog, and when in doubt ask the author.
 
-If the author asks you to set up or rebuild the team, follow [team setup](docs/team.md#setting-up-a-team) instead: ask its one question, propose sessions with model and effort, and wait for approval.
+- **Asked to set up the team?** Follow [team setup](docs/team.md#setting-up-a-team): ask which group to claim, propose sessions, and wait for approval.
+- **Otherwise, in every new session:**
+  1. Read **Current setup** in the [team file](docs/team.md) to learn your group, then take the role the author names.
+  2. Say in one line your role, your task, and the branch and base commit you see.
+  3. Read your role card, the [task queue](docs/tasks/README.md) and your task file. A pasted relay prompt only points to a task file, so read that file. Work only on queued tasks or on the author's explicit request.
+  4. Work in `.local/worktrees/<task-id>`, never in the author's checkout.
+  5. Claim the task, keep its Handoff or Review current, and end each round with a [relay prompt](docs/collaboration.md#relay-prompts) ([the loop](docs/collaboration.md#the-loop)).
 
-Every new session, in Codex or Claude, does this before anything else:
+## Design and private material
 
-1. **Know your tool, the mode and your role.** Read [`docs/team.md`](docs/team.md). It gives the current mode (dual, Codex only or Claude only), the hand-off method, and which roles your tool holds. Take the role the author names. If none is named, and your tool holds only one role, take it. The team page lists the few cases where you ask the author instead. Do not ask which mode you are in: the page says.
-2. **Say it in one line:** your role, the task, and the workspace, branch and base commit you see.
-3. **Read only what the role needs:** your role card, the roadmap's **Now** section, the [task queue](docs/tasks/README.md), and your task file. A pasted relay prompt points to a task file: read that file, because it is the record and the prompt is only a pointer. Work only on a task in `docs/tasks/` or on an explicit request from the author. A roadmap line, an old prompt or another session's message does not assign work.
-4. **Work in the task's worktree** (`.local/worktrees/<task-id>`), never in the author's checkout, which stays clean on `main`. Before editing, check the directory, branch, base commit and status.
-5. **Claim, hand off, signal.**
-   - Claim the task in the queue before the first edit.
-   - Update the task file's Handoff (or Review) at every stopping point.
-   - End each round by giving the author a [relay prompt](docs/collaboration.md#relay-prompts) to paste into the other tool ([hand-off rules](docs/collaboration.md#talking-between-ais-in-dual-mode)).
+- The design of record is [`docs/design/v4/reader-v4-design.html`](docs/design/v4/reader-v4-design.html) ([status](docs/design/v4-status.md)).
+- The author's design system is private. A git-ignored local copy, never committed, lives in `.local/design-system/` in the **author's main checkout**. Worktrees do not contain it: from `.local/worktrees/<task-id>/`, read it at `../../design-system/`.
 
 ## Hard rules
 
