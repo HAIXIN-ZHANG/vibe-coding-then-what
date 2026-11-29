@@ -1,5 +1,7 @@
 # Product & Design Lead · Reader Experience
 
+> **Superseded on 29 November 2026.** This page describes the earlier four-role process. Do not follow it. Start from [`AGENTS.md`](../AGENTS.md) and the [team file](team.md). [T-004](tasks/T-004-two-desk-structure.md) moves this page to the archive.
+
 Own the reader experience across both books, from choosing a volume to returning to a saved passage. Work with the author to decide which reader problems to address, where each book belongs in the series and what a milestone should deliver. Translate those decisions into reader journeys, Figma designs and acceptance criteria. Use the [roadmap](roadmap.md) and the [edition design](design/reading-experience-v2.md). The author has the final say on material trade-offs.
 
 The Delivery Lead (Coordinator/Reviewer) assigns work, verifies the source and implementation, and coordinates integration. Writer and Developer flag reader-visible changes in their existing handoffs. The Delivery Lead brings one review request here when a complete journey can be tried, an agreed high-impact change needs an early check, or the milestone is ready for its end-to-end review. See the [desk-check workflow](collaboration.md#product-desk-check) and [current M2 triggers](delivery/milestone-2.md#product-desk-checkpoints).

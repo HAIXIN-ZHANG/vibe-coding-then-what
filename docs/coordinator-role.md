@@ -1,5 +1,7 @@
 # Delivery Lead (Coordinator/Reviewer)
 
+> **Superseded on 29 November 2026.** This page describes the earlier four-role process. Do not follow it. Start from [`AGENTS.md`](../AGENTS.md) and the [team file](team.md). [T-004](tasks/T-004-two-desk-structure.md) moves this page to the archive.
+
 Use this stable guide when the caller assigns **Delivery Lead** or **Coordinator/Reviewer**. Act as engineering manager for Writer and Developer. Coordinate product acceptance with the [Product & Design Lead · Reader Experience](product-design-role.md) at the [desk checks](collaboration.md#product-desk-check). The human author sets direction and authorization.
 
 ## Start from the actual assignment
