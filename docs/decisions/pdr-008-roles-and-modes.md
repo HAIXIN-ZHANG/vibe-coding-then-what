@@ -81,3 +81,14 @@ Decided by the author on 29 November 2026, so that the author relays stages inst
 - **Two levels of review.** The Tech Lead's first review does not replace acceptance. Work is accepted at [checkpoints](../collaboration.md#checkpoints). Some kinds of work must be accepted before they are merged. Other routine work may be merged after the first review, the author's go-ahead and green CI, and is accepted with its stage.
 - **Reports** are usually two to five pages, with a first page for the author.
 - **Models.** Start with a capable main model. If the author is not happy with a stage's results, use a larger model for that role in the next one. Where practical, the Tech Lead runs on a different model from the people it reviews.
+
+## Amendment · shared mailbox (29 November 2026)
+
+The author found the relayed messages too frequent, asked for one shared place, and agreed to this approach on 29 November 2026. This replaces "The author relays" above for everyday hand-offs. Relay prompts remain the fallback.
+
+- **How it works.** The groups exchange short pointers in a git-ignored local folder. Each group writes one file and reads the other's ([rules](../collaboration.md#shared-mailbox)). The queue, task files and pull requests stay the record. Both tools work on the same computer and in the same Git repository.
+- **Fewer interruptions.** Work is sent in batches, and reviewers list all findings at once. The author is contacted only at a checkpoint, when work is blocked, or for something only the author can decide or do.
+- **Approval does not change.** Nothing written in the mailbox is the author's approval. The author gives it directly to the session that will act.
+- **Alternatives.** Pasting every message was the cause of the problem. GitHub comments are public, and one tool has no command-line access to them. Scheduled checks would run without the author, but would use up the tools' allowance, so they are not set up.
+- **Limits.** The mailbox sends no alerts, so the author still prompts each group. It works only while both tools can reach the same folder. It is not backed up or versioned, which is why it holds only pointers.
+- **Review this** if entries are missed, if the two groups no longer share a computer, or if the author still has to pass on routine messages.

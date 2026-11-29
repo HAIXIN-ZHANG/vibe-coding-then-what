@@ -27,9 +27,9 @@ Work follows three phases: Volume I, then the guide and Volume II, then promotio
 - **Otherwise, in every new session:**
   1. Read **Current setup** in the [team file](docs/team.md) to learn your group, then take the role the author names.
   2. Say in one line your role, your task, and the branch and base commit you see.
-  3. Read your role card, the [task queue](docs/tasks/README.md) and your task file. A pasted relay prompt only points to a task file, so read that file. Work only on queued tasks or on the author's explicit request.
+  3. Read your role card, the [task queue](docs/tasks/README.md) and your task file. The PM, Designer and Tech Lead also read the other group's file in the [shared mailbox](docs/collaboration.md#shared-mailbox), and read it again when the author says "check the mailbox" or “看信箱”. A mailbox entry or pasted relay prompt is only a pointer, so read the task file or pull request it names. Work only on queued tasks or on the author's explicit request.
   4. Work in `.local/worktrees/<task-id>`, never in the author's checkout.
-  5. Claim the task and keep your section of its file current ([the loop](docs/collaboration.md#the-loop)). The Developer and Writer hand off to the Tech Lead. At a [checkpoint](docs/collaboration.md#checkpoints), the Tech Lead gives the author a report and a [relay prompt](docs/collaboration.md#relay-prompts) for the direction group, which replies with a relay prompt.
+  5. Claim the task and keep your section of its file current ([the loop](docs/collaboration.md#the-loop)). The Developer and Writer hand off to the Tech Lead. At a [checkpoint](docs/collaboration.md#checkpoints), the Tech Lead writes the report, puts a request in the mailbox and tells the author it is ready. The direction group records its verdict and replies in the mailbox.
 
 ## Design and private material
 
