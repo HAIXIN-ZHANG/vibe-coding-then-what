@@ -2,10 +2,10 @@
 
 ## Brief
 
-*Delivery Lead (Claude), 28 November 2026. Base: main after T-007. Mode: dual (Codex drafts as Writer, Claude reviews, the author does the voice pass).*
+*Delivery Lead, 28 November 2026; order updated 29 November. Base: main. Writing does not wait for T-007. Only step 7, admission to the site, does.*
 
 - **Goal.** The five flagship pieces and Part 8 meet the [PRD content standard](../product/volume-one-public-edition.md#content-standard-for-revised-pieces). Each is admitted to the site with its status set to `revised`. A reader can explain each piece's mechanism in their own words and check one claim from it.
-- **Executor.** Writer (Codex).
+- **Executor.** Writer.
 - **Inputs.**
   - The [per-chapter plans](../../book/planning/phase-one-chapter-plans.md): what each piece keeps, deepens or moves, its figures, the changed condition, its joins, the target length and what to verify.
   - The [revision plan](../../book/planning/volume-one-revision-plan.md) and [scene-led direction](../../book/planning/samples/zh/scene-led-technical-writing-20261127.md).
@@ -15,12 +15,12 @@
 
 ### Rounds
 
-Work one piece per round, in the order of the plans' [order of work](../../book/planning/phase-one-chapter-plans.md#order-of-work):
+Work one piece per round, in this order. F4 and F5 come first because their r1 reviews are already in the [Review](#review) section. This replaces the order in the chapter plans.
 
-1. F1.
-2. F2.
-3. F4 (review of the existing r1, then a revision).
-4. F5 (review of the existing r1 against the T-012 desk trace, then a revision).
+1. F4: revise r1 from its review.
+2. F5: revise r1 from its review.
+3. F1.
+4. F2.
 5. Part 8: 43, then 44 and 46 together, then 45, F3 (47) and 48, then a join pass over 49 and 50.
 
 Each round has these steps:

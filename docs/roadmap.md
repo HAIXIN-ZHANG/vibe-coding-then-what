@@ -31,13 +31,13 @@ The author, 28 November 2026: the product comes first, and its packaging, includ
 4. **The design freezes when Phase 1 ends.** After that, a major change to typography, colour or layout needs a decision record that the author approves.
 5. **If it is unclear which phase something belongs to, ask the author.**
 
-## Now · while Codex is unavailable
+## Now
 
-Codex has no quota, so every Writer and Developer task waits in the [queue](tasks/README.md). Claude holds the PM, Designer and Delivery Lead roles ([team](team.md)) and prepares Phase 1 without making large changes itself:
+Phase 1 moves into execution. The author sets up the execution group ([team setup](team.md#setting-up-a-team)). The Developer starts with [T-014](tasks/T-014-figma-bridge.md), and the Writer with the F4 and F5 revisions in [T-011](tasks/T-011-volume-one-flagship-revision.md). The [queue](tasks/README.md) holds the rest. Prepared so far:
 
 - **Per-chapter revision plans** for the five flagship pieces and for Part 8: done on 28 November ([plans](../book/planning/phase-one-chapter-plans.md), [T-011](tasks/T-011-volume-one-flagship-revision.md)). The PostgreSQL example was desk-traced instead of run ([T-012](tasks/T-012-postgresql-example.md)) and the reader trial is [T-013](audience/reader-trial-plan.md).
-- **Audience-panel rehearsals.**
-- **Figma, without a paid plan:** when Codex returns it first builds [T-014](tasks/T-014-figma-bridge.md), a start-once plugin. Claude then draws the V4 design into the author's Figma draft with it. The repository design file stays the design of record.
+- **Audience-panel rehearsals:** not started; optional before each revision.
+- **Figma, without a paid plan:** [T-014](tasks/T-014-figma-bridge.md) builds a start-once plugin. The Designer then draws the V4 design into the author's Figma draft with it. The repository design file stays the design of record.
 - **The V4 reader design:** done on 28 November. The [design of record](design/v4/reader-v4-design.html) covers every Phase 1 screen, and the [T-010 brief](tasks/T-010-v4-reader.md) splits it into eight slices. The author accepted it on 28 November ([PDR-010](decisions/pdr-010-v4-acceptance-and-edition.md)), together with the edition label, supported browsers and English adaptation note.
 
 ## Phase 1 · Volume I v1: the book settles and the design stops changing
@@ -122,7 +122,7 @@ Visits measure access, not reading or understanding.
 
 ## Waiting on the author
 
-- When Codex has quota again, set up its team: delete the old Codex sessions and follow [team setup](team.md#setting-up-a-team). Hand-offs are relayed by the author; the Codex plugin for Claude Code is optional.
+- Delete the old execution sessions and set up the new ones ([team setup](team.md#setting-up-a-team)).
 - Decide when to run the [reader trial](audience/reader-trial-plan.md) with three to five readers, after T-011.
 - Check the V4 reader on a real iPhone and iPad as slices land.
 - Promotion as a whole, later and on its own time: channels, platforms and measurement are to be decided.

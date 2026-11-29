@@ -6,7 +6,7 @@
 
 **Goal.** Only the new process remains visible: `AGENTS.md`, the [team file](../team.md), [collaboration](../collaboration.md), the [role cards](../roles/) and the [task queue](README.md). Old four-role documents are archived, and no current page uses the old role names.
 
-**Already done (29 November).** The new `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, collaboration page and team file are in place. The old `AGENTS.md` and collaboration page are archived. The old board and the four old role guides carry a "superseded" banner.
+**Already done (29 November).** The new `AGENTS.md` (the single instruction file; `CLAUDE.md` only imports it), collaboration page and team file are in place. The old `AGENTS.md` and collaboration page are archived. The old board and the four old role guides carry a "superseded" banner.
 
 **Steps.**
 

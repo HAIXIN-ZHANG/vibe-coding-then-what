@@ -2,15 +2,15 @@
 
 ## Brief
 
-*Delivery Lead (Claude), 28 November 2026. Base: main. Mode: dual. Codex builds the plugin and Claude reviews it. **First in the queue (author, 28 November): Codex starts here.***
+*Delivery Lead, 28 November 2026; updated 29 November. Base: main. **First in the queue (author, 28 November).***
 
-- **Goal.** The author starts one plugin in Figma's desktop app once per session. After that, Claude or Codex can draw and redraw designs in the author's own Figma draft with no further clicks, and check each result from exported images and a measurement report. This replaces the paid Figma MCP write path, which the author's free Starter plan with a View seat cannot use ([v4 status](../design/v4-status.md)).
-- **Executor.** Developer (Codex). **Reviewer.** Delivery Lead and Designer (Claude).
+- **Goal.** The author starts one plugin in Figma's desktop app once per session. After that, either group's AI can draw and redraw designs in the author's own Figma draft with no further clicks, and check each result from exported images and a measurement report. This replaces the paid Figma MCP write path, which the author's free Starter plan with a View seat cannot use ([v4 status](../design/v4-status.md)).
+- **Executor.** Developer. **Reviewer.** Delivery Lead and Designer.
 
 ### How it works
 
 ```text
-Claude or Codex ── writes ──▶ description file (JSON)
+Any AI session ── writes ──▶ description file (JSON)
                                       │
 local receiver (Node, 127.0.0.1 only) ◀── polls every few seconds ── Figma plugin (open in the desktop app)
         ▲                                                              │ draws with the Figma Plugin API
@@ -36,7 +36,7 @@ local receiver (Node, 127.0.0.1 only) ◀── polls every few seconds ── F
      - components and instances.
    - Every colour, size and type value can refer to a design variable by name instead of a literal.
    - Each draw replaces the nodes it created last time under a named page and frame, and never touches other nodes in the file.
-4. **Variables.** From the design system's `tokens.json`, create one Figma variable collection for colour, with the eight themes as modes, plus collections for spacing, radius and size. Represent the three accents so that switching accent re-points the accent aliases, matching the design system's README.
+4. **Variables.** From the design system's `tokens.json`, create Figma variable collections for colour, spacing, radius and size. Figma's plan page does not list variable modes for the free Starter plan, so do not rely on several modes. First test whether a second mode can be created, and report the result. If it can, use the eight themes as modes. If it cannot, keep one colour mode and let the description name the theme: the plugin updates that mode's values, and every bound node recolours. Represent the three accents so that switching accent re-points the accent aliases, matching the design system's README.
 5. **Report.** After each draw, export every top-level frame as PNG at 1× and 2×. Write a JSON report that lists, for every node:
    - its name, type, position and size;
    - its fill and stroke, and whether each is bound to a variable;
@@ -60,7 +60,7 @@ The plugin, the receiver and the schema are generic and go in the public reposit
    - one imported SVG;
    - one placed image with editable text on top.
 4. Write `tools/figma-bridge/README.md`. It covers how to import the plugin, how to start the receiver (`node tools/figma-bridge/receiver.mjs`), how to paste the token, how to stop, and what the plugin can and cannot touch.
-5. Run the smoke test with the author (see Acceptance). The author starts the plugin. Codex does not operate the author's Figma.
+5. Run the smoke test with the author (see Acceptance). The author starts the plugin. The Developer does not operate the author's Figma.
 
 ### Must not change
 
@@ -73,7 +73,7 @@ The plugin, the receiver and the schema are generic and go in the public reposit
 ### Acceptance
 
 - **Start once, many draws.** The author runs the plugin once. Without restarting it, three successive descriptions (the smoke test, then two edits to it) are drawn, exported and reported. The receiver log shows each round.
-- **Fidelity.** In the smoke test, every colour is bound to a variable, switching the variable mode from White to Paper · dark recolours the frame, the SVG is an editable vector, and the image sits under editable text. The report's numbers match the description within 1 px.
+- **Fidelity.** In the smoke test, every colour is bound to a variable, switching the theme from White to Paper · dark recolours the frame, by mode or by updated values, the SVG is an editable vector, and the image sits under editable text. The report's numbers match the description within 1 px.
 - **Safety.**
   - Requests without the token are rejected; show the log line.
   - The receiver is not reachable from another machine on the network; show that it binds to `127.0.0.1`.
@@ -83,13 +83,13 @@ The plugin, the receiver and the schema are generic and go in the public reposit
 
 ### Review
 
-Claude reviews:
+The Delivery Lead and Designer review:
 
 - the code, especially the network surface;
 - the schema, checking it can express the V4 frames;
 - one round-trip run, comparing the PNGs and the report with the description.
 
-If it passes, Claude writes the V4 descriptions and draws the design into the author's draft, one section at a time.
+If it passes, the Designer writes the V4 descriptions and draws the design into the author's draft, one section at a time.
 
 ## Handoff
 

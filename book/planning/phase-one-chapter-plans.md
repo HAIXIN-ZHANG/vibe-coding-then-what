@@ -241,6 +241,8 @@ The pieces in order (manifest order 43–50), with a decision for each:
 
 ## Order of work
 
+> Updated 29 November 2026: F4 and F5 are revised first, and writing does not wait for T-007. [T-011](../../docs/tasks/T-011-volume-one-flagship-revision.md#rounds) holds the current order.
+
 1. **T-007 admits** the preface, the trimmed piece 50, the closing, the part openers and the map.
 2. **T-012:** done as a desk trace on 28 November. A container run is optional later.
 3. **F1, then F2.** The opening chapters set the voice for the rest.
