@@ -44,7 +44,7 @@ The execution group and its configuration are recorded in [Current setup](team.m
 
 **Work.**
 
-- **Close out the process work:** integrate the 27–28 November work, then T-002 and T-004.
+- **Close out the process work:** integrate the 27–28 November work, then T-002, T-004 and [T-015](tasks/T-015-consolidate-history.md). They fit in while Figma is being updated, after T-006. T-010 goes first once it is ready.
 - **Rename** to the new titles (T-006).
 - **Admit** the revised preface, the trimmed Part 8 chapter, the retitled closing, the part openers and the whole-book map (T-007).
 - **Revise the five flagship pieces** (T-011). The Writer's standard-sample r1 drafts are the starting point for the Part 2 and Part 4 pieces.
