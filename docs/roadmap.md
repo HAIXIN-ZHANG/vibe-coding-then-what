@@ -69,15 +69,17 @@ Codex has no quota, so every Writer and Developer task waits in the [queue](task
 ## Phase 2 · The guide and Volume II
 
 - **The guide,** in three stages (T-008 moves its material first). Stage 3 waits until the roles-and-modes workflow has run on real tasks.
-- **The Volume II serial**, in Volume I's reader.
+- **The Volume II serial**, published on this site in the same reader. The home page is the landing for all three works: a shelf of three covers, each leading to its own book home. The routes already exist, for example `/books/everyday-life/`.
 - **The remaining Volume I revision batches** as ongoing maintenance: Parts 6 and 7, then Part 3's permission chapter, then Parts 2, 4 and 5 ([revision plan](../book/planning/volume-one-revision-plan.md#revision-order-after-the-flagship-pieces)).
 - **A new A5 edition** once the revisions are stable. The 209-page edition stays available until then.
 
 ## Phase 3 · Promotion and expansion
 
+**Promotion is to be decided (author, 29 November 2026).** The product comes first. The author will set aside separate time to think promotion through once the books and the reader are in good shape. Until then the lists below are candidates, not plans, and no role proposes promotion work.
+
 - **English adaptations** of the flagship pieces and the guide, mainly for LinkedIn readers. The existing English preface and browser chapter stay.
 - **Presentation:** the author and works page, share and quote cards, and RSS.
-- **Outreach and measurement:** LinkedIn posts and presentation, the résumé update, Volume II distribution on Chinese platforms, and Umami measurement.
+- **Outreach and measurement (to be decided):** candidates include LinkedIn posts, the résumé update, sharing pieces on outside platforms to bring readers back to the site, and Umami measurement.
 - **Features designed in V4 but not yet built:** the Part 4 interactive figure, chapter transitions and the ⌘K palette. The 3D shelf is also refined.
 - **Later features and formats** ([PDR-009](decisions/pdr-009-reader-feature-triage.md)):
   - email subscription and email feedback;
@@ -123,5 +125,5 @@ Visits measure access, not reading or understanding.
 - When Codex has quota again, set up its team: delete the old Codex sessions and follow [team setup](team.md#setting-up-a-team). Hand-offs are relayed by the author; the Codex plugin for Claude Code is optional.
 - Decide when to run the [reader trial](audience/reader-trial-plan.md) with three to five readers, after T-011.
 - Check the V4 reader on a real iPhone and iPad as slices land.
-- Pick the Chinese platforms for Volume II, in Phase 3.
+- Promotion as a whole, later and on its own time: channels, platforms and measurement are to be decided.
 - Whether the three works need a shared series name at all, in Phase 3. The author dropped the "…Then What?" pattern on 28 November: each book is about something different, and the name should not be forced.
