@@ -5,7 +5,8 @@ Every session reads this page at startup. Its rules name no particular AI: Codex
 ## Current setup
 
 - **Direction and acceptance:** Claude, in one session.
-- **Execution:** Codex. The author recreated its sessions on 29 November. It needs a Tech Lead, a Developer and a Writer. The Tech Lead checks that all three exist and updates this line. First tasks: T-014 for the Developer and the F4 revision in T-011 for the Writer.
+- **Execution:** Codex. Three separate local sessions were confirmed active on 29 November 2026: the Tech Lead in the team-setup session, the reused **Developer · Reading Platform**, and the reused **Writer · Work and Life**. The author approved `gpt-6.2-sol` with High effort for the Developer and Writer; the Tech Lead keeps its current session configuration. T-014 step 1 and the T-011 F4 revision have been claimed on separate branches and are in progress. The Tech Lead coordinates assignments, progress, first review and rework directly with the two execution sessions.
+- **Earlier sessions:** the previous Delivery Lead and the earlier **beyond-the-frontend · Developer** and **beyond-the-frontend · Writer** sessions remain archived. The two reused sessions were restored from the archive. This setup deleted no conversations, files, branches or worktrees. Archival does not establish that all historical work has been settled; T-002 still owns that inventory. Private session identifiers stay outside the public repository.
 - **Hand-off:** the author relays short [relay prompts](collaboration.md#relay-prompts) between the tools.
 
 ## Two groups
