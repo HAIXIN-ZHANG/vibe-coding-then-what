@@ -25,7 +25,7 @@ Lengths count Chinese characters only (CJK ideographs), excluding code, tables a
 - **Hedging is spent where the uncertainty really is.** In the current text, sentences of the form "这不是说……而是……" and "并不保证……" sometimes come three to a paragraph. Keep the ones that protect a real misreading and cut the ones that guard against nobody.
 - **Each piece ends on a question or a scene that the next piece picks up.** No closing summaries.
 - **No product names for models or vendors.** MCP may stay as a named protocol. Version-sensitive claims cite a primary source.
-- **Status.** A piece becomes `revised` only after the Delivery Lead's Review passes it against the content standard ([T-010 status labels](../../docs/tasks/T-010-v4-reader.md#status-labels-data-not-hand-typed-text)).
+- **Status.** A piece becomes `revised` only after the PM's acceptance passes it against the content standard ([T-010 status labels](../../docs/tasks/T-010-v4-reader.md#status-labels-data-not-hand-typed-text)).
 
 ## Flagship pieces
 
@@ -252,7 +252,7 @@ The pieces in order (manifest order 43–50), with a decision for each:
 Each piece goes through:
 
 1. the Writer's draft;
-2. the Delivery Lead's review;
+2. the Tech Lead's first review, then the PM's acceptance;
 3. an audience-panel rehearsal with the personas named in its task;
 4. the author's voice pass;
 5. its status set to `revised`.

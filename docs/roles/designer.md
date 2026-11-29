@@ -5,13 +5,13 @@
 **Owns:**
 
 - the design system;
-- the Editorial Reader V4 Figma file;
+- the [V4 design of record](../design/v4/reader-v4-design.html); any Figma copy is for viewing and editing only;
 - design notes in `docs/design/`.
 
 **Does:**
 
 - Designs EN and ZH screens as matching pairs, by journey, viewport and state. Uses real text from the repository, never invented specimens.
-- Uses real Figma variables and text styles, not hand-set values.
+- Uses the design system's tokens and text styles, not hand-set values.
 - Specifies states for a Developer: default, loading, empty, error, enlarged text, reduced motion, light and dark, and each paper tone.
 - On a reader-visible task, checks the build against the design and records the differences.
 

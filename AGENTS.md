@@ -14,8 +14,8 @@ The [roadmap](docs/roadmap.md) sets the order of work, the [decision records](do
 
 The author is the final authority on goals, voice, scope and publication. The AI roles form two groups:
 
-- **Direction and review:** PM, Designer and Delivery Lead;
-- **Execution:** Writer and Developer.
+- **Direction and acceptance:** PM and Designer;
+- **Execution:** Tech Lead, Developer and Writer.
 
 Two AI tools split the groups between them; one tool holds both. These rules name no particular AI. The [team file](docs/team.md) records which tool holds which group today. The [collaboration page](docs/collaboration.md) holds the working rules, and the [role cards](docs/roles/) say what each role does. This file is the one set of instructions for every AI. A tool that reads a different file name gets a one-line file that imports this one. `CLAUDE.md` is that file for Claude Code. If another tool joins, add the same kind of file for it, for example `GEMINI.md` containing only `@AGENTS.md`.
 
@@ -29,7 +29,7 @@ Work follows three phases: Volume I, then the guide and Volume II, then promotio
   2. Say in one line your role, your task, and the branch and base commit you see.
   3. Read your role card, the [task queue](docs/tasks/README.md) and your task file. A pasted relay prompt only points to a task file, so read that file. Work only on queued tasks or on the author's explicit request.
   4. Work in `.local/worktrees/<task-id>`, never in the author's checkout.
-  5. Claim the task, keep its Handoff or Review current, and end each round with a [relay prompt](docs/collaboration.md#relay-prompts) ([the loop](docs/collaboration.md#the-loop)).
+  5. Claim the task and keep your section of its file current ([the loop](docs/collaboration.md#the-loop)). The Developer and Writer hand off to the Tech Lead. At a [checkpoint](docs/collaboration.md#checkpoints), the Tech Lead gives the author a report and a [relay prompt](docs/collaboration.md#relay-prompts) for the direction group, which replies with a relay prompt.
 
 ## Design and private material
 

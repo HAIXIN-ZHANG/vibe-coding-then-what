@@ -13,7 +13,7 @@ Records below were reconstructed on 26 November 2026 from author direction and i
 | [PDR-005](pdr-005-project-purpose.md) | Project purpose: personal synthesis and professional portfolio; priorities across the three works | Author-accepted 27 Nov 2026; adoption sequence executes later in one coordinated pass |
 | [PDR-006](pdr-006-two-desk-workflow.md) | Two-desk workflow: Claude reviews, designs and researches; Codex executes. Also amends PDR-003's accent and gesture choices | Accepted 27 Nov 2026; details decided under the author's delegation |
 | [PDR-007](pdr-007-titles-and-positioning.md) | Titles, readers and shared voice for Volume I, Volume II and the production guide | Accepted 27 Nov 2026; rename executes with PDR-005's adoption sequence |
-| [PDR-008](pdr-008-roles-and-modes.md) | Roles as hats (PM, Designer, Delivery Lead, Writer, Developer, audience panel), bound to Codex and/or Claude by mode; amends PDR-006. Amended 29 Nov: author-relayed hand-off and a team-setup procedure | Accepted 28 Nov 2026 |
+| [PDR-008](pdr-008-roles-and-modes.md) | Roles as hats (PM, Designer, Delivery Lead, Writer, Developer, audience panel), bound to Codex and/or Claude by mode; amends PDR-006. Amended 29 Nov: author-relayed hand-off, a team-setup procedure, and a Tech Lead who replaces the Delivery Lead | Accepted 28 Nov 2026 |
 | [PDR-009](pdr-009-reader-feature-triage.md) | Reader features kept, deferred, paused or stopped; three accent colours; quote cards, margin notes, email feedback and RSS added | Accepted 28 Nov 2026 |
 | [PDR-010](pdr-010-v4-acceptance-and-edition.md) | V4 design accepted; no edition name, last-two-versions browser support, English adaptation-out-of-date note | Accepted 28 Nov 2026 |
 

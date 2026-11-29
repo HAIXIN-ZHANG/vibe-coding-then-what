@@ -11,7 +11,7 @@
 1. Replace `README.md` with [T-006-drafts/README.md](T-006-drafts/README.md), and `docs/reader-roadmap.md` with [T-006-drafts/reader-roadmap.md](T-006-drafts/reader-roadmap.md).
 2. In `CONTRIBUTING.md`:
    - change the first paragraph's title to *AI Wrote It. It Runs. Then What?*;
-   - replace "Maintainers review proposed changes" with `The Delivery Lead reviews proposed changes ([collaboration](docs/collaboration.md))`, a link relative to the repository root;
+   - replace "Maintainers review proposed changes" with `Proposed changes are reviewed and accepted as described in [collaboration](docs/collaboration.md)`, a link relative to the repository root;
    - leave everything else as it is.
 3. `LICENSE-CONTENT.md` was already updated on 28 November (scope and attribution title); leave it as it is.
 4. Site titles and metadata: book titles, subtitles, `<title>`, Open Graph and Twitter descriptions, the shelf, the home page and the release metadata label, wherever the old English or Chinese title appears in `site/`. The closing's title becomes 《今天就到这儿吧》 together with T-007.
