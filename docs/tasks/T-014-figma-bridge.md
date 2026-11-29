@@ -32,7 +32,7 @@ local receiver (Node, 127.0.0.1 only) ◀── polls every few seconds ── F
      - rectangles, ellipses and lines;
      - text, with family, style, size, line height, letter spacing and alignment;
      - SVG imported as editable vectors;
-     - images, placed from a local file path that the receiver serves as bytes;
+     - images, named by a path inside the receiver's data folder and served as bytes. The receiver refuses absolute paths, `..` and symbolic links that lead outside that folder;
      - components and instances.
    - Every colour, size and type value can refer to a design variable by name instead of a literal.
    - Each draw replaces the nodes it created last time under a named page and frame, and never touches other nodes in the file.
@@ -47,11 +47,11 @@ local receiver (Node, 127.0.0.1 only) ◀── polls every few seconds ── F
 
 ### Privacy
 
-The plugin, the receiver and the schema are generic and go in the public repository. Descriptions of real screens use the private design system, so they live in `.local/figma-bridge/` (git-ignored), next to `.local/design-system/`. Example descriptions in the repository use made-up values only.
+The plugin, the receiver and the schema are generic and go in the public repository. Descriptions of real screens use the private design system, so they live in `.local/figma-bridge/` in the author's main checkout (git-ignored), next to `.local/design-system/`. From a task worktree these are `../../figma-bridge/` and `../../design-system/`. The receiver takes the data folder as a command-line argument. Example descriptions in the repository use made-up values only.
 
 ### Steps
 
-1. Build the receiver and the plugin, with the token and the localhost-only binding.
+1. **Prove the loop first, then stop for review.** Build the smallest version, with the token and the localhost-only binding: one frame with one text layer, a PNG sent back, and a second description drawn without restarting the plugin. Also test whether a second variable mode can be created. Record the results in the Handoff and send a review request before building the rest. If the plugin cannot reach the receiver, report that and stop.
 2. Write the schema and the variable import.
 3. Write one public example description (`tools/figma-bridge/examples/smoke.json`). It covers:
    - a frame with auto layout;
@@ -76,6 +76,7 @@ The plugin, the receiver and the schema are generic and go in the public reposit
 - **Fidelity.** In the smoke test, every colour is bound to a variable, switching the theme from White to Paper · dark recolours the frame, by mode or by updated values, the SVG is an editable vector, and the image sits under editable text. The report's numbers match the description within 1 px.
 - **Safety.**
   - Requests without the token are rejected; show the log line.
+  - A path outside the data folder is refused; show the log line.
   - The receiver is not reachable from another machine on the network; show that it binds to `127.0.0.1`.
   - Drawing a second time leaves nodes the plugin did not create untouched.
 - **Failure reporting.** A missing font, a bad SVG and a missing image file each appear in the report, and the draw does not stop at the first error.
