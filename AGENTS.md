@@ -17,7 +17,7 @@ The author is the final authority on goals, voice, scope and publication. The AI
 - **Direction and review:** PM, Designer and Delivery Lead;
 - **Execution:** Writer and Developer.
 
-Two AI tools split the groups between them; one tool holds both. These rules name no particular AI. The [team file](docs/team.md) records which tool holds which group today. The [collaboration page](docs/collaboration.md) holds the working rules, and the [role cards](docs/roles/) say what each role does. `CLAUDE.md` and `GEMINI.md` import this page for the tools that read them.
+Two AI tools split the groups between them; one tool holds both. These rules name no particular AI. The [team file](docs/team.md) records which tool holds which group today. The [collaboration page](docs/collaboration.md) holds the working rules, and the [role cards](docs/roles/) say what each role does. This file is the one set of instructions for every AI. A tool that reads a different file name gets a one-line file that imports this one. `CLAUDE.md` is that file for Claude Code. If another tool joins, add the same kind of file for it, for example `GEMINI.md` containing only `@AGENTS.md`.
 
 ## Starting work
 
@@ -30,6 +30,11 @@ Work follows three phases: Volume I, then the guide and Volume II, then promotio
   3. Read your role card, the [task queue](docs/tasks/README.md) and your task file. A pasted relay prompt only points to a task file, so read that file. Work only on queued tasks or on the author's explicit request.
   4. Work in `.local/worktrees/<task-id>`, never in the author's checkout.
   5. Claim the task, keep its Handoff or Review current, and end each round with a [relay prompt](docs/collaboration.md#relay-prompts) ([the loop](docs/collaboration.md#the-loop)).
+
+## Design and private material
+
+- The design of record is [`docs/design/v4/reader-v4-design.html`](docs/design/v4/reader-v4-design.html) ([status](docs/design/v4-status.md)).
+- The author's design system is private. A local copy lives in `.local/design-system/`, which is git-ignored and never committed.
 
 ## Hard rules
 
