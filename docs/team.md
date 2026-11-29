@@ -6,7 +6,7 @@ This page is the switchboard. It says which AI tools are working on the project 
 
 - **Mode: dual**, Codex and Claude.
 - **Hand-off: relayed by the author.** Each round ends with a short relay prompt, which the author pastes into the other tool ([format](collaboration.md#relay-prompts)). Neither tool calls the other directly.
-- **Codex sessions now:** Developer. The Writer session starts when T-007 is integrated, or earlier if the author asks. The audience-panel session is started only when Claude's own work needs simulated readers.
+- **Codex sessions:** not set up yet. The old Codex sessions are to be deleted. When Codex has quota, the author asks it to set up the team ([procedure](#setting-up-a-team)). Planned: a Developer session first, with T-014; a Writer session when T-007 is integrated, or earlier if the author asks; and an audience-panel session only when Claude's own work needs simulated readers.
 - **Claude sessions now:** one session that holds PM, Designer and Delivery Lead.
 
 ## Role groups
