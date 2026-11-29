@@ -1,16 +1,15 @@
 # Drawing V4 in Figma
 
-*Designer, 29 November 2026. This is the order for drawing the accepted V4 design in Figma ([PDR-011](../../decisions/pdr-011-figma-first.md)). Until the switch, draw from [`reader-v4-design.html`](reader-v4-design.html). Drawing starts when [T-014](../../tasks/T-014-figma-bridge.md) passes its final acceptance. The official Figma connection may be used to read the file, but changes are made only with the T-014 bridge.*
+*Designer, 29 November 2026. This is the order for drawing the accepted V4 design in Figma ([PDR-011](../../decisions/pdr-011-figma-first.md)). Draw from [`reader-v4-design.html`](reader-v4-design.html). Drawing starts when [T-014](../../tasks/T-014-figma-bridge.md) passes its final acceptance. The official Figma connection may be used to read files, but the Designer makes changes only with the T-014 bridge.*
 
 ## In the Figma file
 
-- **Update V3.1 in place** (author, 29 November 2026). V3.1 was never built, so there is no need for a separate V3.2. With the T-014 bridge, update the page `00 · Reader / V3.1 / Review` (ID `469:1669`) to the accepted V4 design. Keep its name until the author accepts the result.
-- **Before the first change,** save a named version in Figma and take a read-only snapshot of the page and what it uses. Keep every other existing page, and the shared variables, styles and components, unchanged. Check this after each batch. The only exception is the test page below.
-- **Plan to delete the test content** when the V3.1 update starts, after saving the version. On 29 November 2026, the author told the Designer, who will do the update, that they want it deleted then. This is not permission for anyone else. Just before deleting it, the Designer shows the author the exact names and IDs in the chat, says that it is a deletion, and waits for a yes. The plan covers the page `Bridge trial` (`659:1697`), its frame `Postcard` (`659:1698`) and that frame's text (`659:1699`), and nothing else. If the page holds anything else, delete nothing and ask the author. After the yes, use the bridge's clean-up request, then check that the page is gone and the other pages are unchanged.
-- For each of the 39 frames, update the matching V3.1 frame where there is one. Otherwise, add it. Record which frame was updated and which is new. If a batch fails partway, stop and follow T-014's in-place failure rule before any more changes. If V4 does not need an old frame, list its name and ID for the author, and delete it only after they agree to that list. Use one labelled section for each batch.
+- **Draw V4 in its own file.** The author creates a new Figma design file named `Editorial Reader V4`. It is separate from the test file and from the V3.1 file, which stays as it is. Use one page, `V4 reader`, with one labelled area for each batch.
+- **Reuse nothing from V3.1.** Create V4's variables, styles and components in the V4 file from the current design system.
+- **Once the author has changed something in this file, keep it.** The bridge may redraw a changed frame only under T-014's edit-protection rules. It never uses the in-place update operation here.
 - Use English names for pages, sections, frames and layers: `<batch>/<screen>/<edition>/<width>/<state>`, for example `1/Chapter opener/ZH/390/default`.
 - Put the English reviewer caption below each frame, outside the reader interface.
-- Use the real text from the design file. Keep text editable, icons and figures as vectors, and every colour, size and text value tied to the design system's variables where T-014 supports it. List any value that is not.
+- Use the real text from the design file. Keep text editable, icons and figures as vectors, and every colour, size and text value tied to the design system's variables where T-014 supports it. List any value that is not. If Figma cannot show an effect exactly, such as the cover's 10° turn in perspective or old-style numerals, draw the closest still version. List the difference for the author, and take the exact behaviour from the design file.
 - Where a frame in the design file is shown scaled down, draw it at full size. For example, frames captioned "1440 at 50%" are drawn 1440 px wide.
 
 ## Batches

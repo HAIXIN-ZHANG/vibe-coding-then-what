@@ -14,7 +14,7 @@ The author wants a modern, high-quality, Apple-like feel.
 
 ## Design of record
 
-**Figma becomes the first source** once the author accepts the full V4 drawing there ([PDR-011](../decisions/pdr-011-figma-first.md), [drawing plan](v4/figma-plan.md)). On 29 November, V4 had not yet been drawn in Figma. Until the switch, the design of record is the repository file below; afterwards, it is the backup.
+**Figma is always the first source for frontend design** ([PDR-011](../decisions/pdr-011-figma-first.md), [drawing plan](v4/figma-plan.md)). V4 has not been drawn there yet, so T-010 cannot start. The repository file below is the Designer's input for that drawing, and the backup once the author accepts it.
 
 **[`docs/design/v4/reader-v4-design.html`](v4/reader-v4-design.html)** is the complete Phase 1 design. Open it in a browser. It has 39 frames with English reviewer captions:
 
@@ -38,9 +38,9 @@ It also holds the V3.1 → V4 change table, the layout, type and motion rules, a
 The V4 drawing depends on T-014. [T-014](../tasks/T-014-figma-bridge.md) builds a start-once plugin. With it, Claude and Codex can draw this design into the author's free Figma draft and check the result, without Figma's official connection for writing. There are two separate routes:
 
 - **Official Figma connection.** On 29 November, the account was on the Starter plan with a View seat. A read-only check worked. Writing was not tried, and this route is not used to make changes.
-- **The T-014 plugin, run by the author in the desktop app.** Its step 1 trial drew and updated a small test card in the V3.1 file. The full plugin, and updating existing pages, have not been built or checked yet.
+- **The T-014 plugin, run by the author in the desktop app.** Its step 1 trial drew and updated a small test card in the V3.1 file. The full plugin was still being built on 29 November and has not been accepted.
 
-V3.1 will be updated in place with the plugin, as PDR-011 says. This replaces the note in the design page, from 28 November, that the V3.1 file is kept unchanged as history. Nothing in V3.1 has been updated to V4 yet.
+V4 will be drawn directly in a new Figma file. The V3.1 file stays as it is. It still has the `Bridge trial` page from step 1, which the author can delete by hand. A check of the unfinished plugin on 29 November found that it could not yet draw some of V4's styles, or work in the V4 file. T-014 now requires both.
 
 ## Design-system follow-up
 

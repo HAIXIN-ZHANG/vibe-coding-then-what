@@ -5,7 +5,7 @@
 **Owns:**
 
 - the design system;
-- the V4 design. [Figma is the first source](../decisions/pdr-011-figma-first.md) once the author accepts the full drawing there; until then, it is the [repository design file](../design/v4/reader-v4-design.html), which then becomes the backup;
+- the frontend design, with [Figma always the first source](../decisions/pdr-011-figma-first.md). The [repository design file](../design/v4/reader-v4-design.html) is the input for drawing V4, and the backup once V4 is accepted;
 - design notes in `docs/design/`.
 
 **Does:**

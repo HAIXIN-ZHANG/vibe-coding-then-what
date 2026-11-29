@@ -37,7 +37,7 @@ The execution group and its configuration are recorded in [Current setup](team.m
 
 - **Per-chapter revision plans** for the five flagship pieces and for Part 8: done on 28 November ([plans](../book/planning/phase-one-chapter-plans.md), [T-011](tasks/T-011-volume-one-flagship-revision.md)). The PostgreSQL example was desk-traced instead of run ([T-012](tasks/T-012-postgresql-example.md)) and the reader trial is [T-013](audience/reader-trial-plan.md).
 - **Audience-panel rehearsals:** not started; optional before each revision.
-- **Figma, without a paid plan:** [T-014](tasks/T-014-figma-bridge.md) builds a start-once plugin. The Designer then draws the V4 design into the author's Figma draft with it ([drawing plan](design/v4/figma-plan.md)). Once the author accepts the full drawing there, Figma becomes the first design source and T-010 can start ([PDR-011](decisions/pdr-011-figma-first.md)).
+- **Figma, without a paid plan:** [T-014](tasks/T-014-figma-bridge.md) builds a start-once plugin. The Designer then draws V4 directly in a new Figma file with it ([drawing plan](design/v4/figma-plan.md)). Figma is always the first source for frontend design, so T-010 waits until the author accepts all of V4 there ([PDR-011](decisions/pdr-011-figma-first.md)).
 - **The V4 reader design:** done on 28 November. The [design of record](design/v4/reader-v4-design.html) covers every Phase 1 screen, and the [T-010 brief](tasks/T-010-v4-reader.md) splits it into eight slices. The author accepted it on 28 November ([PDR-010](decisions/pdr-010-v4-acceptance-and-edition.md)), together with the edition label, supported browsers and English adaptation note.
 
 ## Phase 1 · Volume I v1: the book settles and the design stops changing
