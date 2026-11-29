@@ -33,7 +33,7 @@ The author, 28 November 2026: the product comes first, and its packaging, includ
 
 ## Now
 
-Phase 1 is in execution. The author approved the execution group on 29 November; all three local sessions are present ([current setup](team.md#current-setup)). The Developer has claimed [T-014](tasks/T-014-figma-bridge.md) and is working on step 1, stopping for acceptance after that trial. In parallel, the Writer has claimed [T-011](tasks/T-011-volume-one-flagship-revision.md), starting with F4; F5 follows, with acceptance for each piece. The [queue](tasks/README.md) holds the rest. Prepared so far:
+The execution group and its configuration are recorded in [Current setup](team.md#current-setup). Assignments, task status and checkpoint details live in the [queue](tasks/README.md). Prepared so far:
 
 - **Per-chapter revision plans** for the five flagship pieces and for Part 8: done on 28 November ([plans](../book/planning/phase-one-chapter-plans.md), [T-011](tasks/T-011-volume-one-flagship-revision.md)). The PostgreSQL example was desk-traced instead of run ([T-012](tasks/T-012-postgresql-example.md)) and the reader trial is [T-013](audience/reader-trial-plan.md).
 - **Audience-panel rehearsals:** not started; optional before each revision.
