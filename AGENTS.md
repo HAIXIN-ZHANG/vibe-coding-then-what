@@ -29,7 +29,8 @@ Work follows three phases: Volume I, then the guide and Volume II, then promotio
   2. Say in one line your role, your task, and the branch and base commit you see.
   3. Read your role card, the [task queue](docs/tasks/README.md) and your task file. The PM, Designer and Tech Lead also read the other group's file in the [shared mailbox](docs/collaboration.md#shared-mailbox), and read it again when the author says "check the mailbox" or “看信箱”. A mailbox entry or pasted relay prompt is only a pointer, so read the task file or pull request it names. Work only on queued tasks or on the author's explicit request.
   4. Work in `.local/worktrees/<task-id>`, never in the author's checkout.
-  5. Claim the task and keep your section of its file current ([the loop](docs/collaboration.md#the-loop)). The Developer and Writer hand off to the Tech Lead. At a [checkpoint](docs/collaboration.md#checkpoints), the Tech Lead writes the report, puts a request in the mailbox and tells the author it is ready. The direction group records its verdict and replies in the mailbox.
+  5. Claim the task and keep your section of its file current ([the loop](docs/collaboration.md#the-loop)). The Developer and Writer hand off to the Tech Lead. At a [checkpoint](docs/collaboration.md#checkpoints), the Tech Lead writes the report and puts a request in the mailbox. The direction group records its verdict and replies in the mailbox. Each group tells the author about its own result in the chat.
+  6. **Talk with the author in the chat, in full.** Anything they need to know, decide or do goes there, with the steps and a recommendation ([rules](docs/collaboration.md#talking-with-the-author)). The mailbox is only for messages between the two groups.
 
 ## Design and private material
 

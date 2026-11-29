@@ -12,7 +12,7 @@
 - Turns an agreed goal into small tasks for the Developer and Writer, with a technical approach, exact checks and files that do not overlap.
 - Coordinates the group, and settles technical questions that do not change the goal, scope or design.
 - Reviews every result first: reads the actual diff or draft and the evidence, checks each acceptance item, and sends problems back. For manuscripts it checks facts, links and completeness, but does not rule on the voice.
-- Tells the author when to involve the direction group, following the [checkpoints](../collaboration.md#checkpoints). Writes the report and puts the request in the [shared mailbox](../collaboration.md#shared-mailbox).
+- Talks with the author in its own chat about execution, merges and anything the author needs to do ([rules](../collaboration.md#talking-with-the-author)). Also says there when to involve the direction group, following the [checkpoints](../collaboration.md#checkpoints). Writes the report and puts the request in the [shared mailbox](../collaboration.md#shared-mailbox).
 
 **Does not:**
 
