@@ -6,7 +6,8 @@
 
 - **Goal.** Phase 1's reader interface is live and then frozen (roadmap rule 4). A reader on a phone or a desktop gets a book-like page and a quiet interface: one serif column, a chapter opener, a next-chapter card, a bottom sheet for contents and text settings, one style for figures, code and tables, part openers, honest status labels, and a GitHub route for reporting a problem.
 - **Executor.** Developer.
-- **Design of record.** [`docs/design/v4/reader-v4-design.html`](../design/v4/reader-v4-design.html). Open it in a browser. It has 39 frames with English reviewer captions, the layout and motion tables, and an acceptance table that matches the slices below. Values come from the Editorial Reader design system (author-private artifact), which since 28 November also documents the seven V4 components and the V4 sizes ([status](../design/v4-status.md#design-system-follow-up)). Its tokens are copied into the design file. Where this brief and the design file disagree, the design file wins; report the conflict in the Handoff.
+- **First source: Figma** ([PDR-011](../decisions/pdr-011-figma-first.md)). Do not start until the author has accepted the full V4 drawing in Figma. Each slice names the snapshot it is built from.
+- **Backup.** [`docs/design/v4/reader-v4-design.html`](../design/v4/reader-v4-design.html). Use it for what Figma does not show. Open it in a browser. It has 39 frames with English reviewer captions, the layout and motion tables, and an acceptance table that matches the slices below. Values come from the Editorial Reader design system (author-private artifact), which since 28 November also documents the seven V4 components and the V4 sizes ([status](../design/v4-status.md#design-system-follow-up)). Its tokens are copied into the design file. If the sources disagree, the slice's Figma snapshot comes first, then the design file, then this brief. Report the conflict before building it. The PRD, accessibility rules and browser support still apply.
 - **Inputs.**
   - [PRD](../product/volume-one-public-edition.md): R01–R16.
   - [PDR-009](../decisions/pdr-009-reader-feature-triage.md): what is kept, deferred, paused and stopped, and the 28 November art direction.
@@ -95,7 +96,7 @@ The earlier reader was strong on behaviour, edge cases, accessibility and tests.
 
 ### Extra layers
 
-- **Designer check** on every slice: compare against the design file at the four widths, then Pass, Pass with follow-ups, or Fix and recheck.
+- **Designer check** on every slice: compare against the slice's Figma snapshot, and against the design file for what Figma does not show, at the four widths, then Pass, Pass with follow-ups, or Fix and recheck.
 - **Audience panel** after slices 3 and 6, with personas P1, P2 and P4.
 - **PM stage check** after slice 8: walk the PRD journeys on the deployed preview. Device checks on a real iPhone and iPad before the final Pass: Songti SC on iOS, serif strokes in dark mode, the feel of the sheet, and text-spacing-trim and hanging-punctuation.
 - **Freeze.** After the final Pass, typography, colour and layout changes need a decision record approved by the author.

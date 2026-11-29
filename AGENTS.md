@@ -33,7 +33,7 @@ Work follows three phases: Volume I, then the guide and Volume II, then promotio
 
 ## Design and private material
 
-- The design of record is [`docs/design/v4/reader-v4-design.html`](docs/design/v4/reader-v4-design.html) ([status](docs/design/v4-status.md)).
+- **Figma becomes the first design source** once the author accepts the full V4 drawing there ([PDR-011](docs/decisions/pdr-011-figma-first.md)). T-010 waits for this. Until then, the design of record is [`docs/design/v4/reader-v4-design.html`](docs/design/v4/reader-v4-design.html) ([status](docs/design/v4-status.md)); afterwards, that file is the backup.
 - The author's design system is private. A git-ignored local copy, never committed, lives in `.local/design-system/` in the **author's main checkout**. Worktrees do not contain it: from `.local/worktrees/<task-id>/`, read it at `../../design-system/`.
 
 ## Hard rules

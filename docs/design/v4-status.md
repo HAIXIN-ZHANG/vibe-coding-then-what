@@ -14,6 +14,8 @@ The author wants a modern, high-quality, Apple-like feel.
 
 ## Design of record
 
+**Figma becomes the first source** once the author accepts the full V4 drawing there ([PDR-011](../decisions/pdr-011-figma-first.md), [drawing plan](v4/figma-plan.md)). On 29 November, V4 had not yet been drawn in Figma. Until the switch, the design of record is the repository file below; afterwards, it is the backup.
+
 **[`docs/design/v4/reader-v4-design.html`](v4/reader-v4-design.html)** is the complete Phase 1 design. Open it in a browser. It has 39 frames with English reviewer captions:
 
 - home, first visit and returning, on phone and desktop;
@@ -33,7 +35,7 @@ The author wants a modern, high-quality, Apple-like feel.
 
 It also holds the V3.1 → V4 change table, the layout, type and motion rules, and the acceptance table for [T-010](../tasks/T-010-v4-reader.md). The same page is published as an author-private artifact (https://claude.ai/artifact/Mi5obCcxQMJBLMHL9Tw2Fp, version 7); edit both together.
 
-Figma is no longer a blocker. [T-014](../tasks/T-014-figma-bridge.md) builds a start-once plugin. With it, Claude and Codex can draw this design into the author's free Figma draft and check the result, because the paid Figma MCP write path is not available on the author's plan. The author's seat is View, so the V3.1 file stays read-only as history. If the seat is upgraded later, the design can be redrawn there, but the repository file stays the reference until a decision record changes it.
+The V4 drawing depends on T-014. [T-014](../tasks/T-014-figma-bridge.md) builds a start-once plugin. With it, Claude and Codex can draw this design into the author's free Figma draft and check the result, because the paid Figma MCP write path is not available on the author's plan. The author's seat is View, so the V3.1 file stays read-only as history. PDR-011 does not change the plan or the seat.
 
 ## Design-system follow-up
 

@@ -5,7 +5,7 @@
 **Owns:**
 
 - the design system;
-- the [V4 design of record](../design/v4/reader-v4-design.html); any Figma copy is for viewing and editing only;
+- the V4 design. [Figma is the first source](../decisions/pdr-011-figma-first.md) once the author accepts the full drawing there; until then, it is the [repository design file](../design/v4/reader-v4-design.html), which then becomes the backup;
 - design notes in `docs/design/`.
 
 **Does:**
