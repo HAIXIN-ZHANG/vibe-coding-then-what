@@ -5,7 +5,7 @@ Every session reads this page at startup. Its rules name no particular AI: Codex
 ## Current setup
 
 - **Direction and acceptance:** Claude, in one session.
-- **Execution:** Codex, with a Developer and a Writer (reported by the author on 29 November). A Tech Lead session is to be added. First tasks: T-014 for the Developer and the F4 revision in T-011 for the Writer.
+- **Execution:** Codex. The author recreated its sessions on 29 November. It needs a Tech Lead, a Developer and a Writer. The Tech Lead checks that all three exist and updates this line. First tasks: T-014 for the Developer and the F4 revision in T-011 for the Writer.
 - **Hand-off:** the author relays short [relay prompts](collaboration.md#relay-prompts) between the tools.
 
 ## Two groups

@@ -8,7 +8,7 @@ This page is the queue: the only place where task status lives. Each task has on
 - `In progress · <role> · <branch>`, which is the claim;
 - `In review`, meaning ready for acceptance;
 - `Fix and recheck`;
-- `Done`, with the PR number;
+- `Done`, with the PR number, or `Done, acceptance pending` for routine work;
 - `Paused` or `Blocked`, each with its reason.
 
 ## Queue · prepared 28 November 2026

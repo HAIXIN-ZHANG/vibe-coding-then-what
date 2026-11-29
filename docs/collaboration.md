@@ -10,7 +10,7 @@ How the author and the AI roles work together. Who holds which group of roles is
 4. **First review.** The Tech Lead reads the diff or draft and the evidence, and records **Sent back** or **Ready for acceptance** in the Review section.
 5. **Checkpoint.** When a [checkpoint](#checkpoints) is reached, the Tech Lead sets the status to `In review` and gives the author a [stage report](#stage-reports) and a [relay prompt](#relay-prompts).
 6. **Acceptance.** The PM, with the Designer for anything readers see, checks the evidence itself and not only the report. The verdict in the Review section is Pass, Pass with follow-ups, or Fix and recheck. Fixes go back through the Tech Lead.
-7. **Merge.** A pull request is squash-merged after a Pass, the author's go-ahead and green CI on the accepted head, and the status becomes `Done`. Deployment follows the [release guide](release.md).
+7. **Merge.** A pull request is squash-merged after a Pass, the author's go-ahead and green CI on the accepted head. [Routine work](#checkpoints) needs only Ready for acceptance in place of the Pass. The status then becomes `Done`, or `Done, acceptance pending` for routine work until its stage is accepted. Deployment follows the [release guide](release.md).
 
 A small change, such as a typo or a one-line fix, needs no task file: a pull request with CI and a look at the diff is enough.
 
@@ -44,7 +44,7 @@ Never leave out something unchecked or uncertain to save space.
 
 ## Independence
 
-Nobody reviews or accepts their own work. The Tech Lead reviews but does not execute. With two tools, acceptance and the audience panel come from the tool that did not do the work, including when the direction group makes a change itself. With one tool, they run in a fresh session, and the verdict reads **Pass (not independent)** until the author or another tool has looked at it.
+Nobody reviews or accepts their own work. The Tech Lead reviews but does not execute. With two tools, acceptance and the audience panel come from the tool that did not do the work, including when the direction group makes a change itself. With one tool, they run in a fresh session, and the verdict reads **Pass (not independent)** until the author or another tool has looked at it. The author may also decide not to wait for another tool. The work can then be merged, and its pull request or Review says **Pass (not independent)**.
 
 Manuscripts also get the author's voice pass, and the audience panel when the brief asks for it. Simulated readers give hypotheses, never acceptance.
 
