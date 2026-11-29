@@ -1,107 +1,116 @@
-# Agent collaboration workflow
+# Collaboration
 
-This is the sole detailed workflow for four project roles. Jason Zhang, the human author, sets reader needs, goals, material trade-offs and authorization, and remains the final authority. AI assists research, drafting, design, implementation and verification. [AGENTS](../AGENTS.md) is the short entry; role guides explain responsibilities; the [board](coordination.md) owns current assignments/holds/workspaces; handoffs own task/execution evidence; reviews own exact-revision judgments. History and archives preserve context, not active instructions.
+Updated 29 November 2026. This page describes how the author and the AI roles work together ([PDR-008](decisions/pdr-008-roles-and-modes.md)). The roles are described in [`roles/`](roles/), and the [team file](team.md) says which AI holds each one. The earlier four-role workflow is [archived](archive/collaboration-2026-11-27.md).
 
-## Roles and ownership
+## Roles in one table
 
-| Role | Responsibility | Boundary |
+| Role | Owns | Reviews |
 | --- | --- | --- |
-| Product & Design Lead · Reader Experience | Product decisions, editorial reading experience, design and product desk checks | Advises the author and reviews the experience; Coordinator manages executors |
-| Delivery Lead (Coordinator/Reviewer) | Architecture/contracts, assignments, inspection, feedback, status and Git integration | Does not substitute product code, prose or executor implementation explanations |
-| Writer | Assigned research/outline, prose, examples, teaching diagrams and product/editorial explanations | Does not implement the website or self-accept manuscripts |
-| Developer | Assigned website/tooling/tests and technical/process explanations | Does not rewrite Writer meaning/prose or self-accept implementation |
+| Author | Goals, voice, scope, publication | Voice pass; final reader verdict with real readers |
+| PM | Direction, PRD, research, decision records | Stage acceptance (the product desk check) |
+| Designer | Reading experience, design system, Figma | Design fidelity on reader-visible tasks |
+| Delivery Lead | Briefs, sequencing, integration decisions | Every task, against its brief |
+| Writer | Manuscript drafts and adaptations | None |
+| Developer | Site, tests, tooling, migrations, Git operations | None |
+| Audience panel | Simulated reader runs | None: hypotheses only |
 
-The product/design role combines PM and designer responsibilities. Coordinator acts as engineering manager for Writer and Developer and coordinates the integrated revision. Coordinator handles technical/source review. The implementer does not approve or merge its own deliverable.
+Whoever executes a task never reviews it. With two AIs, the reviewer and the audience panel use the model that did not produce the work. With one AI, review happens in a fresh session that works from the checklist, and the record says plainly that the reviewer is the same model.
 
-Writer normally owns `book/` and teaching assets; Developer normally owns assigned `site/`, root tooling, `panda/`, `scripts/`, `tests/` and `.github/` files. Shared entry/design/contract/process documents require explicit file assignment; delegating writing does not delegate decision authority. Coordinator owns actual `docs/reviews/` records. Each executor owns its `docs/handoffs/<role>/` reports. Preserve existing ownership/changes; reading another owner's work is not permission to edit it. Return corrections to the original owner.
+## When a task file is needed
 
-Concurrent work uses assigned workspaces with disjoint allowed files. A chat's default cwd does not follow assignments automatically: verify directory, branch, HEAD, status and relation to the assigned main baseline before editing. Do not switch/reset/stage to hide a mismatch. Worktrees separate working areas, not account permissions/confidentiality. Coordinator coordinates all Git writes; executors do not stage, commit, push or merge.
+Open a task from the [template](tasks/TEMPLATE.md) if a change does any of the following:
 
-### Workspace and main checkout
+- changes what a reader sees or can do;
+- is hard to undo (publishing, deleting, migrating, rewriting history);
+- goes public outside the repository;
+- touches more than a few files;
+- revises more than one chapter.
 
-The author's primary checkout stays on clean, current `main`. Each role performs assigned edits in a separate branch and worktree, including documentation and manuscript work. A chat opened at the author path must use its assigned working directory explicitly. Delivery alone updates the author checkout by fast-forwarding reviewed, merged changes; an unaccepted task branch does not enter main to clear the workspace.
+Anything else needs a PR description, CI and a Delivery Lead look at the diff. A typo fix needs only CI.
 
-Before moving existing work, stop its owners at a recoverable point, inventory tracked/untracked and necessary ignored files, and verify durable private archives/branches against those bytes. Preserve deletions as part of the user's change. Keep unpublished designs, comparison manuscripts and private handoffs outside the public main package; a temporary stash is not their sole recovery copy. Release an occupied main worktree only after checking its state and activity, without deleting it. Record exact role workspaces and recovery pointers in the current local handoff, not in public prose.
+## Review layers, by risk
 
+| Change | Delivery Lead | Designer | Audience panel | PM | Author |
+| --- | --- | --- | --- | --- | --- |
+| Internal, tooling, documents | ✓ | | | | |
+| Reader-visible site change | ✓ | ✓ | ✓ | | |
+| Manuscript revision | ✓ | | ✓ | | ✓ voice pass |
+| Stage close or public release | ✓ | ✓ | | ✓ | ✓ authorises |
 
-## Team startup
+## Task lifecycle
 
-On the explicit team-start request in [AGENTS](../AGENTS.md), use the current chat as Coordinator. Inspect the accessible project chats for this repository and verify their actual roles. Reuse matching chats; create only the missing Product & Design Lead · Reader Experience, Writer and Developer chats. Do not create a second Coordinator. A resumed named-role chat keeps its own identity and does not recursively start another team.
+**Queued → Briefed → In progress → In review → Fix and recheck or Pass → Integrated.**
 
-Give each role the actual checkout, its role guide, the current board, its active brief or next review trigger, and its allowed scope. Confirm receipt and verified revision before marking a role active. Start the work already authorized on the board immediately. Roles without an actionable assignment report ready once. If the previous account or another checkout may still own the same task, verify the handoff before a second writer changes the same files. Check for locally referenced documents, uncommitted inputs and preview availability in the new checkout. Report exact missing inputs and continue independent authorized work.
+- **Paused** and **Blocked** are notes on top of a state, each with its reason and the condition for resuming.
+- Each section of a task file is written once per round, not once per step.
+- Status lives in the [task queue](tasks/README.md). The [board](coordination.md) shows only what is active now.
+- Work in progress is limited to two writing streams and one engineering stream. Parallel tasks must touch disjoint files.
 
-If the client exposes only delegated agents, reuse the Coordinator plus three named agents for the active session and disclose their lifetime. If chat creation or delegation is unavailable, report which roles could actually be started. Keep account-specific IDs out of the repository. Opening a checkout supplies instructions to a running session; it does not start a background service.
+## Workspace and main checkout
+
+- The author's checkout stays clean on `main`.
+- Each task works in `.local/worktrees/<task-id>`, on branch `<tool>/<task-id>`.
+- Unpublished drafts and private recovery copies stay out of the public main branch. A stash is never their only copy.
+- Main moves only by a reviewed merge.
+
+## Talking between AIs in dual mode
+
+- **The task file is the record.** Each role writes only its own section. A relay prompt is only a pointer to it.
+- **The author relays by default** (author, 29 November 2026). Each round ends with a short [relay prompt](#relay-prompts), which the author pastes into the other tool. The [team file](team.md) records the current method.
+- **Direct dispatch is optional.** If the author installs the Codex plugin for Claude Code, the Delivery Lead can send a task with `/codex:rescue --background`, collect it with `/codex:result`, and send fixes with `--resume`. The record stays in the task file either way.
+- **When the author opens a tool directly,** it reads the queue and the task file and continues from there.
+- **No message is approval:** silence, a received message or time passing does not approve anything.
+
+Four rules keep the hand-offs reliable, however the prompt travels (author, 28 November 2026):
+
+1. **Claim before starting.** Before the first edit, the executor sets the task's status in the [queue](tasks/README.md) to `In progress · <tool> · <branch> · <date>`, for example `In progress · Codex · codex/T-010-s1 · 29 Nov`, and pushes that change with its first commit. A tool never starts a task that the other tool has claimed. If a claimed task has no new commit for three days, the Delivery Lead marks it **Paused**, gives the reason, and asks the author before anyone else takes it.
+2. **Hand off at every stop.** At each stopping point the executor commits work in progress to the task branch and updates the Handoff. Stopping points include the end of a session, a quota warning and a long wait. The Handoff states what is done, the branch and its head commit, the next step, and anything not yet run. The other tool, or a fresh session, must be able to continue from the task file and the branch alone, never from a chat history. Nothing is left only in an uncommitted working tree or a stash.
+3. **A pull request is the done signal.** The executor finishes a round by writing the Handoff, opening a pull request, or pushing a branch that the Handoff names, and setting the status to `In review`. The reviewer does not wait to be told. At the start of every session Claude reads the queue and the open pull requests, and picks up anything `In review`. This also covers tasks the author ran directly in Codex.
+4. **Say when a review is not independent.** When the reviewer is the same model that executed the task, the verdict reads **Pass (not independent)**. This happens, for example, when Codex is unavailable and Claude does both. The queue shows it that way, and the task needs an independent review by the other model or the author before its phase closes or anything built on it is released.
+
+## Relay prompts
+
+A relay prompt is at most five lines. It points to files and never carries the content: the findings, evidence and decisions live in the task file. The receiving session reads the task file before acting.
+
+**Executor → reviewer** (for example, Codex to Claude):
+
+```text
+Review request · T-014 round 1
+Branch codex/T-014 · head <commit> · PR #<n> (or: branch pushed, no PR yet)
+Handoff: docs/tasks/T-014-figma-bridge.md#handoff
+Not run: <anything the brief asked for that was not run, or "none">
+```
+
+**Reviewer → executor** (for example, Claude to Codex):
+
+```text
+Review result · T-014 round 1 · Fix and recheck (or Pass / Pass with follow-ups)
+Findings: docs/tasks/T-014-figma-bridge.md#review (3 blocking, 2 should-fix)
+Next: fix on the same branch, update the Handoff, then send a review request
+```
+
+In a single-tool mode the same prompts pass between that tool's sessions.
 
 ## Product desk check
 
-Review when a complete reader journey becomes usable and once end to end at milestone close. Bring forward a check when a single change affects edition switching, saved position, access to the text or claims about available content. Bundle documentation and internal housekeeping into the next update. If the last journey check covers the complete milestone on the same revision, reuse its evidence.
+At a stage close, or when one change affects edition switching, saved position, access to the text or claims about available content:
 
-1. Writer and Developer update their existing handoffs. Delivery Lead sends **one** request to the existing Product & Design Lead · Reader Experience chat with the reader outcome, preview and exact revision, main journey, edge case, completed checks and untested environments. Include the Figma frame when the design changed.
-2. Product & Design Lead · Reader Experience tries the paths as a reader and returns **Pass**, **Pass with follow-ups**, or **Fix and recheck**. If the preview is missing or different, record **Pending evidence** and the needed input. Capture the screen or step, impact, expected experience and whether it blocks acceptance. Put optional improvements on the roadmap for consideration.
-3. Coordinator records the product verdict separately from technical acceptance in the existing review, routes fixes to their original owner and requests a focused product recheck. A reader-visible slice closes after both relevant judgments are recorded. Unrelated authorized work can continue. Keep the human reader trial separate.
+1. The Delivery Lead supplies the PM with the exact revision, a preview, the main journey, one edge case, the checks already run and the environments not yet tested.
+2. The PM walks the journeys as a reader, using the `product-review` skill, and records **Pass**, **Pass with follow-ups**, or **Fix and recheck**.
+3. Fixes go back to the original executor as a task round.
+4. Real-reader sessions are recorded separately and outrank both the PM's walkthrough and the audience panel.
 
-## Workflow overview
+## Integration and publication
 
-This diagram summarizes the detailed rules below. Explicit assignments and current holds still govern every continuation, including integration and deployment.
+- The Developer opens the PR only after a Pass and the author's authorisation.
+- The required CI must pass on the exact reviewed head. Then squash-merge.
+- Never weaken branch protection.
+- Deployment is a separate step and needs its own authorisation.
+- The [release runbook](release.md) covers releases.
 
-```mermaid
-flowchart TD
-    goal["Human author: goal and authorization"] --> scope["Coordinator: scope and contracts"]
-    scope --> execute["Developer or Writer: execute and self-check"]
-    execute --> handoff["Owner sends a versioned handoff"]
-    handoff --> review["Coordinator inspects actual files and evidence"]
-    review --> accepted{"Accept this revision?"}
-    accepted -->|Changes required| feedback["Return findings to the original owner"]
-    feedback --> execute
-    accepted -->|Accepted| journey{"Product checkpoint due?"}
-    journey -->|Yes| desk["PM and Designer try the reader journey"]
-    desk -->|Fix and recheck| feedback
-    desk -->|Pass or pass with follow-ups| pr["Coordinator creates a scoped PR when authorized"]
-    journey -->|No| pr
-    pr --> ci["GitHub events run ordinary CI"]
-    ci -->|Failure or changed revision| feedback
-    ci -->|Pass at reviewed head| merge["Coordinator merges the exact reviewed head"]
-    merge --> release{"Release authorized and QA accepted?"}
-    release -->|Yes| deploy["Deploy and verify the release"]
-    release -->|No| preserve["Keep integrated work without deployment"]
-```
+## Budgets and records
 
-## Assignment and lifecycle
-
-Coordinator specifies task, owner, goal, inputs, allowed files, workspace/branch, deliverable, acceptance, dependencies and next authorized boundary. A roadmap, proposal or message receipt is not an assignment. The owner starts one report using the [task brief/handoff template](handoffs/TEMPLATE.md) at assignment, before execution, then appends results/revisions. The board links the brief and summarizes current state only.
-
-The lifecycle is **Assigned → In progress → In review → Changes requested or Accepted → Merged**. Changes requested returns to the original owner, then In review. Accepted is distinct from Merged: authorized integration may still be pending. Merged needs actual Git evidence; a verified already-integrated branch can close without an artificial PR. Deployment is separate, not the implied next state.
-
-**Paused** and **Blocked** are independent holds on the recorded lifecycle state. Record affected scope, reason, responsible party and resume condition. A product hold can coexist with an explicit documentation assignment. No task means ask Coordinator for scope; a hold means preserve recovery and await its stated resolution. Silence, elapsed time and a resumed chat do not lift a hold. Coordinator resolves conflicts; the parent Coordinator owns closure rather than leaving an executor to invent work.
-
-At startup, read AGENTS → explicitly assigned role guide → board → task brief and necessary inputs. Verify the tree and send one brief with role/task, workspace/revision/status, next scoped action and conflicts. This is information, not another approval gate: continue clear authorized work directly. The caller supplies role/path/chat identity; do not guess or claim every tool loads these files automatically. Full history/archive reading is not required.
-
-## Execution, review and revision
-
-1. Execute only the assigned scope with proportionate checks. Preserve others' work; report missing evidence/limits rather than expanding scope.
-2. Append actual paths, results, checks, open questions and recovery to the same handoff. Freeze reviewable files; send Coordinator the path, revision, short scope and open items directly.
-3. Coordinator reads actual files/evidence, verifies as needed and records exact revision, findings and **Accepted**, **Changes requested** or **Insufficient evidence** using the [review format](reviews/TEMPLATE.md). Insufficient evidence leaves In review, or returns a specific evidence request to its owner; it is not acceptance.
-4. Return findings with location, impact, owner and criterion. The original owner revises, updates the same handoff and resubmits. Coordinator rechecks affected work, records closure and preserves history. Changed work does not inherit old acceptance.
-5. After acceptance, Coordinator closes executor tasks or releases only an already authorized next step. Remaining PR/check/merge work is integration, not an instruction to keep editing accepted files. Holds on other scopes remain effective.
-
-Writer's [chapter workflow](../book/planning/chapter-workflow.md) requires analysis/research, detailed outline, examples, evidence boundaries and validation plans first. Accepted analysis plus assigned writing scope precedes prose; manuscripts have a separate review and distinct agreed identifier. Analysis is a document, not another agent. Ordinary wording edits need no new analysis gate; substantive mechanism/evidence/scope changes return to the relevant gate.
-
-## Content, language and evidence
-
-Writer owns the canonical manuscript and diagram meaning. Developer follows the accepted [content contract](content-contract.md) when integration is assigned, without copying bodies into JSX, recursively publishing drafts or inferring translation. Rendering/responsiveness/text alternatives belong to Developer; meaning/example corrections return to Writer. Reviewed drafts, merged sources and publicly rendered chapters are distinct outcomes.
-
-Formal technical/product/process explanations and active code/design comments are English-first. Answer in the user's language; temporary/secondary handoffs may be Chinese. The bilingual book retains Chinese-first manuscript review before English adaptation. Explain mechanisms concretely; distinguish documented behavior, experiments, experience, assumptions and recommendations. Verify volatile claims with primary sources when authorized, respect licenses/attribution and do not invent measurements, sources or experience.
-
-## Messages, records and recovery
-
-The user authorizes direct assignment/handoff/feedback/revision messages among the existing four project-role chats for authorized work. Send paths and useful summaries; no user relay or repeated receipt loop is needed. Chats do not automatically share histories or continuously monitor files. Report failed delivery. Receipt, acknowledgment, silence and timing are not approval.
-
-Use readable outcome names with legacy IDs for traceability. Keep one handoff per meaningful stage, not per feedback paragraph. The board is the only live state summary; do not duplicate its queue/workspaces in stable guides. Reviews record judgment rather than copying full task briefs. Accepted decisions belong in formal sources; private transcripts, conversation identifiers, credentials and unnecessary personal details stay out of this public repository.
-
-Before interruption, append done/not done, uncommitted work, last checks/limits, last reviewed revision, open findings, next action and resume condition to the handoff. Keep enough durable detail to recover without temporary logs or ignored notes. On recovery, reread board/brief/review and verify actual tree/status. Follow the [document/notes policy](agent-notes-policy.md); scratch notes are optional, neither formal sources nor secret storage.
-
-## Git integration and publication
-
-Start new iterations from current remote `main`, with Coordinator coordinating branch/worktree changes. Within applicable user authorization, Coordinator creates a scoped PR after local review, verifies matching reviewed head and successful required checks, then uses permitted squash merge. New commits need affected re-review and their own required checks. Respect protection; never weaken it to finish. Already authorized integration needs no repeated routine confirmation.
-
-Record actual PR/head, acceptance, cloud checks, squash merge and deployment separately; a PR head is not its squash commit. Verify already-equal/included branches rather than manufacture PRs or rewrite history. Access baselines are dated evidence, not permanent guarantees; follow [SECURITY](../SECURITY.md) and [access policy](security/access-policy.md), rechecking live settings when relevant. Installation, external calls, expanded scope, access changes and publication need applicable user authorization. Review/merge does not authorize release or override a current hold.
+- **Size limits:** roadmap two pages; board one screen; PRD about 1,500 words; a review section about one page; a role card about 40 lines.
+- **Authorisation** is stated once, on the board or in the brief.
+- **Dated history** goes to `docs/archive/`. Current pages say what is true now.
+- **Privacy:** keep credentials, private transcripts and private recovery paths out of the public repository. Scratch notes follow the [notes policy](agent-notes-policy.md).

@@ -24,7 +24,7 @@ Date: 2026-11-16 (Australia/Perth). Owner: Coordinator/Reviewer. **Outcome: Insu
 
 ## Scope and actual workspace
 
-Read [AGENTS](../../AGENTS.md), the [board](../coordination.md), [Developer brief](../handoffs/developer/beta1-chapter-reader.md) and [content contract](../content-contract.md) on recovery. Actual checkout: `/Users/haixin/Desktop/code/vibe-coding-then-what`; branch `codex/beta1-chapter-reader`; HEAD/main baseline `a96fd2134c09989667a16d728a9f1b00f21c6580`. The owner brief remains an unfinished r1 execution record; Coordinator does not rewrite it as a completed delivery.
+Read [AGENTS](../archive/AGENTS-2026-11-27.md), the [board](../coordination.md), [Developer brief](../handoffs/developer/beta1-chapter-reader.md) and [content contract](../content-contract.md) on recovery. Actual checkout: `/Users/haixin/Desktop/code/vibe-coding-then-what`; branch `codex/beta1-chapter-reader`; HEAD/main baseline `a96fd2134c09989667a16d728a9f1b00f21c6580`. The owner brief remains an unfinished r1 execution record; Coordinator does not rewrite it as a completed delivery.
 
 All existing changes are preserved. Before this checkpoint,25 tracked/untracked changed paths were inventoried, including the two Coordinator status files. Point-in-time SHA-256 inventory: `/tmp/vctw-coordinator-qa/reader-quota-checkpoint.json`, digest `c0814d68fa9150d764de4d025f022ecc49b805f1fdfa957e4465d9c752f84c28`. It precedes the Coordinator-only checkpoint/spec additions and is not an accepted final deliverable manifest. Use actual current status and the list below if temporary files disappear.
 

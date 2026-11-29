@@ -147,7 +147,7 @@ Private conversation identifiers are kept outside the public repository. The Coo
 
 These are the user-facing execution conversations. Earlier same-conversation subagents remain idle and must not be independently released to duplicate this work. Independent conversations do not automatically share messages: the user/coordinator relays handoffs, and accepted decisions live in these shared files. Creation is not implementation authorization. Each conversation was told to read the three context files, acknowledge, then end its onboarding turn.
 
-Subsequent update: the user chose to remove the Checker conversation; its actual deletion was not verified here. Do not resume that role. Earlier HOLD entries in the creation table are historical, superseded by the current execution gate above. File ownership and handoff are documented in [collaboration](../collaboration.md).
+Subsequent update: the user chose to remove the Checker conversation; its actual deletion was not verified here. Do not resume that role. Earlier HOLD entries in the creation table are historical, superseded by the current execution gate above. File ownership and handoff are documented in [collaboration](collaboration-2026-11-27.md).
 
 ## Handoff process
 

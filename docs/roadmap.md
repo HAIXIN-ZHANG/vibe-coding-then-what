@@ -120,7 +120,7 @@ Visits measure access, not reading or understanding.
 
 ## Waiting on the author
 
-- When Codex has quota again, install the Codex plugin for Claude Code so that Claude can hand tasks to Codex directly ([PDR-006](decisions/pdr-006-two-desk-workflow.md)). Until then, the hand-off runs through the task files and pull requests alone.
+- When Codex has quota again, set up its team: delete the old Codex sessions and follow [team setup](team.md#setting-up-a-team). Hand-offs are relayed by the author; the Codex plugin for Claude Code is optional.
 - Decide when to run the [reader trial](audience/reader-trial-plan.md) with three to five readers, after T-011.
 - Check the V4 reader on a real iPhone and iPad as slices land.
 - Pick the Chinese platforms for Volume II, in Phase 3.

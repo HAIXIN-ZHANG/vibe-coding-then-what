@@ -16,6 +16,8 @@
 
 **Drafts to place** are in [T-004-drafts/](T-004-drafts/).
 
+**Already placed (29 November 2026, at the author's request).** Claude placed the new `AGENTS.md`, `CLAUDE.md` and `docs/collaboration.md`, and rewrote `docs/team.md` with modes, team setup, relay hand-off and model guidance. The old `AGENTS.md` and collaboration page are archived with adjusted links, and the historical files point to the archives. What remains of section 1 is the chapter workflow, the PR template and CODEOWNERS. Sections 2 to 7 are unchanged. Review this part as Pass (not independent) until Codex or the author has read it.
+
 ### 1. Entry and rule files
 
 | Draft | Destination | Before replacing |

@@ -13,9 +13,9 @@ This compatibility entry points to authoritative documents; do not maintain a se
 | [Documentation migration](../product/document-migration.md) | Bounded entry-point changes and read-only recovery checks |
 | [Roadmap](roadmap-2026-11-27.md) | Proposed feature scope, priorities and gates; not execution authorization |
 | [Development History](../development-history.md) | Historical outcomes, decisions and immutable delivery evidence |
-| [AGENTS](../../AGENTS.md) | Agent startup entry and explicitly assigned role guides |
+| [AGENTS](AGENTS-2026-11-27.md) | Agent startup entry and explicitly assigned role guides |
 | [Coordination board](../coordination.md) | Sole current assignments, holds, workspaces and next action |
-| [Collaboration](../collaboration.md) | Detailed four-role ownership, review, recovery and integration workflow |
+| [Collaboration](collaboration-2026-11-27.md) | Detailed four-role ownership, review, recovery and integration workflow |
 
 ## Identity and reading contracts
 
