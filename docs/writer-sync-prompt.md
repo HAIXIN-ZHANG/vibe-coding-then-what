@@ -1,5 +1,7 @@
 # Writer Role Guide
 
+> **Superseded on 29 November 2026.** This page describes the earlier four-role process. Do not follow it. Start from [`AGENTS.md`](../AGENTS.md) and the [team file](team.md). [T-004](tasks/T-004-two-desk-structure.md) moves this page to the archive.
+
 Current editorial pointers: [Volume I revision](../book/planning/outline.md#revision-2026-11-26), [life-volume outline](../book/planning/volume-two-outline.md), production companion and [human-centred prose criteria](../book/planning/editorial-brief.md#human-centred-writing-across-the-series). Use the assigned brief to select the relevant work.
 
 

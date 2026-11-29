@@ -23,7 +23,7 @@ Delivery retains their exact reading entry and original evidence with the assign
 
 ## Workspace and recovery contract
 
-The author's primary checkout remains clean main. Product, Writer, Developer and Delivery use separate assigned branches/worktrees under the [workspace policy](../collaboration.md#workspace-and-main-checkout). Private machine paths, chat identities and archive contents are not public release inputs.
+The author's primary checkout remains clean main. Product, Writer, Developer and Delivery use separate assigned branches/worktrees under the [workspace policy](../archive/collaboration-2026-11-27.md#workspace-and-main-checkout). Private machine paths, chat identities and archive contents are not public release inputs.
 
 On recovery, read AGENTS → the explicit role guide → board → this handoff/review and the linked PRD. Verify the actual baseline, branch, HEAD and working status. Delivery supplies the current role-specific directory/branch and any private sample entry. If no directory is assigned, remain read-only and obtain that assignment; neither the repository root nor a historical worktree is an implicit workspace. Preserve existing changes and do not reconstruct ownership from a chat's default directory.
 

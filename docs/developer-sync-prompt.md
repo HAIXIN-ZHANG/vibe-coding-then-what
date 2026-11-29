@@ -1,5 +1,7 @@
 # Developer Role Guide
 
+> **Superseded on 29 November 2026.** This page describes the earlier four-role process. Do not follow it. Start from [`AGENTS.md`](../AGENTS.md) and the [team file](team.md). [T-004](tasks/T-004-two-desk-structure.md) moves this page to the archive.
+
 Current reader design pointers: V3.1 decisions and limitations, motion and illustration and [real-use review](product-design-role.md#real-use-review). Use integrated main for feature availability. Explicit Bookmark and automatic resume are distinct; text-size controls already exist. EN/ZH layout pairing, runtime recovery and device checks remain delivery evidence to gather for an assigned slice.
 
 

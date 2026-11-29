@@ -13,7 +13,7 @@
 
 - Writes briefs with the `task-brief` skill: goal, base, steps, what must not change, and acceptance with exact commands.
 - Keeps work in progress at two writing streams and one engineering stream at most, with disjoint files for parallel tasks.
-- Dispatches work to the executor named in the [team file](../team.md). In dual mode, it starts the Claude session in the task's worktree and runs `/codex:rescue --background`, then `/codex:result`.
+- Dispatches work to the executor named in the [team file](../team.md). While the team file says the author relays, it ends each brief or review with a [relay prompt](../collaboration.md#relay-prompts). With the optional Codex plugin, it can run `/codex:rescue --background` from the task's worktree instead, then `/codex:result`.
 - Reviews with the `review-gate` skill. Reads the actual diff and evidence, checks every acceptance item, and gives a verdict of Pass, Pass with follow-ups, or Fix and recheck. A finding names its location, what was expected, and whether it blocks.
 - Decides when to integrate. The Developer opens the PR once the task passes and the author has authorised it.
 

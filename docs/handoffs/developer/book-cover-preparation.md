@@ -6,7 +6,7 @@ Owner: Developer. Date: 2026-11-18 (Australia/Perth). Revision: r1, submitted fo
 
 ## Assignment brief
 
-Read [AGENTS](../../../AGENTS.md), [Developer guide](../../developer-sync-prompt.md) and the [active positioning assignment](../../coordination.md#active-positioning-analysis-and-candidate-cover--2026-11-18). Actual checkout: dirty `main@95a6bec69e26cbe13fe9f5d9433ee91e07632091`; retain all existing changes. Coordinator records PR26 merged remotely at `5a0c2d8930962a4e80b9973669fee6d4df56aaad`; this task does not fetch, reconcile the checkout or independently verify remote integration.
+Read [AGENTS](../../archive/AGENTS-2026-11-27.md), [Developer guide](../../developer-sync-prompt.md) and the [active positioning assignment](../../coordination.md#active-positioning-analysis-and-candidate-cover--2026-11-18). Actual checkout: dirty `main@95a6bec69e26cbe13fe9f5d9433ee91e07632091`; retain all existing changes. Coordinator records PR26 merged remotely at `5a0c2d8930962a4e80b9973669fee6d4df56aaad`; this task does not fetch, reconcile the checkout or independently verify remote integration.
 
 The initial assignment requested a byte-for-byte dated candidate copy. Before Developer created any image, Coordinator corrected ownership: the design owner had already saved the canonical candidate at `book/assets/covers/vibe-coding-cover-candidate.png`. Use that single resource read-only; do not create the dated duplicate. Expected PNG size: 1,701,315 bytes; SHA-256: `f3b046043b2bda6898958c3b0d017fc69621e03b788b8cd5fc88702a7f5e2361`. The design owner owns its preservation and Figma BookCover work. Developer verifies the saved asset and writes only this report.
 

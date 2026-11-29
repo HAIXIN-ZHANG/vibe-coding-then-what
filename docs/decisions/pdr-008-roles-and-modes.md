@@ -63,3 +63,12 @@ No task passes through every layer by default.
 - **Rewritten:** `AGENTS.md`, `CLAUDE.md`, the collaboration page, the chapter workflow and the PR template. Drafts are in [T-004-drafts](../tasks/T-004-drafts/). Older references to the "Claude desk" and "Codex desk" now mean the roles that each tool holds in dual mode.
 - **Shared skills:** six instead of four, adding `audience-panel` and `product-review`.
 - **Evidence status:** simulated readers stay labelled as simulated. A panel report can trigger a revision but can never accept one.
+
+## Amendment · relay hand-off and team setup (29 November 2026)
+
+Decided by the author on 29 November 2026.
+
+- **The author relays.** For now, hand-offs between Codex and Claude go through the author, who pastes a short relay prompt from one tool into the other ([format](../collaboration.md#relay-prompts)). The task file stays the record, and the prompt only points to it. Direct dispatch through the Codex plugin remains optional. This amends "Claude orchestrates in one direction" and "no chat relay is needed" above.
+- **Team setup is a procedure.** When the author sets up or rebuilds a team, the tool asks one question: which role group it should hold, the direction-and-review group, the execution group, or all roles. It then proposes sessions with the kind of model and the reasoning effort for each, and creates them after the author approves. The answer is recorded in the [team file](../team.md), so later sessions read it and do not ask again ([procedure](../team.md#setting-up-a-team)).
+- **No model names are fixed in documents.** The team file describes the kind of model and the effort for each role, because models change.
+
