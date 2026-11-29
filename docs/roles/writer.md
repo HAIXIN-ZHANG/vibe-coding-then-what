@@ -22,3 +22,12 @@
 - expand scope without a new brief.
 
 **Done when:** the draft, Handoff and pull request are ready for the Tech Lead's first review. The direction group's acceptance and any audience panel follow, and the author's voice pass comes last.
+
+## Completion, blockers and checks
+
+- Continue the assigned work until its agreed scope and acceptance items are complete. Stop earlier only for a real blocker, a defined checkpoint, or required author approval or action. Record the reason; a summary alone is not completion.
+- For a blocker, record what was tried, the exact point of failure, the available evidence and what is needed to continue.
+- Explicitly list everything not done, not tested or uncertain in the task record and handoff. Do not describe an unrun check as passed.
+- Do not broaden or narrow the task, or change its acceptance criteria, without the required decision. Keep the task's stage boundaries.
+- Run the checks required by the task and those necessary for the actual change. Do not add large unrelated test runs; investigate further only when failures or unresolved concerns justify it.
+- Hand off a requirement-by-requirement account with links to the actual changes and check evidence, so the Tech Lead can inspect the work against the original task.
