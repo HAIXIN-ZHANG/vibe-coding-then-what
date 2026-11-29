@@ -50,7 +50,7 @@ jobs:
     name: Static export (${{ matrix.deployment }})
     needs: quality
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -69,6 +69,8 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # A pull request is checked out as a merge; its first parent is the base.
+          fetch-depth: 2
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -84,13 +86,20 @@ jobs:
         run: npm run ${{ matrix.build_script }}
       - name: Verify exported pages and assets
         run: npm run verify:export
+      # Only a pull request that changes nothing but documentation skips the browser
+      # tests. Pushes to main and manual runs never set this output, so they always test.
+      - name: Check whether only documentation changed
+        id: scope
+        if: ${{ github.event_name == 'pull_request' }}
+        run: node scripts/ci-browser-scope.mjs | tee -a "$GITHUB_OUTPUT"
       - name: Install Chromium for static reading checks
+        if: ${{ steps.scope.outputs.docs_only != 'true' }}
         run: npx --no-install playwright install --with-deps chromium
       - name: Test core reading journeys
-        if: ${{ github.event_name == 'pull_request' || (github.event_name == 'push' && matrix.deployment == 'root') }}
+        if: ${{ steps.scope.outputs.docs_only != 'true' && github.event_name != 'workflow_dispatch' && matrix.deployment == 'root' }}
         run: npm run test:e2e:smoke
       - name: Run the full reading regression suite
-        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && matrix.deployment == 'pages') }}
+        if: ${{ steps.scope.outputs.docs_only != 'true' && (github.event_name == 'workflow_dispatch' || matrix.deployment == 'pages') }}
         run: npm run test:e2e
       - name: Retain failed public browser-check evidence
         if: ${{ failure() }}
