@@ -32,7 +32,7 @@ Each round has these steps:
    - what changed against the plan, and why if it departed;
    - each source checked, with the anchor;
    - every example number, marked fictional or measured.
-4. **Review** by the Delivery Lead: Pass, Pass with follow-ups, or Fix and recheck.
+4. **First review** by the Tech Lead: facts, links and completeness, but not the voice. Then **acceptance** by the PM: Pass, Pass with follow-ups, or Fix and recheck. Every piece is a [checkpoint](../collaboration.md#checkpoints).
 5. **Panel.** F1 and F2: P1, P2. F3 and Part 8: P1, P2, P3. F4 and F5: P1, P2. Simulated readers. Hypotheses only.
 6. **Author voice pass.** Nothing is admitted without it.
 7. **Admission** by the Developer, as in T-007: manifest path and hash, search index, links, `revision: 'revised'`, and the figures.

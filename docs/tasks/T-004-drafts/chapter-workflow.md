@@ -6,10 +6,10 @@ Updated 28 November 2026. This page covers how a chapter goes from plan to publi
 
 | Step | Who | Produces | Moves on when |
 | --- | --- | --- | --- |
-| 1. Revision plan | PM, or the Delivery Lead for a batch | The chapter's question, the reader's starting point, the mechanism and its conditions, the example or figure, joins to its neighbours, and a decision to keep, deepen or merge. Written after reading the whole piece | The plan is in the task brief |
+| 1. Revision plan | PM | The chapter's question, the reader's starting point, the mechanism and its conditions, the example or figure, joins to its neighbours, and a decision to keep, deepen or merge. Written after reading the whole piece | The plan is in the task brief |
 | 2. Draft | Writer | A full draft within the plan, with checkable claims cited | The Handoff lists what changed and what is uncertain |
 | 3. Audience panel | The model that did not write it | Persona reports: where readers stalled, their explanation, revision prompts | Prompts are taken in or explicitly declined |
-| 4. Review | Delivery Lead | A verdict against the plan and the standards below | Pass |
+| 4. Review | Tech Lead (first review), then PM (acceptance) | A verdict against the plan and the standards below | Pass |
 | 5. Voice pass | Author | Accepted wording | The author says so |
 | 6. Intake | Developer | The chapter admitted under the [content contract](../../docs/content-contract.md) with the `chapter-intake` skill | Integrated; publication is separate |
 

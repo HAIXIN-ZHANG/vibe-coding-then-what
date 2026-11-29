@@ -58,7 +58,7 @@ Updated 28 November 2026. This document covers what the next public edition of *
 - **Coverage:** both languages; four paper tones, each in light and dark; reduced motion; denied storage; a failed image.
 - **Audience panel first:** before real readers, the [audience panel](../roles/audience-panel.md) rehearses each flagship piece with the relevant [personas](../audience/personas.md). Its reports are hypotheses for revision, never acceptance.
 - **Human reading:** three to five target readers each read one flagship piece without coaching, then explain the mechanism in their own words. Record where they stalled, separately from what they said.
-- **Who records what:** the Developer records build, test and device results in the task file. The Delivery Lead reviews them, and the PM runs the product desk check. The author gives the final reader verdict.
+- **Who records what:** the Developer records build, test and device results in the task file. The Tech Lead checks them first, and the PM runs the product desk check. The author gives the final reader verdict.
 
 ## Signals after release
 

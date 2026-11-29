@@ -14,7 +14,7 @@ PDR-006 split the work into two tool desks: Claude for judgment, Codex for execu
 | --- | --- | --- | --- |
 | **PM**, product and market | Direction, PRD, priorities, market and reader research, decision records | Stage acceptance: is this the right thing for readers? It does not review every task | [pm](../roles/pm.md) |
 | **Designer** | Reading experience, design system, Figma | Design fidelity on reader-visible tasks | [designer](../roles/designer.md) |
-| **Delivery Lead** | Task breakdown, briefs, sequencing, integration decisions | Task review: was the brief done correctly, with evidence? | [delivery-lead](../roles/delivery-lead.md) |
+| **Delivery Lead** | Task breakdown, briefs, sequencing, integration decisions | Task review: was the brief done correctly, with evidence? | [replaced by the Tech Lead](../roles/tech-lead.md) |
 | **Writer** | Manuscript drafts and adaptations against a revision plan | None | [writer](../roles/writer.md) |
 | **Developer** | Site, tests, tooling, migrations; Git operations after approval | None | [developer](../roles/developer.md) |
 | **Audience panel** | Simulated reader runs from five persona cards | Hypotheses only, never acceptance | [audience-panel](../roles/audience-panel.md) |
@@ -72,3 +72,12 @@ Decided by the author on 29 November 2026.
 - **Team setup is a procedure.** When the author sets up or rebuilds a team, the tool asks one question: which role group it should hold, the direction-and-review group, the execution group, or all roles. It then proposes sessions with the kind of model and the reasoning effort for each, and creates them after the author approves. The answer is recorded in the [team file](../team.md), so later sessions read it and do not ask again ([procedure](../team.md#setting-up-a-team)).
 - **No model names are fixed in documents.** The team file describes the kind of model and the effort for each role, because models change.
 - **Two groups, no fixed tools** (author, 29 November 2026). The roles form two groups: direction and review (PM, Designer, Delivery Lead) and execution (Writer, Developer). With two AI tools, each claims one group. With one tool, it claims both. The rules name no particular AI, so Codex, Claude, Gemini or another tool can hold either group. Only the team file's **Current setup** names the tools in use. At team setup, a tool asks the author which group to claim and confirms the answer. This replaces the "Codex only" and "Claude only" modes above. `AGENTS.md` is the single instruction file for all tools. Tools that read another file name get a one-line file importing it; today that is only `CLAUDE.md`.
+
+## Amendment · Tech Lead in the execution group (29 November 2026)
+
+Decided by the author on 29 November 2026, so that the author relays stages instead of every small task. Where this differs from the text above, this amendment applies.
+
+- **Groups.** Direction and acceptance holds the PM and Designer. Execution holds the Tech Lead, Developer and Writer. The Tech Lead replaces the Delivery Lead's planning, coordination and first review. The PM sets goals and acceptance criteria, and gives the final verdict.
+- **Two levels of review.** The Tech Lead's first review does not replace acceptance. Work is accepted at [checkpoints](../collaboration.md#checkpoints). Some kinds of work must be accepted before they are merged. Other routine work may be merged after the first review, the author's go-ahead and green CI, and is accepted with its stage.
+- **Reports** are usually two to five pages, with a first page for the author.
+- **Models.** Start with a capable main model. If the author is not happy with a stage's results, use a larger model for that role in the next one. Where practical, the Tech Lead runs on a different model from the people it reviews.

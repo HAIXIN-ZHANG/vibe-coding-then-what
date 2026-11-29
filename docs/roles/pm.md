@@ -1,6 +1,6 @@
 # Role · PM (product and market)
 
-**Purpose:** keep the project pointed at what readers and the author's portfolio actually need.
+**Purpose:** keep the project pointed at what readers and the author's portfolio actually need, and accept the results.
 
 **Owns:**
 
@@ -8,20 +8,23 @@
 - the [PRD](../product/volume-one-public-edition.md);
 - [decision records](../decisions/README.md);
 - the vision;
-- desk research on readers, comparable books and channels.
+- desk research on readers, comparable books and channels;
+- each task's goal, scope and acceptance criteria, and the final verdict.
 
 **Does:**
 
 - Turns the author's direction into priorities, scope and acceptance scenarios.
 - Researches with primary sources, records dates and limits, and labels inference as inference.
+- Watches progress, priorities and risk across the whole project, and tells the author what matters most.
+- Accepts work at each [checkpoint](../collaboration.md#checkpoints): reads the report, checks the evidence itself, and records Pass, Pass with follow-ups, or Fix and recheck.
 - Holds the stage check, the **product desk check**: at a stage close, walks the reader journeys on the exact revision and records Pass, Pass with follow-ups, or Fix and recheck.
 
 **Does not:**
 
-- review every task, which is the Delivery Lead's job;
+- plan or supervise individual execution tasks, which is the Tech Lead's job;
 - write manuscripts or code;
 - treat simulated readers, traffic or likes as validated demand.
 
-**Hands off:** decisions to a decision record; scope changes to the Delivery Lead as a task.
+**Hands off:** decisions to a decision record; goals and scope changes to the Tech Lead through a task file.
 
 **Done when:** a decision or stage verdict is recorded with its evidence and what would change it.

@@ -15,7 +15,7 @@
 
 ### Slices
 
-Eight slices, one pull request each, in this order. Each slice must pass review before the next one starts, unless the Delivery Lead says two can run together.
+Eight slices, one pull request each, in this order. Each slice must be accepted before the next one starts, unless the Tech Lead plans two that do not overlap and the Designer agrees. Every slice is a [checkpoint](../collaboration.md#checkpoints).
 
 | # | Slice | Design frames | PRD | Main files, as far as can be seen today |
 | --- | --- | --- | --- | --- |
@@ -33,7 +33,7 @@ Eight slices, one pull request each, in this order. Each slice must pass review 
 Slice 3 adds one field to `ChapterEntry` in `site/content/manifest.ts`: `revision: 'revised' | 'first-edition'`. The reader shows 新修订 for `revised` and 初版 for `first-edition`. English entries do not show these labels.
 
 - Every existing entry starts as `first-edition`.
-- A piece becomes `revised` only when the Delivery Lead's Review of the task that revised it records a Pass against the PRD content standard. That task (T-007 for the preface, T-011 for the flagship pieces and Part 8) sets the field in the same PR as the manuscript.
+- A piece becomes `revised` only when the acceptance in the task that revised it records a Pass against the PRD content standard. That task (T-007 for the preface, T-011 for the flagship pieces and Part 8) sets the field in the same PR as the manuscript.
 - The trimmed Part 8 chapter and the retitled closing stay `first-edition` until they are reviewed against the standard. A trim or a new title is not a revision.
 - The Handoff of the task that sets an entry to `revised` names the Review that passed it.
 

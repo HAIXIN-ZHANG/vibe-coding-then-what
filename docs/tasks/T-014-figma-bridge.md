@@ -5,7 +5,7 @@
 *Delivery Lead, 28 November 2026; updated 29 November. Base: main. **First in the queue (author, 28 November).***
 
 - **Goal.** The author starts one plugin in Figma's desktop app once per session. After that, either group's AI can draw and redraw designs in the author's own Figma draft with no further clicks, and check each result from exported images and a measurement report. This replaces the paid Figma MCP write path, which the author's free Starter plan with a View seat cannot use ([v4 status](../design/v4-status.md)).
-- **Executor.** Developer. **Reviewer.** Delivery Lead and Designer.
+- **Executor.** Developer. **First review.** Tech Lead. **Acceptance.** PM and Designer, at two [checkpoints](../collaboration.md#checkpoints): after step 1, and at the end.
 
 ### How it works
 
@@ -51,7 +51,7 @@ The plugin, the receiver and the schema are generic and go in the public reposit
 
 ### Steps
 
-1. **Prove the loop first, then stop for review.** Build the smallest version, with the token and the localhost-only binding: one frame with one text layer, a PNG sent back, and a second description drawn without restarting the plugin. Also test whether a second variable mode can be created. Record the results in the Handoff and send a review request before building the rest. If the plugin cannot reach the receiver, report that and stop.
+1. **Prove the loop first, then stop for acceptance.** Build the smallest version, with the token and the localhost-only binding: one frame with one text layer, a PNG sent back, and a second description drawn without restarting the plugin. Also test whether a second variable mode can be created. Record the results in the Handoff. After the Tech Lead's first review, wait for acceptance before building the rest. If the plugin cannot reach the receiver, report that and stop.
 2. Write the schema and the variable import.
 3. Write one public example description (`tools/figma-bridge/examples/smoke.json`). It covers:
    - a frame with auto layout;
@@ -84,7 +84,7 @@ The plugin, the receiver and the schema are generic and go in the public reposit
 
 ### Review
 
-The Delivery Lead and Designer review:
+After the Tech Lead's first review, the PM and Designer check:
 
 - the code, especially the network surface;
 - the schema, checking it can express the V4 frames;

@@ -45,7 +45,7 @@ Character counts below are real characters from the comparison edition, about 12
 
 **Phase 1** covers the flagship pieces and Part 8. The other batches below are **Phase 2** maintenance; until then, those pieces carry honest status labels.
 
-Each batch covers one part. Before drafting, the Delivery Lead reads every piece in the part in full and writes a short plan for each one: keep, deepen or merge; the mechanism to explain; the worked example or figure; and the joins to its neighbours.
+Each batch covers one part. Before drafting, the PM reads every piece in the part in full and writes a short plan for each one: keep, deepen or merge; the mechanism to explain; the worked example or figure; and the joins to its neighbours.
 
 1. **Part 8, AI in the product.** Deepen how answers are grounded in the right school's documents, what a tool is allowed to change, what happens when a stream is stopped halfway, and how a release is judged.
 2. **Parts 6 and 7, release and incidents.** Deepen how compatible versions overlap, what costs money, how alerts are written, and how a recovery is proven.

@@ -5,7 +5,7 @@
 **Owns:**
 
 - manuscript drafts and English adaptations named in a brief, in `book/`;
-- the task file's Handoff section.
+- the task file's Handoff section, apart from the stage report.
 
 **Does:**
 
@@ -21,4 +21,4 @@
 - change admitted sources or site files;
 - expand scope without a new brief.
 
-**Done when:** the draft and Handoff are ready for the audience panel and the Delivery Lead's review. The author's voice pass comes last.
+**Done when:** the draft, Handoff and pull request are ready for the Tech Lead's first review. The direction group's acceptance and any audience panel follow, and the author's voice pass comes last.
