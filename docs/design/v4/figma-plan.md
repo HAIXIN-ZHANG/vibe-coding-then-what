@@ -4,9 +4,9 @@
 
 ## In the Figma file
 
-- **Start from V3.1, in the same Figma file** (author, 29 November 2026). With the T-014 bridge, copy the page `00 · Reader / V3.1 / Review` (ID `469:1669`) to a new page, `00 · Reader / V3.2`. Then update the copy to the accepted V4 design. V3.2 is the Figma name for that design; it is not a different design.
-- **Keep the original V3.1 page unchanged,** along with every other existing page, and the shared variables, styles and components. Take a read-only snapshot of V3.1 and what it uses before copying, and compare it after each batch.
-- For each of the 39 frames, reuse and update the matching V3.1 frame in the copy where there is one. Otherwise, add it. Remove frames from the copy only if V4 does not need them; V3.1 still has them. Record which V3.1 frame each V3.2 frame came from. Use one labelled section for each batch.
+- **Update V3.1 in place** (author, 29 November 2026). V3.1 was never built, so there is no need for a separate V3.2. With the T-014 bridge, update the page `00 · Reader / V3.1 / Review` (ID `469:1669`) to the accepted V4 design. Keep its name until the author accepts the result.
+- **Before the first change,** save a named version in Figma and take a read-only snapshot of the page and what it uses. Keep every other existing page, and the shared variables, styles and components, unchanged. Check this after each batch.
+- For each of the 39 frames, update the matching V3.1 frame where there is one. Otherwise, add it. Record which frame was updated and which is new. If V4 does not need an old frame, list its name and ID for the author, and delete it only after they agree to that list. Use one labelled section for each batch.
 - Use English names for pages, sections, frames and layers: `<batch>/<screen>/<edition>/<width>/<state>`, for example `1/Chapter opener/ZH/390/default`.
 - Put the English reviewer caption below each frame, outside the reader interface.
 - Use the real text from the design file. Keep text editable, icons and figures as vectors, and every colour, size and text value tied to the design system's variables where T-014 supports it. List any value that is not.

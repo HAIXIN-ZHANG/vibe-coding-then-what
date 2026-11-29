@@ -4,11 +4,11 @@ Status: **Direction set by the author; details proposed.** On 29 November 2026 t
 
 ## Context
 
-The author accepted V4 as a repository design file, and any Figma copy was only for viewing and editing. The author now wants to update the existing V3.1 design in Figma with the plugin, as V3.2 or in place, and have the execution group build from it. On 29 November the V4 design had not been drawn in Figma. The [T-014](../tasks/T-014-figma-bridge.md) trial could only update one line of text on a small card. [V4 status](../design/v4-status.md) recorded on 28 November that the author's Figma plan and seat cannot use the paid write path. This was checked again on 29 November: the account is still on the Starter plan with a View seat. A read-only check of the existing file worked, but writing through the official connection was not tried.
+The author accepted V4 as a repository design file, and any Figma copy was only for viewing and editing. The author now wants to update the existing V3.1 design in Figma with the plugin, and have the execution group build from it. The author first suggested V3.2 or an update in place. They then chose to update V3.1 directly, because it was never built. On 29 November the V4 design had not been drawn in Figma. The [T-014](../tasks/T-014-figma-bridge.md) trial could only update one line of text on a small card. [V4 status](../design/v4-status.md) recorded on 28 November that the author's Figma plan and seat cannot use the paid write path. This was checked again on 29 November: the account is still on the Starter plan with a View seat. A read-only check of the existing file worked, but writing through the official connection was not tried.
 
 ## Decisions
 
-1. **How it is updated.** The T-014 bridge copies V3.1 to a new V3.2 page in the same file, and the Designer updates that copy to the accepted V4 design. The V3.1 page stays unchanged, so it can be compared with V3.2 or used again. The official Figma connection is not used to make changes.
+1. **How it is updated.** The Designer uses the T-014 bridge to update the existing V3.1 page to the accepted V4 design, in place. Before the first change, the bridge saves a named version in Figma and takes a read-only snapshot. Other pages and shared definitions do not change, and old frames are deleted only from a list the author has agreed to. The official Figma connection is not used to make changes.
 2. **Order.** T-014 comes first, then the V4 drawing in Figma, then [T-010](../tasks/T-010-v4-reader.md). T-010 does not start until the whole drawing is accepted. This does not decide the order of work that does not depend on the design.
 3. **The switch.** Until the drawing is accepted, the [repository design file](../design/v4/reader-v4-design.html) stays the design of record, and the Designer draws from it. The switch happens when all of these are done:
    - all 39 frames in the [drawing plan](../design/v4/figma-plan.md) are drawn;
@@ -24,12 +24,13 @@ The author accepted V4 as a repository design file, and any Figma copy was only 
 
 ## Alternatives
 
+- **Copy V3.1 to a V3.2 page.** This keeps the old page beside the new one, but needs a copying feature. V3.1 was never built, so the author chose a direct update.
 - **Keep the repository file as the source.** T-010 would not wait for Figma, but the author could not work directly on the design the execution group uses.
 - **Use Figma's paid write path.** This needs a plan or seat that the author did not have on 28 November. It is not bought or changed here.
 
 ## Consequences
 
-- T-014 also needs read-only exports, fixed snapshots, protection for edits, safe copies of existing pages and recovery from short disconnections.
+- T-014 also needs read-only exports, fixed snapshots, protection for edits, in-place updates of a single page and recovery from short disconnections.
 - T-010 starts later. The author needs to run the plugin for drawing and for new exports.
 - Each snapshot is a local copy. If it is lost, it must be exported again, and the new hash must match before it can be used for the same slice.
 

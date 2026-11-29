@@ -46,11 +46,12 @@ local receiver (Node, 127.0.0.1 only) ◀── polls every few seconds ── F
    The report also lists every missing font and every failed image or SVG.
 6. **Protect edits.** After each draw, record a fingerprint of each managed frame and everything in it. Cover every property the schema can set, variable links, layer order, and any layers added or removed. Include the definitions of any variables and components the frame uses. Check it immediately before redrawing. If anything differs, or there is no reliable fingerprint, do not change that frame: report what differs and carry on with the others. A description can replace an edited frame only if it names the frame and its current fingerprint, and only after the author has confirmed this in the chat. If a redraw fails, the existing frame must stay as it was. Apply the same protection to shared variables and components. A theme switch that the description asks for is not an edit.
 7. **Read without drawing.** A read-only request exports named frames exactly as they are, including the author's edits and frames the bridge did not draw. It changes nothing in the file, not even plugin data. It writes a new, dated snapshot folder that is never overwritten, with the PNGs, the report, and a SHA-256 hash of every file and of the snapshot as a whole. The report marks any property the bridge cannot read, so that an incomplete snapshot is never treated as complete. An interrupted export is never marked complete.
-8. **Update a copy of an existing page.** A copy request names a source page by its ID and gives the new page a name. It copies the source page's contents to the new page and returns a list matching each source node's ID to its copy. It stops if a page with the new name already exists. Further requests edit nodes in the copy by ID: text, fills, strokes, size, position, layout, type and variable links. They can also add, move or remove nodes there.
-   - Never change the source page, or a shared variable, style or component. If the copy needs a different one, create it under a new V3.2 name and link only the copy to it. Report any instance that still uses a shared component.
-   - Edit protection (point 6) covers the copy too.
-   - Before and after each copy or edit, take a read-only fingerprint of the source page and the shared definitions it uses, and compare them. If the first one cannot be read in full, do not start. If they differ afterwards, stop and report what changed.
-   - If a copy fails partway, report what was created and remove only nodes that the failed request created.
+8. **Update an existing page in place.** A request names one page by its ID, and the nodes on it by theirs. It can change their text, fills, strokes, size, position, layout, type and variable links. It can also add or move nodes on that page. Node IDs stay the same unless a node has to be replaced; report any that change.
+   - Before the first change, save a named version in Figma's version history, and take a read-only snapshot of the page and the shared definitions it uses. If either fails or is incomplete, do not start: say what failed. The snapshot is a record, not a way to restore the file.
+   - Each change names the fingerprint it expects for the node, for existing nodes as well as ones the bridge drew. If it does not match, stop and report the difference (point 6).
+   - Delete existing nodes only if the request lists their IDs and the author has agreed to that exact list in the chat.
+   - Do not change any other page, or a shared variable, style or component. If the page needs a different one, create a new one and link only that page to it. Report any instance that still uses a shared component.
+   - Before and after each request, compare fingerprints of the other pages and the shared definitions. If they differ afterwards, stop and report what changed. If a request fails partway, report exactly what changed and what did not. Do not try to undo it automatically.
 9. **Recover from short disconnections.** Keep retrying at increasing intervals, and show the status in the plugin window. Do not draw the same request twice if only its reply was lost. Stop for a rejected token, an invalid description or an ownership error, and say what to do.
 
 ### Privacy
@@ -60,7 +61,7 @@ The plugin, the receiver and the schema are generic and go in the public reposit
 ### Steps
 
 1. **Prove the loop first, then stop for acceptance.** Build the smallest version, with the token and the localhost-only binding: one frame with one text layer, a PNG sent back, and a second description drawn without restarting the plugin. Also test whether a second variable mode can be created. Record the results in the Handoff. After the Tech Lead's first review, wait for acceptance before building the rest. If the plugin cannot reach the receiver, report that and stop.
-2. Write the schema, including the read-only request, and the variable import. Build edit protection, snapshots, page copies and recovery (points 6 to 9) before any V4 drawing. Test only in a scratch file the author names. Do not use the existing V3.1 file until the final acceptance.
+2. Write the schema, including the read-only request, and the variable import. Build edit protection, snapshots, in-place updates and recovery (points 6 to 9) before any V4 drawing. Test only in a scratch file the author names. Do not use the existing V3.1 file until the final acceptance.
 3. Write one public example description (`tools/figma-bridge/examples/smoke.json`). It covers:
    - a frame with auto layout;
    - text in Spectral and in Noto Serif SC;
@@ -76,7 +77,7 @@ The plugin, the receiver and the schema are generic and go in the public reposit
 - No new npm packages.
 - No third-party Figma plugins or bridges.
 - No Figma REST API tokens.
-- Nothing in the author's existing Figma files. Development and testing happen only in a scratch file that the author names. After the final acceptance, the Designer may use the bridge in the V3.1 file to make and update the V3.2 page. V3.1, every other existing page, and the shared variables, styles and components stay unchanged.
+- Nothing in the author's existing Figma files. Development and testing happen only in a scratch file that the author names. After the final acceptance, the Designer may use the bridge to update the page `00 · Reader / V3.1 / Review` (`469:1669`) in place, as the author decided. Every other existing page, and the shared variables, styles and components, stay unchanged.
 
 ### Acceptance
 
@@ -89,7 +90,7 @@ The plugin, the receiver and the schema are generic and go in the public reposit
   - Drawing a second time leaves nodes the plugin did not create untouched.
 - **Edits are kept.** In a scratch frame, change a text, a colour and a position by hand, add one layer and delete another. Then change a shared variable and a component the frame uses. After each change, a redraw leaves the affected frames and shared definitions as they are and reports the difference. A wrong or old fingerprint cannot replace anything. The current one replaces only the named frame, after the author confirms.
 - **Reading changes nothing.** Export an edited frame and one the bridge did not draw. The file's contents and plugin data are the same before and after. Exporting the same frames again makes a new folder, leaves the first unchanged, and gives the same content hash for the design data, apart from dates and paths. Changing one value changes that hash. Anything that cannot be read is listed.
-- **Copying leaves the source alone.** In the scratch file, build a source page with text, auto layout, variables, styles, and instances of a shared component. Copy it, then edit, add, move and remove nodes in the copy. The source page and shared definitions have the same fingerprints before and after. The ID list is correct, a second copy with the same name is refused, and a forced failure removes only what that request created. The existing unrelated content on another page also stays the same.
+- **Only the named page changes.** In the scratch file, build two pages that share variables, styles and a component. Save a version and a snapshot, then update one page: edit, add and move nodes. The requested changes are made, node IDs stay the same, and the other page and the shared definitions have the same fingerprints before and after. A wrong fingerprint changes nothing. A delete without the agreed list is refused. If saving the version or the snapshot fails, nothing changes. A forced failure reports exactly what changed. Show the saved version in Figma's history, with the author's help.
 - **Recovery.** Stop the receiver briefly, then restart it with the same session token. The plugin reconnects without being restarted. If a draw's reply is lost, it is not drawn twice. A wrong token still stops the plugin. The receiver offers a safe way to keep the token for this restart, without printing or committing it.
 - **Failure reporting.** A missing font, a bad SVG and a missing image file each appear in the report, and the draw does not stop at the first error.
 - `npm run check` still passes. The new files are linted if the existing lint already covers `tools/`; otherwise say so.
@@ -102,7 +103,7 @@ After the Tech Lead's first review, the PM and Designer check:
 - the schema, checking it can express the V4 frames;
 - one round-trip run, comparing the PNGs and the report with the description.
 
-If it passes, the Designer uses the bridge to copy the V3.1 page to V3.2 and bring the copy up to the accepted V4 design, one batch at a time ([drawing plan](../design/v4/figma-plan.md)).
+If it passes, the Designer uses the bridge to bring the existing V3.1 page up to the accepted V4 design, in place and one batch at a time ([drawing plan](../design/v4/figma-plan.md)).
 
 ## Handoff
 
