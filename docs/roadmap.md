@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated 28 November 2026 (Australia/Perth). This page sets the order of work and the conditions for changing it. Decisions live in the [decision records](decisions/README.md); individual tasks live in the [task queue](tasks/README.md). The roadmap used until 27 November, including Delivery Milestones 1–6, is [archived unchanged](archive/roadmap-2026-11-27.md).
+Updated 29 November 2026 (Australia/Perth). This page sets the order of work and the conditions for changing it. Decisions live in the [decision records](decisions/README.md); individual tasks live in the [task queue](tasks/README.md). The roadmap used until 27 November, including Delivery Milestones 1–6, is [archived unchanged](archive/roadmap-2026-11-27.md).
 
 ## Why the project exists
 
@@ -33,7 +33,7 @@ The author, 28 November 2026: the product comes first, and its packaging, includ
 
 ## Now
 
-Phase 1 moves into execution. The author sets up the execution group ([team setup](team.md#setting-up-a-team)). The Developer starts with [T-014](tasks/T-014-figma-bridge.md), and the Writer with the F4 and F5 revisions in [T-011](tasks/T-011-volume-one-flagship-revision.md). The [queue](tasks/README.md) holds the rest. Prepared so far:
+The execution group and its configuration are recorded in [Current setup](team.md#current-setup). Assignments, task status and checkpoint details live in the [queue](tasks/README.md). Prepared so far:
 
 - **Per-chapter revision plans** for the five flagship pieces and for Part 8: done on 28 November ([plans](../book/planning/phase-one-chapter-plans.md), [T-011](tasks/T-011-volume-one-flagship-revision.md)). The PostgreSQL example was desk-traced instead of run ([T-012](tasks/T-012-postgresql-example.md)) and the reader trial is [T-013](audience/reader-trial-plan.md).
 - **Audience-panel rehearsals:** not started; optional before each revision.
@@ -122,7 +122,6 @@ Visits measure access, not reading or understanding.
 
 ## Waiting on the author
 
-- Delete the old execution sessions and set up the new ones ([team setup](team.md#setting-up-a-team)).
 - Decide when to run the [reader trial](audience/reader-trial-plan.md) with three to five readers, after T-011.
 - Check the V4 reader on a real iPhone and iPad as slices land.
 - Promotion as a whole, later and on its own time: channels, platforms and measurement are to be decided.

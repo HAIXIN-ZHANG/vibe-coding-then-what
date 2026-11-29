@@ -111,7 +111,7 @@ Follow-ups:
 1. **Wording, line 52.** Make it clear that the arrow, not the foreign key, “没有…加锁” (trace finding 1).
 2. **Wording, lines 95, 109 and 115.** 乙 is released only when 甲 actually rolls back, not when 甲's INSERT fails (trace finding 2).
 3. **Label, line 203.** Change “纸上推演” to “按 PostgreSQL 18 文档逐句推演，未在数据库上实跑” and link the trace in the Handoff (trace finding 3).
-4. **Figure.** Replace the text timeline (“甲 条件更新一行 ─ 写报名 ─ 提交 …”) with 图 4-x, the two-session timeline: 甲 and 乙 in two lanes against one row of `remaining`, showing the wait, the re-check and the zero rows. This is the plan's most-needed Part 4 figure. It also becomes the static fallback for the Phase 2 interactive figure.
+4. **Figure.** Replace the text timeline (“甲 条件更新一行 ─ 写报名 ─ 提交 …”) with 图 4-x, the two-session timeline: 甲 and 乙 in two lanes against one row of `remaining`, showing the wait, the re-check and the zero rows. This is the plan's most-needed Part 4 figure. It also becomes the static fallback for the Phase 3 interactive figure.
 5. **Figure.** Redraw the text relationship sketch (`enrolments` → `sessions`) in the V4 figure style, keeping its prose description.
 
 

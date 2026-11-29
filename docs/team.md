@@ -5,7 +5,7 @@ Every session reads this page at startup. Its rules name no particular AI: Codex
 ## Current setup
 
 - **Direction and acceptance:** Claude, in one session.
-- **Execution:** Codex. The author recreated its sessions on 29 November. It needs a Tech Lead, a Developer and a Writer. The Tech Lead checks that all three exist and updates this line. First tasks: T-014 for the Developer and the F4 revision in T-011 for the Writer.
+- **Execution:** Codex, with separate Tech Lead, Developer and Writer sessions. The Tech Lead is **核舟 · Tech Lead**; the other session names are **Developer · Reading Platform** and **Writer · Work and Life**. The author approved `gpt-6.2-sol` with High effort for the Developer and Writer; this records the requested configuration, not an independent verification of the runtime settings. The Tech Lead coordinates assignments, progress, first review and rework directly with those sessions. Assignments and task status live only in the [queue](tasks/README.md).
 - **Hand-off:** the author relays short [relay prompts](collaboration.md#relay-prompts) between the tools.
 
 ## Two groups
