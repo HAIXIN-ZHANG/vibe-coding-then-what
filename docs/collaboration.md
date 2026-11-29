@@ -79,7 +79,7 @@ Start a conversation with the author only at a checkpoint, when work is blocked,
 
 ## Shared mailbox
 
-The mailbox is the git-ignored folder `.local/handoff/` in the author's main checkout. From a task worktree, it is `../../handoff/`. It is only for messages between the two groups.
+The mailbox is the git-ignored folder `mailbox/` at the root of the author's main checkout. From a task worktree in `.local/worktrees/<task-id>/`, it is `../../../mailbox/`. Never create another one inside a worktree. It is only for messages between the two groups.
 
 | File | Only this group writes it |
 | --- | --- |

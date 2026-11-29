@@ -1,6 +1,9 @@
 # Local agent scratch notes; not project deliverables.
 /.local/
 
+# Local mailbox between the AI groups; only the author's main checkout has one.
+/mailbox/
+
 # Website dependencies, generated output and local verification.
 node_modules/
 site/.next/
