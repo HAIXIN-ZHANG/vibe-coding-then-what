@@ -14,7 +14,7 @@ Updated 29 November 2026. This page describes how the author and the AI roles wo
 | Developer | Site, tests, tooling, migrations, Git operations | None |
 | Audience panel | Simulated reader runs | None: hypotheses only |
 
-Whoever executes a task never reviews it. With two AIs, the reviewer and the audience panel use the model that did not produce the work. With one AI, review happens in a fresh session that works from the checklist, and the record says plainly that the reviewer is the same model.
+Whoever executes a task never reviews it. With two AI tools, the reviewer and the audience panel use the tool that did not produce the work. With one tool, review happens in a fresh session that works from the checklist, and the record says plainly that the reviewer is the same model. Which tool holds which group is recorded in the [team file](team.md).
 
 ## When a task file is needed
 
@@ -53,35 +53,35 @@ Anything else needs a PR description, CI and a Delivery Lead look at the diff. A
 - Unpublished drafts and private recovery copies stay out of the public main branch. A stash is never their only copy.
 - Main moves only by a reviewed merge.
 
-## Talking between AIs in dual mode
+## Hand-off rules
 
 - **The task file is the record.** Each role writes only its own section. A relay prompt is only a pointer to it.
 - **The author relays by default** (author, 29 November 2026). Each round ends with a short [relay prompt](#relay-prompts), which the author pastes into the other tool. The [team file](team.md) records the current method.
-- **Direct dispatch is optional.** If the author installs the Codex plugin for Claude Code, the Delivery Lead can send a task with `/codex:rescue --background`, collect it with `/codex:result`, and send fixes with `--resume`. The record stays in the task file either way.
+- **Direct dispatch is optional.** If the tools in use can call each other, for example through a plugin that lets one tool start a task in the other, the Delivery Lead may dispatch that way. The record stays in the task file either way.
 - **When the author opens a tool directly,** it reads the queue and the task file and continues from there.
 - **No message is approval:** silence, a received message or time passing does not approve anything.
 
 Four rules keep the hand-offs reliable, however the prompt travels (author, 28 November 2026):
 
-1. **Claim before starting.** Before the first edit, the executor sets the task's status in the [queue](tasks/README.md) to `In progress · <tool> · <branch> · <date>`, for example `In progress · Codex · codex/T-010-s1 · 29 Nov`, and pushes that change with its first commit. A tool never starts a task that the other tool has claimed. If a claimed task has no new commit for three days, the Delivery Lead marks it **Paused**, gives the reason, and asks the author before anyone else takes it.
+1. **Claim before starting.** Before the first edit, the executor sets the task's status in the [queue](tasks/README.md) to `In progress · <tool> · <branch> · <date>`, for example `In progress · Developer (Codex) · codex/T-010-s1 · 29 Nov`, and pushes that change with its first commit. A tool never starts a task that the other tool has claimed. If a claimed task has no new commit for three days, the Delivery Lead marks it **Paused**, gives the reason, and asks the author before anyone else takes it.
 2. **Hand off at every stop.** At each stopping point the executor commits work in progress to the task branch and updates the Handoff. Stopping points include the end of a session, a quota warning and a long wait. The Handoff states what is done, the branch and its head commit, the next step, and anything not yet run. The other tool, or a fresh session, must be able to continue from the task file and the branch alone, never from a chat history. Nothing is left only in an uncommitted working tree or a stash.
-3. **A pull request is the done signal.** The executor finishes a round by writing the Handoff, opening a pull request, or pushing a branch that the Handoff names, and setting the status to `In review`. The reviewer does not wait to be told. At the start of every session Claude reads the queue and the open pull requests, and picks up anything `In review`. This also covers tasks the author ran directly in Codex.
-4. **Say when a review is not independent.** When the reviewer is the same model that executed the task, the verdict reads **Pass (not independent)**. This happens, for example, when Codex is unavailable and Claude does both. The queue shows it that way, and the task needs an independent review by the other model or the author before its phase closes or anything built on it is released.
+3. **A pull request is the done signal.** The executor finishes a round by writing the Handoff, opening a pull request, or pushing a branch that the Handoff names, and setting the status to `In review`. The reviewer does not wait to be told. At the start of every session the direction-and-review group reads the queue and the open pull requests, and picks up anything `In review`. This also covers tasks the author ran directly in a tool.
+4. **Say when a review is not independent.** When the reviewer is the same model that executed the task, the verdict reads **Pass (not independent)**. This happens, for example, when only one tool is available and it does both. The queue shows it that way, and the task needs an independent review by the other model or the author before its phase closes or anything built on it is released.
 
 ## Relay prompts
 
 A relay prompt is at most five lines. It points to files and never carries the content: the findings, evidence and decisions live in the task file. The receiving session reads the task file before acting.
 
-**Executor → reviewer** (for example, Codex to Claude):
+**Executor → reviewer** (execution group to direction-and-review group):
 
 ```text
 Review request · T-014 round 1
-Branch codex/T-014 · head <commit> · PR #<n> (or: branch pushed, no PR yet)
+Branch <tool>/T-014 · head <commit> · PR #<n> (or: branch pushed, no PR yet)
 Handoff: docs/tasks/T-014-figma-bridge.md#handoff
 Not run: <anything the brief asked for that was not run, or "none">
 ```
 
-**Reviewer → executor** (for example, Claude to Codex):
+**Reviewer → executor** (direction-and-review group to execution group):
 
 ```text
 Review result · T-014 round 1 · Fix and recheck (or Pass / Pass with follow-ups)

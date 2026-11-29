@@ -4,7 +4,7 @@ Each section is written once per round by the role named. A rework round appends
 
 ## Brief
 
-*Delivery Lead, <date>. Base: <commit or "main after T-yyy">. Mode: <dual / Codex only / Claude only>.*
+*Delivery Lead, <date>. Base: <commit or "main after T-yyy">. Tools: <two tools / one tool>, as in the team file.*
 
 - **Goal:** what is true when this is done, for a reader or for the repository.
 - **Executor:** Writer or Developer, as held in the [team file](../team.md).

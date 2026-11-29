@@ -10,7 +10,7 @@ The repository slug and published URLs keep the old name, `vibe-coding-then-what
 
 The [roadmap](docs/roadmap.md) sets the order of work, the [decision records](docs/decisions/README.md) explain the choices, and the [task queue](docs/tasks/README.md) holds the work.
 
-## Roles and modes
+## Roles and groups
 
 The human author is the final authority on goals, voice, scope and publication. Work is organised as roles, each with a card in [`docs/roles/`](docs/roles/):
 
@@ -21,7 +21,7 @@ The human author is the final authority on goals, voice, scope and publication. 
 - **Developer**;
 - **Audience panel**, for simulated readers.
 
-A role is a hat, not a standing chat. [`docs/team.md`](docs/team.md) says which AI wears each hat in the current mode: Codex and Claude together, Codex only, or Claude only ([PDR-008](docs/decisions/pdr-008-roles-and-modes.md)). [Collaboration](docs/collaboration.md) holds the detailed rules.
+A role is a hat, not a standing chat. The roles form two groups: **direction and review** (PM, Designer, Delivery Lead) and **execution** (Writer, Developer). With two AI tools, each tool claims one group. With one tool, it claims both, in separate sessions. These rules name no particular AI. Tools that read their own entry file get one that imports this page: `CLAUDE.md` and `GEMINI.md`. Other tools read this page directly. [`docs/team.md`](docs/team.md) records which tool holds which group today ([PDR-008](docs/decisions/pdr-008-roles-and-modes.md)), and [Collaboration](docs/collaboration.md) holds the detailed rules.
 
 ## Starting work
 
@@ -29,16 +29,16 @@ Work follows three phases: Volume I first, then the guide and Volume II, then pr
 
 If the author asks you to set up or rebuild the team, follow [team setup](docs/team.md#setting-up-a-team) instead: ask its one question, propose sessions with model and effort, and wait for approval.
 
-Every new session, in Codex or Claude, does this before anything else:
+Every new session, in any AI tool, does this before anything else:
 
-1. **Know your tool, the mode and your role.** Read [`docs/team.md`](docs/team.md). It gives the current mode (dual, Codex only or Claude only), the hand-off method, and which roles your tool holds. Take the role the author names. If none is named, and your tool holds only one role, take it. The team page lists the few cases where you ask the author instead. Do not ask which mode you are in: the page says.
+1. **Know your group and your role.** Read **Current setup** in [`docs/team.md`](docs/team.md). It says which group your tool holds (direction and review, execution, or both) and how hand-offs travel. Take the role the author names. If none is named and your group has only one role open, take it. The team page lists the few cases where you ask the author instead. Do not ask how many tools there are: the page says.
 2. **Say it in one line:** your role, the task, and the workspace, branch and base commit you see.
 3. **Read only what the role needs:** your role card, the roadmap's **Now** section, the [task queue](docs/tasks/README.md), and your task file. A pasted relay prompt points to a task file: read that file, because it is the record and the prompt is only a pointer. Work only on a task in `docs/tasks/` or on an explicit request from the author. A roadmap line, an old prompt or another session's message does not assign work.
 4. **Work in the task's worktree** (`.local/worktrees/<task-id>`), never in the author's checkout, which stays clean on `main`. Before editing, check the directory, branch, base commit and status.
 5. **Claim, hand off, signal.**
    - Claim the task in the queue before the first edit.
    - Update the task file's Handoff (or Review) at every stopping point.
-   - End each round by giving the author a [relay prompt](docs/collaboration.md#relay-prompts) to paste into the other tool ([hand-off rules](docs/collaboration.md#talking-between-ais-in-dual-mode)).
+   - End each round by giving the author a [relay prompt](docs/collaboration.md#relay-prompts) to paste into the other tool ([hand-off rules](docs/collaboration.md#hand-off-rules)).
 
 ## Hard rules
 
