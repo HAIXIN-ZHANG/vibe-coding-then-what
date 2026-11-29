@@ -8,7 +8,7 @@ The author accepted V4 as a repository design file, and any Figma copy was only 
 
 ## Decisions
 
-1. **How it is updated.** The Designer uses the T-014 bridge to update the existing V3.1 page to the accepted V4 design, in place. Before the first change, the bridge saves a named version in Figma and takes a read-only snapshot. Other pages and shared definitions do not change, and old frames are deleted only from a list the author has agreed to. The official Figma connection is not used to make changes.
+1. **How it is updated.** The Designer uses the T-014 bridge to update the existing V3.1 page to the accepted V4 design, in place. Before the first change, the bridge saves a named version in Figma and takes a read-only snapshot. Other pages and shared definitions do not change, except that the `Bridge trial` test page is deleted at the author's request, and old frames are deleted only from a list the author has agreed to. The official Figma connection is not used to make changes.
 2. **Order.** T-014 comes first, then the V4 drawing in Figma, then [T-010](../tasks/T-010-v4-reader.md). T-010 does not start until the whole drawing is accepted. This does not decide the order of work that does not depend on the design.
 3. **The switch.** Until the drawing is accepted, the [repository design file](../design/v4/reader-v4-design.html) stays the design of record, and the Designer draws from it. The switch happens when all of these are done:
    - all 39 frames in the [drawing plan](../design/v4/figma-plan.md) are drawn;
