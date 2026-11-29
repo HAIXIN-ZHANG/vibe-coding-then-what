@@ -6,7 +6,7 @@ Describe the concrete change and why it is needed.
 
 - Task file: `docs/tasks/T-xxx-….md`
 - Reviewed revision (head SHA):
-- Mode and reviewer: dual / Codex only / Claude only. Say whether the reviewer is the same model as the executor.
+- Reviewer: say whether the reviewer is the same model as the executor.
 
 ## Verification
 

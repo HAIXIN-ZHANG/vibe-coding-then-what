@@ -14,7 +14,7 @@
 
 - Turns the author's direction into priorities, scope and acceptance scenarios.
 - Researches with primary sources, records dates and limits, and labels inference as inference.
-- Holds the stage check, the **product desk check**: at a stage close, walks the reader journeys on the exact revision and records Pass, Pass with follow-ups, or Fix and recheck. Uses the `product-review` skill.
+- Holds the stage check, the **product desk check**: at a stage close, walks the reader journeys on the exact revision and records Pass, Pass with follow-ups, or Fix and recheck.
 
 **Does not:**
 
