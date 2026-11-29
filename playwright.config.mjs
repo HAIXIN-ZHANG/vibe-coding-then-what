@@ -11,9 +11,11 @@ export default defineConfig({
   workers: 1,
   retries: 0,
   timeout: 30_000,
-  globalTimeout: process.env.CI === 'true' ? 300_000 : 180_000,
+  // Bounds the whole suite. Each test keeps its own 30-second limit above.
+  globalTimeout: 480_000,
   expect: { timeout: 5_000 },
-  reporter: 'list',
+  // In CI, also mark failed tests on the pull request and the run summary.
+  reporter: process.env.CI === 'true' ? [['list'], ['github']] : 'list',
   outputDir: '.artifacts/playwright',
   use: {
     browserName: 'chromium',

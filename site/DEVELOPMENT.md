@@ -37,7 +37,7 @@ Reading settings live on the device. Appearance and text size have independent r
 
 ## Maintained browser verification
 
-Run the smoke group with `npm run test:e2e:smoke` and the full suite with `npm run test:e2e`. Use the freshly built deployment prefix for both. The suite exercises navigation, actual search results, stored reading positions, passage tools and movement between books. Resize from each starting width. Inspect the diagram, the paragraph beside it and the keyboard target after closing an overlay. Device emulation can check responsive behaviour. Record physical-device or assistive-technology observations separately.
+Run the smoke group with `npm run test:e2e:smoke` and the full suite with `npm run test:e2e`. Use the freshly built deployment prefix for both. The [release guide](../docs/release.md#browser-checks-while-the-design-evolves) says which tests CI runs and when. The suite exercises navigation, actual search results, stored reading positions, passage tools and movement between books. Resize from each starting width. Inspect the diagram, the paragraph beside it and the keyboard target after closing an overlay. Device emulation can check responsive behaviour. Record physical-device or assistive-technology observations separately.
 
 ### Design stability and release verification gates
 

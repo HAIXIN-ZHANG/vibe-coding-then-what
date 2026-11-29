@@ -87,10 +87,38 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+  # An automatic release that a newer main has already replaced is skipped, not failed.
+  # The deploy job still makes its own check immediately before deploying.
+  freshness:
+    name: Check for a newer main revision
+    needs: build
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      current: ${{ steps.compare.outputs.current }}
+    steps:
+      - name: Compare this release with main
+        id: compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          current_sha="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/main" --jq .object.sha)"
+          if test "$RELEASE_SHA" = "$current_sha"; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          elif test "$GITHUB_EVENT_NAME" = workflow_run; then
+            echo "current=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Nothing was deployed::A newer main revision exists, and its own release follows if its checks pass."
+          else
+            echo "A newer main revision exists; refusing stale deployment."
+            exit 1
+          fi
+
   deploy:
     name: Deploy validated Pages artifact
-    needs: build
-    if: ${{ github.repository == 'HAIXIN-ZHANG/vibe-coding-then-what' && ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success')) }}
+    needs: [build, freshness]
+    if: ${{ needs.freshness.outputs.current == 'true' && github.repository == 'HAIXIN-ZHANG/vibe-coding-then-what' && ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success')) }}
     permissions:
       contents: read
       pages: write
