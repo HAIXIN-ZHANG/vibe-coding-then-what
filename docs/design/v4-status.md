@@ -35,7 +35,12 @@ The author wants a modern, high-quality, Apple-like feel.
 
 It also holds the V3.1 → V4 change table, the layout, type and motion rules, and the acceptance table for [T-010](../tasks/T-010-v4-reader.md). The same page is published as an author-private artifact (https://claude.ai/artifact/Mi5obCcxQMJBLMHL9Tw2Fp, version 7); edit both together.
 
-The V4 drawing depends on T-014. [T-014](../tasks/T-014-figma-bridge.md) builds a start-once plugin. With it, Claude and Codex can draw this design into the author's free Figma draft and check the result, because the paid Figma MCP write path is not available on the author's plan. The author's seat is View, so the V3.1 file stays read-only as history. PDR-011 does not change the plan or the seat.
+The V4 drawing depends on T-014. [T-014](../tasks/T-014-figma-bridge.md) builds a start-once plugin. With it, Claude and Codex can draw this design into the author's free Figma draft and check the result, without Figma's official connection for writing. There are two separate routes:
+
+- **Official Figma connection.** On 29 November, the account was on the Starter plan with a View seat. A read-only check worked. Writing was not tried, and this route is not used to make changes.
+- **The T-014 plugin, run by the author in the desktop app.** Its step 1 trial drew and updated a small test card in the V3.1 file. The full plugin, and updating existing pages, have not been built or checked yet.
+
+V3.1 will be updated in place with the plugin, as PDR-011 says. This replaces the note in the design page, from 28 November, that the V3.1 file is kept unchanged as history. Nothing in V3.1 has been updated to V4 yet.
 
 ## Design-system follow-up
 
