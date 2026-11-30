@@ -1,6 +1,6 @@
 # V4 cover ideas
 
-*Designer, 30 November 2026. **Ideas saved for later: not accepted, and not started.** The author decides when this work begins.*
+*Designer, 30 November 2026. **Ideas saved for later: not accepted, and not started.** The author decides when this work begins. The overall style and page layouts come first; covers and illustrations are added gradually later (author, 30 November).*
 
 ## Direction the author chose
 
@@ -28,5 +28,5 @@ The three covers would share one layout system, and each would have its own colo
 - Remove the tilted 3D book, the dark spine strip and the blue shadow.
 - Make all three ideas for the first book in English and Chinese. Show each one on the phone and desktop home page, with small float and letter covers to check the set.
 - Possible motion: the chairs appear in turn and one stays empty. It takes less than a second, plays once per visit and never delays the button. With reduced motion, show the finished cover straight away.
-- The author chooses a cover before the home page and the move from the cover into the book are mocked up. Figma comes after the author accepts those mock-ups.
+- Until then, the home page and part openers must work without a cover picture or illustration, and leave room to add one without changing the layout.
 - Leave the current PDF and its cover unchanged.
