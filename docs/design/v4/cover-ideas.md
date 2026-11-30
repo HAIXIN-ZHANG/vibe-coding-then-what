@@ -1,12 +1,14 @@
 # V4 cover ideas
 
-*Designer, 30 November 2026. **Ideas saved for later: not accepted, and not started.** The author decides when this work begins. The overall style and page layouts come first; covers and illustrations are added gradually later (author, 30 November).*
+*Designer, 30 November 2026. **Ideas saved for later: not accepted, and not started.** The author decides when this work begins. Covers and illustrations are added gradually, after the overall design (author, 30 November).*
 
-## Direction the author chose
+## What is settled
 
-On 30 November the author chose a modern magazine feel, a well-designed cover as the focus of the home page, more noticeable motion on key pages, and keeping the reading experience that already works. The author has not accepted the ideas below.
+V4 keeps its look, colours, type and layout. It also keeps the tilted 3D book on the home page, which two of the 12 accepted motion effects use. A new cover changes only the picture on that book, not the pages around it. The magazine direction considered earlier on 30 November is no longer used. **The author has not accepted any idea below.**
 
-## One everyday object for each book
+The current artwork shows the author, two cats and a blue route, with the old Volume I titles. Before using any of it in a new cover, check where it came from and the right to use it.
+
+## Possible objects
 
 | Book | Object | Why |
 | --- | --- | --- |
@@ -14,19 +16,12 @@ On 30 November the author chose a modern magazine feel, a well-designed cover as
 | 《活交给 AI，我去钓会儿鱼》 / *Leave It to the Agents. I'm Going Fishing.* | A fishing float | It comes from the title |
 | 《省下来的时间，去哪儿了？》 / *Where Does the Saved Time Go?* | A letter | The outline starts with an ordinary letter |
 
-The three covers would share one layout system, and each would have its own colour and object. The objects for the second and third books first test whether the set works together and may change.
-
-## Three ideas for the first book
-
-1. **A row of chairs with one empty.** It tells the story most clearly and suits motion best. This is the Designer's current preference.
-2. **One very large empty chair, partly outside the frame.** It has the strongest magazine feel.
-3. **A very large “Then What?” / “然后呢？” with a small empty chair.** It relies mostly on type.
+Another option is to keep the author, the cats and the blue route. Whether to use these, the objects or both is the author's choice when this work starts.
 
 ## When the work starts
 
-- Draw all the artwork ourselves, without AI image generation or stock images. Ask the author before downloading a font.
-- Remove the tilted 3D book, the dark spine strip and the blue shadow.
-- Make all three ideas for the first book in English and Chinese. Show each one on the phone and desktop home page, with small float and letter covers to check the set.
-- Possible motion: the chairs appear in turn and one stays empty. It takes less than a second, plays once per visit and never delays the button. With reduced motion, show the finished cover straight away.
-- Until then, the home page and part openers must work without a cover picture or illustration, and leave room to add one without changing the layout.
-- Leave the current PDF and its cover unchanged.
+- Compare a few small ideas with the author before making a full set. Show each one on V4's existing phone and desktop home pages.
+- Agree with the author how the artwork will be made. Ask before downloading a font.
+- Check that each cover works with V4's 3D book, four page tones and three accents, and with the accepted cover effects. Any other motion needs a new decision.
+- Make English and Chinese covers with the current titles.
+- Until then, keep V4's current cover design. Leave the current PDF and its cover unchanged.
