@@ -4,9 +4,9 @@ How the author and the AI roles work together. Who holds which group of roles is
 
 ## The loop
 
-1. **Goal.** The PM writes a task file from the [template](tasks/TEMPLATE.md): the goal, the scope and what counts as done. The Designer adds the design if there is one. The task joins the [queue](tasks/README.md).
-2. **Plan and claim.** The Tech Lead adds the approach and gives the task, or part of it, to the Developer or Writer. That person sets the queue status to `In progress · <role> · <branch>` before the first edit. Nobody starts work someone else has claimed.
-3. **Work.** The Developer or Writer works on the task branch and keeps the **Handoff** current at every stop: the end of a session, a quota warning or a long wait. It says what is done, the branch and head commit, the next step and what was not run. Anyone can then continue from the file alone. At the end of a round, they open or update the pull request.
+1. **Goal.** The PM writes a task file from the [template](tasks/TEMPLATE.md): the goal, the scope and what counts as done. For design work, the Designer adds the proposal and references ([how design work runs](decisions/pdr-013-design-split.md)). The task joins the [queue](tasks/README.md).
+2. **Plan and claim.** The Tech Lead adds the approach and gives the task, or part of it, to the Developer, Visual Designer or Writer. That person sets the queue status to `In progress · <role> · <branch>` before the first edit. Nobody starts work someone else has claimed.
+3. **Work.** The person doing the task works on its branch and keeps the **Handoff** current at every stop: the end of a session, a quota warning or a long wait. It says what is done, the branch and head commit, the next step and what was not run. Anyone can then continue from the file alone. At the end of a round, they open or update the pull request.
 4. **First review.** The Tech Lead reads the diff or draft and the evidence, and records **Sent back** or **Ready for acceptance** in the Review section.
 5. **Checkpoint.** When a [checkpoint](#checkpoints) is reached, the Tech Lead sets the status to `In review` and gives the author a [stage report](#stage-reports) and a [relay prompt](#relay-prompts).
 6. **Acceptance.** The PM, with the Designer for anything readers see, checks the evidence itself and not only the report. The verdict in the Review section is Pass, Pass with follow-ups, or Fix and recheck. Fixes go back through the Tech Lead.

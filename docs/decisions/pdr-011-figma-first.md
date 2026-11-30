@@ -1,6 +1,6 @@
 # PDR-011 · Figma is always the first design source for the frontend
 
-Status: **Direction set by the author; details proposed.** On 29 November 2026 the author said that Figma must be finished first, and that it should be Codex's first reference. Later that day, they added that Figma is always the frontend's first source of truth, and that V4 can be drawn directly. The PM and Designer wrote the details below. They take effect when the author approves the merge. Decision-maker: author. Recorded against main `86ac73d`. This amends decision 1 of [PDR-010](pdr-010-v4-acceptance-and-edition.md).
+Status: **Direction set by the author; details proposed.** On 29 November 2026 the author said that Figma must be finished first, and that it should be Codex's first reference. Later that day, they added that Figma is always the frontend's first source of truth, and that V4 can be drawn directly. The PM and Designer wrote the details below. They take effect when the author approves the merge. Decision-maker: author. Recorded against main `86ac73d`. This amends decision 1 of [PDR-010](pdr-010-v4-acceptance-and-edition.md). On 30 November, [PDR-013](pdr-013-design-split.md) changed who draws and checks V4. The decisions below use the new roles.
 
 ## Context
 
@@ -8,16 +8,16 @@ The author accepted V4 as a repository design file, and any Figma copy was only 
 
 ## Decisions
 
-1. **Draw V4 directly.** The author creates a new Figma file for V4, and the Designer draws the accepted design there with the T-014 bridge. The V3.1 file stays as it is. The official Figma connection is not used to make changes. The `Bridge trial` test page is left over in the V3.1 file. The author can delete it by hand at any time; the bridge and the other roles do not delete it.
-2. **Order.** T-014 comes first, then the V4 drawing in Figma, then [T-010](../tasks/T-010-v4-reader.md). T-010 does not start until the whole drawing is accepted. This does not decide the order of work that does not depend on the design.
-3. **Figma is always the first source for the frontend's look.** Design changes go into Figma first, then into code. No frontend design work starts without an accepted Figma design for it, and T-010 waits for all of V4. The [repository design file](../design/v4/reader-v4-design.html) is the Designer's input for drawing V4, not something the execution group builds from. V4 is ready to build from when all of these are done:
-   - all 39 frames in the [drawing plan](../design/v4/figma-plan.md) are drawn;
-   - the Designer has compared every export with the design file;
-   - the Tech Lead has checked the exports independently;
+1. **Draw V4 directly.** The author creates a new Figma file for V4, and the Visual Designer draws the accepted design there with the T-014 bridge. The V3.1 file stays as it is. The official Figma connection is not used to make changes. On 29 November the author had the file that holds V3.1 renamed `Editorial Reader Archive · V1–V3.1`. Its `Bridge trial` test page was already gone, and nothing was deleted. The bridge and the execution group, including the Visual Designer, never use this file.
+2. **Order.** T-014 comes first, then the V4 drawing in Figma, then [T-010](../tasks/T-010-v4-reader.md). T-014's live check is the first V4 drawing (author, 29 November; the Visual Designer draws it under PDR-013). T-010 does not start until the whole drawing is accepted. This does not decide the order of work that does not depend on the design.
+3. **Figma is always the first source for the frontend's look.** Design changes go into Figma first, then into code. No frontend design work starts without an accepted Figma design for it, and T-010 waits for all of V4. The [repository design file](../design/v4/reader-v4-design.html) is the reference for drawing V4. The Developer does not build from it. V4 is ready to build from when all of these are done:
+   - all 39 frames and the 12 motion boards in the [drawing plan](../design/v4/figma-plan.md) are drawn;
+   - the Tech Lead has checked every export and report against the references;
+   - the Designer has then compared them with the design file and the motion page;
    - the author has accepted the design in Figma.
 
    The acceptance is recorded in T-014, with its date and its snapshot.
-4. **What each source covers.** Figma covers layout, appearance and the states it shows. The repository file is the backup once V4 is accepted. It also covers what Figma does not show, such as motion, focus, keyboard use and where data comes from. If the two disagree, Figma wins, and the executor reports the difference before building it. The [PRD](../product/volume-one-public-edition.md), accessibility rules and browser support still apply.
+4. **What each source covers.** Figma covers layout, appearance and the states it shows. The repository file is the backup once V4 is accepted. It also covers what Figma does not show, such as focus, keyboard use and where data comes from. Exact motion behaviour is on the [motion page](../design/v4/motion.md) ([PDR-012](pdr-012-v4-motion.md)). If the two disagree, Figma wins, and the executor reports the difference before building it. The [PRD](../product/volume-one-public-edition.md), accessibility rules and browser support still apply.
 5. **Build from a fixed snapshot.** Each T-010 slice names one read-only export from Figma, with its PNGs, measurement report, date and content hash. Later edits in Figma do not change a slice that has started. The Designer decides whether they go into the brief with a new snapshot.
 6. **Protect the author's edits.** The bridge never overwrites a frame that has changed since it last drew it. It stops and reports the difference. The frame is replaced only if the author confirms in the chat, for that frame and that exact version.
 7. **Privacy.** Descriptions of real screens and their exports stay in the git-ignored `.local/figma-bridge/` folder.

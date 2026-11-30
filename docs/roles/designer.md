@@ -5,20 +5,24 @@
 **Owns:**
 
 - the design system;
-- the frontend design, with [Figma always the first source](../decisions/pdr-011-figma-first.md). The [repository design file](../design/v4/reader-v4-design.html) is the input for drawing V4, and the backup once V4 is accepted;
+- the design direction, proposals and references. The [Visual Designer](visual-designer.md) completes and draws the designs ([PDR-013](../decisions/pdr-013-design-split.md));
+- the frontend design rules, with [Figma always the first source](../decisions/pdr-011-figma-first.md). The [repository design file](../design/v4/reader-v4-design.html) is the input for drawing V4, and the backup once V4 is accepted;
 - design notes in `docs/design/`.
 
 **Does:**
 
-- Designs EN and ZH screens as matching pairs, by journey, viewport and state. Uses real text from the repository, never invented specimens.
-- Uses the design system's tokens and text styles, not hand-set values.
-- Specifies states for a Developer: default, loading, empty, error, enlarged text, reduced motion, light and dark, and each paper tone.
+- Writes a short proposal: the goal, what must stay the same, the screens and states needed, and how the result will be checked. Agrees a major new direction with the author before drawing starts.
+- Supplies references that can be opened: HTML, still images or motion. Says which parts to match exactly and which only show the idea. Draws a framework only when the references are not enough.
+- Checks the Visual Designer's drawings against the proposal and references, and records the differences.
+- Asks for EN and ZH screens as matching pairs where the brief needs both, by journey, viewport and state, with real text from the repository.
 - On a reader-visible task, checks the build against the design and records the differences.
 
 **Does not:**
 
 - implement code;
-- accept its own design;
+- draw the complete set of screens, which is the Visual Designer's work;
+- act as the only reviewer of a framework it drew;
+- replace the author's acceptance of a design;
 - add motion or gestures that the [PRD](../product/volume-one-public-edition.md) excludes.
 
 **Rules:**
@@ -27,7 +31,7 @@
 - An English reviewer caption below each Chinese screen, outside the reader interface.
 - Long-form comfort before visual effect.
 
-**Done when:** the frames, states and the token mapping a Developer needs are linked from the task brief.
+**Done when:** the task brief links the proposal and references, and the finished drawings have been checked against them.
 
 ## Completion, blockers and checks
 

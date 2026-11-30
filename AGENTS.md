@@ -15,7 +15,7 @@ The [roadmap](docs/roadmap.md) sets the order of work, the [decision records](do
 The author is the final authority on goals, voice, scope and publication. The AI roles form two groups:
 
 - **Direction and acceptance:** PM and Designer;
-- **Execution:** Tech Lead, Developer and Writer.
+- **Execution:** Tech Lead, Developer, Visual Designer and Writer.
 
 Two AI tools split the groups between them; one tool holds both. These rules name no particular AI. The [team file](docs/team.md) records which tool holds which group today. The [collaboration page](docs/collaboration.md) holds the working rules, and the [role cards](docs/roles/) say what each role does. This file is the one set of instructions for every AI. A tool that reads a different file name gets a one-line file that imports this one. `CLAUDE.md` is that file for Claude Code. If another tool joins, add the same kind of file for it, for example `GEMINI.md` containing only `@AGENTS.md`.
 
@@ -33,7 +33,7 @@ Work follows three phases: Volume I, then the guide and Volume II, then promotio
 
 ## Design and private material
 
-- **Figma is always the first source for frontend design** ([PDR-011](docs/decisions/pdr-011-figma-first.md)). Change a design in Figma before changing code, and build only from an accepted Figma design. T-010 waits for the author to accept all of V4 there. The Designer draws V4 from [`docs/design/v4/reader-v4-design.html`](docs/design/v4/reader-v4-design.html) ([status](docs/design/v4-status.md)), which is the backup once V4 is accepted.
+- **Figma is always the first source for frontend design** ([PDR-011](docs/decisions/pdr-011-figma-first.md)). Change a design in Figma before changing code, and build only from an accepted Figma design. T-010 waits for the author to accept all of V4 there. The Designer supplies the proposal and references, the Visual Designer draws, and the author accepts ([PDR-013](docs/decisions/pdr-013-design-split.md)). V4 is drawn from [`docs/design/v4/reader-v4-design.html`](docs/design/v4/reader-v4-design.html) ([status](docs/design/v4-status.md)), which is the backup once V4 is accepted.
 - The author's design system is private. A git-ignored local copy, never committed, lives in `.local/design-system/` in the **author's main checkout**. Worktrees do not contain it: from `.local/worktrees/<task-id>/`, read it at `../../design-system/`.
 
 ## Hard rules

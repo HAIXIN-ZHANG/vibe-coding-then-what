@@ -66,6 +66,18 @@ local receiver (Node, 127.0.0.1 only) ◀── polls every few seconds ── F
 9. **Draw in the V4 design file.** The session names one exact file and its purpose: `scratch` or `design`. In a `design` file, allow only `draw` and `snapshot`, and refuse every other operation before any change. Edit protection, version saving and the whole-frame failure rule all still apply. Check the file key and purpose on each request and again before each change. A scratch session cannot open the V4 file, or the other way round. Changing the purpose needs a new session and a new token. The author confirms the exact V4 file in the chat before the first `design` session. Never use the V3.1 file for either purpose.
 10. **Recover from short disconnections.** Keep retrying at increasing intervals, and show the status in the plugin window. Do not draw the same request twice if only its reply was lost. Stop for a rejected token, an invalid description or an ownership error, and say what to do.
 
+11. **Reuse shared resources across draws.** This replaces creating new variables and components for every draw. On 30 November the Designer approved the Tech Lead's proposal with the changes marked *Added*, then updated the roles for [PDR-013](../decisions/pdr-013-design-split.md). If this point differs from the proposal, this point applies.
+   - **Identity.** A registry in the file links each stable key, kind and revision to its Figma ID and fingerprint. It covers variables and aliases, text and effect styles, components, component sets and variants. Names are only labels. Draws, reconnections and restarts reuse the same IDs. If an entry is missing, has been edited by hand or has an unknown owner, stop and report it. Never match by name.
+   - **One variable mode.** All themes share the basic values, sizes and type. Each theme and accent combination in use has its own set of meaning-based variables, created once. Changing one screen's theme links only that screen to another set. The Visual Designer supplies the keys and values from the V4 design file, and the Designer checks them. Do not put V4's values in the code.
+   - ***Added* · Themes inside components.** Each component uses one default combination. An instance in another combination uses the same component, with its colours linked to that combination's variables as recorded overrides. Reports, fingerprints and snapshots cover these overrides. If a property cannot be linked reliably, report it and leave that instance unchanged. Do not detach instances or add a variant for each theme unless the Designer agrees. Text styles hold no colour and are shared. An effect style has a separate version only for combinations that need different values, such as a shadow colour.
+   - **Revisions.** A normal draw never changes a shared definition. A change is an explicit part of a `draw` request. The request gives the expected revision, the resources that change and the exact frames that will use the new revision. Create a new revision only for definitions that change and those that must change with them. Reuse everything else. Move only the listed frames, and only if they have not been edited. Other frames and the old definitions stay as they are.
+   - ***Added* · No unplanned mix of revisions at acceptance.** Show the revision number in the name of every new revision after the first. Every report lists the revisions in use and the frames that use each one. Before the author's final acceptance, every V4 frame uses the current revisions. Otherwise, the report lists each exception for the author to accept. Old definitions are removed only as separate work, after the author agrees to the exact list.
+   - ***Added* · Undo, restored versions and copied files.** An undo or a restored version in Figma may take the file's registry back without changing the receiver's records. After each successful draw, the receiver keeps a copy of the registry and its hash. Compare them before every write. If they differ, or the file key is different, change nothing and report the difference. Read-only exports still work. Continue only after the Visual Designer has compared the file, the Tech Lead has confirmed the result, and the Visual Designer has sent a new explicit request. Accept the file's registry only if every ID and fingerprint matches. Never rebuild it from names.
+   - ***Added* · Limits.** Before making changes, check every limit that can be checked. If the file cannot hold the resources, stop and report it. Never delete anything to make room or buy a plan.
+   - **Permission.** Shared resources are part of `draw`, not a new operation. A `design` session still allows only `draw` and `snapshot`. The author's approval of the file and drawing batch covers creating and reusing resources, and moving listed frames that have not been edited. Edited content, a wider scope, deletion, publication and access changes each need the author's separate approval. Replacing edited content still follows point 6.
+   - **Failure.** Keep the old resources and frames until the replacements have been checked. Only then update the registry. Record the state of each resource and frame. If any state is unknown, stop all writes and report what changed, what did not and what is unknown. Never repeat a failed draw automatically. Figma may not change several objects as one step, so do not promise that. Check instance overrides after every swap instead of assuming that Figma kept them.
+   - **Local tests.** Cover these cases: two draws and a restart reuse the same IDs; a revision moves only the listed frames; an edited definition or instance is refused; a failure keeps the old content and registry and does not draw twice; an instance in a second theme keeps its component and recorded overrides; and a registry that does not match the receiver's copy stops every write.
+
 ### Privacy
 
 The plugin, the receiver and the schema are generic and go in the public repository. Descriptions of real screens use the private design system, so they live in `.local/figma-bridge/` in the author's main checkout (git-ignored), next to `.local/design-system/`. From a task worktree these are `../../figma-bridge/` and `../../design-system/`. The receiver takes the data folder as a command-line argument. Example descriptions in the repository use made-up values only.
@@ -73,7 +85,7 @@ The plugin, the receiver and the schema are generic and go in the public reposit
 ### Steps
 
 1. **Prove the loop first, then stop for acceptance.** Build the smallest version, with the token and the localhost-only binding: one frame with one text layer, a PNG sent back, and a second description drawn without restarting the plugin. Also test whether a second variable mode can be created. Record the results in the Handoff. After the Tech Lead's first review, wait for acceptance before building the rest. If the plugin cannot reach the receiver, report that and stop.
-2. Write the schema, including the read-only request, and the variable import. Build the V4 styles in point 3, edit protection, snapshots, the V4 file rules and recovery (points 6, 7, 9 and 10) before any V4 drawing. Test only in a scratch file the author names. Do not use the existing V3.1 file until the final acceptance.
+2. Write the schema, including the read-only request, and the variable import. Build the V4 styles in point 3, edit protection, snapshots, the V4 file rules and recovery (points 6, 7, 9 and 10) before any V4 drawing. Then add shared resources (point 11). Test all of this locally (see Acceptance). Never use the V3.1 file.
 3. Write one public example description (`tools/figma-bridge/examples/smoke.json`). It covers:
    - a frame with auto layout;
    - text in Spectral and in Noto Serif SC;
@@ -81,7 +93,7 @@ The plugin, the receiver and the schema are generic and go in the public reposit
    - one imported SVG;
    - one placed image with editable text on top.
 4. Write `tools/figma-bridge/README.md`. It covers how to import the plugin, how to start the receiver (`node tools/figma-bridge/receiver.mjs`), how to paste the token, how to stop, and what the plugin can and cannot touch.
-5. Run the smoke test with the author (see Acceptance). The author starts the plugin. The Developer does not operate the author's Figma.
+5. After the Tech Lead's first review, hand the candidate to the Visual Designer for live drawing (see Acceptance). The author starts the plugin. The Developer does not operate the author's Figma.
 
 ### Must not change
 
@@ -89,9 +101,28 @@ The plugin, the receiver and the schema are generic and go in the public reposit
 - No new npm packages.
 - No third-party Figma plugins or bridges.
 - No Figma REST API tokens.
-- Nothing in the author's existing Figma files. Development and testing happen only in a scratch file that the author names. After the final acceptance, the Designer may use the bridge in the new V4 file that the author names, under point 9. Nothing in the V3.1 file, or any other existing file, changes.
+- Nothing in the author's existing Figma files. After the Tech Lead's first review, the Visual Designer may use the bridge only in the new V4 file that the author has confirmed, under point 9. They test with a small part of batch 1 and draw the rest after the final acceptance. Nothing in the V3.1 file, or any other existing file, changes.
 
 ### Acceptance
+
+**Who draws and checks (author, 29 and 30 November; [PDR-013](../decisions/pdr-013-design-split.md)).** There are no separate test files. This replaces the rule that the Designer draws.
+
+- **Developer:** writes the code and local tests, and fixes bugs.
+- **Tech Lead:** reviews the full diff of the committed candidate and runs its tests. The handover gives the full head, installation steps, and what was and was not tested.
+- **Visual Designer:** draws real V4 screens in the blank V4 file once the author has created and confirmed it, in a session separate from the Developer and Tech Lead. They use `design` mode, shared resources and the reports, and try edit protection on a draft screen. They record what happened and what was not tested. Plugin bugs found while drawing are fixed before other engineering work.
+- **Tech Lead, after the drawing:** checks the exports, reports and live-check record.
+- **PM and Designer:** check the code, schema, exports, reports and live-check record, then give the verdict. They do not operate the plugin.
+- **Author:** starts the plugin and pastes the token into it.
+
+Where an item below uses a scratch file, a second test file or a forced failure, use local tests and record it as not tested live. In the V4 file, never run an operation meant only for scratch files, and never cause a failure on purpose. This replaces the live-test instructions below.
+
+**How much to test.**
+
+- For each feature, test the normal case and the likeliest failure. Do not add pixel comparisons or tests for every theme and size.
+- **Always test these safety rules:** edits made by hand are kept; the wrong file is never changed; a failure keeps the existing content; nothing is drawn twice after a disconnection; a wrong token cannot connect; and `design` mode refuses other operations. Also test that a change to a shared resource does not overwrite edits made by hand or affect anything the request did not list.
+- When fixing a bug that can be reproduced, add a small test for it.
+- Keep running the existing tests. Change one only when the feature it covers changes, and give the reason. Never remove, skip or weaken a test to pass CI.
+- Never record something that was not tested as passed.
 
 - **Start once, many draws.** The author runs the plugin once. Without restarting it, three successive descriptions (the smoke test, then two edits to it) are drawn, exported and reported. The receiver log shows each round.
 - **Fidelity.** In the smoke test, every colour is bound to a variable, switching the theme from White to Paper · dark recolours the frame, by mode or by updated values, the SVG is an editable vector, and the image sits under editable text. The report's numbers match the description within 1 px.
@@ -119,7 +150,7 @@ After the Tech Lead's first review, the PM and Designer check:
 - the schema, checking it can express the V4 frames;
 - one round-trip run, comparing the PNGs and the report with the description.
 
-If it passes, the Designer uses the bridge to draw V4 in its new file, one batch at a time ([drawing plan](../design/v4/figma-plan.md)).
+The round-trip run is the Visual Designer's live drawing in the V4 file. The Tech Lead checks it first. If T-014 then passes final acceptance, the Visual Designer draws the rest of V4 in that file, one batch at a time ([drawing plan](../design/v4/figma-plan.md)).
 
 ## Handoff
 

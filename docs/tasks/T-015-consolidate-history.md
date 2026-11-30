@@ -5,10 +5,11 @@
 *PM, 29 November 2026. Base: main after T-004. The author asked for this and agreed to its timing. Before it starts, the PM checks the brief against main again, and the Tech Lead adds the approach.*
 
 - **Goal.** What still applies is easy to find in the PRD and decision records. Evidence worth keeping is kept. Outdated process notes no longer get in the way. Old files are not converted into PRDs or PDRs one by one.
-- **When.** It follows T-014's final acceptance, then T-006, T-002 and T-004, while the Designer updates Figma. Once T-010's three conditions are met, T-010 goes first. Stop T-002, T-004 or this task at a safe commit, and update its Handoff.
+- **When.** It follows T-014's final acceptance, then T-006, T-002 and T-004, while V4 is being drawn in Figma. Once T-010's three conditions are met, T-010 goes first. Stop T-002, T-004 or this task at a safe commit, and update its Handoff.
 - **Who does what.** The Developer makes the list, then moves files, fixes links and makes the approved deletions. The PM updates the PRD and decision records. The Tech Lead first-reviews the Developer's work, which the PM accepts. The Tech Lead also checks the PM's text independently against the sources.
 - **Inputs.** The [PRD](../product/volume-one-public-edition.md), the [decision records](../decisions/README.md), and the [notes policy](../agent-notes-policy.md).
 - **Scope.** Everything in `docs/handoffs/` and `docs/reviews/`, plus any historical page directly in `docs/` that T-004 leaves in place. On 29 November, at main `86ac73d`, the two folders held 138 Markdown files and about 190,000 words by `wc -w`, which undercounts Chinese. Recount them first, and include other file types. `docs/archive/` is only checked for duplicates and links. Nothing there is deleted or rewritten.
+- **Design drafts (author, 29 November).** The list also covers `docs/design/`. In step 3, move design files that are no longer used to `docs/archive/design/`. Do not delete any design file in this task. Keep the V4 design file, the motion page, the drawing plan and every file the [V4 status](../design/v4-status.md) page still uses. Print covers, manuscript samples and evidence are not drafts. Local drafts stay in `.local/design-drafts/`. After V4 is accepted in Figma, and the new reader is built, live and accepted, propose one exact deletion list covering both places. The author decides.
 
 ### Steps
 

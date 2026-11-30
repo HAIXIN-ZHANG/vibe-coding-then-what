@@ -37,7 +37,7 @@ The execution group and its configuration are recorded in [Current setup](team.m
 
 - **Per-chapter revision plans** for the five flagship pieces and for Part 8: done on 28 November ([plans](../book/planning/phase-one-chapter-plans.md), [T-011](tasks/T-011-volume-one-flagship-revision.md)). The PostgreSQL example was desk-traced instead of run ([T-012](tasks/T-012-postgresql-example.md)) and the reader trial is [T-013](audience/reader-trial-plan.md).
 - **Audience-panel rehearsals:** not started; optional before each revision.
-- **Figma, without a paid plan:** [T-014](tasks/T-014-figma-bridge.md) builds a start-once plugin. The Designer then draws V4 directly in a new Figma file with it ([drawing plan](design/v4/figma-plan.md)). Figma is always the first source for frontend design, so T-010 waits until the author accepts all of V4 there ([PDR-011](decisions/pdr-011-figma-first.md)).
+- **Figma, without a paid plan:** [T-014](tasks/T-014-figma-bridge.md) builds a start-once plugin. The Visual Designer then draws V4 directly in a new Figma file with it ([drawing plan](design/v4/figma-plan.md)), from the Designer's references ([PDR-013](decisions/pdr-013-design-split.md)). Figma is always the first source for frontend design, so T-010 waits until the author accepts all of V4 there ([PDR-011](decisions/pdr-011-figma-first.md)).
 - **The V4 reader design:** done on 28 November. The [design of record](design/v4/reader-v4-design.html) covers every Phase 1 screen, and the [T-010 brief](tasks/T-010-v4-reader.md) splits it into eight slices. The author accepted it on 28 November ([PDR-010](decisions/pdr-010-v4-acceptance-and-edition.md)), together with the edition label, supported browsers and English adaptation note.
 
 ## Phase 1 · Volume I v1: the book settles and the design stops changing
@@ -56,7 +56,8 @@ The execution group and its configuration are recorded in [Current setup](team.m
   - one style guide for figures, tables and code blocks;
   - part openers and the whole-book map;
   - version status labels;
-  - reporting a problem through GitHub.
+  - reporting a problem through GitHub;
+  - the 12 [motion effects](design/v4/motion.md). V4's look does not change ([PDR-012](decisions/pdr-012-v4-motion.md)). Two of them, between the cover and the book and into the next chapter, depend on the Tech Lead's check.
 - **A reading with three to five target readers,** to check whether the writing works. This is not promotion.
 
 **Done when:**
@@ -80,7 +81,7 @@ The execution group and its configuration are recorded in [Current setup](team.m
 - **English adaptations** of the flagship pieces and the guide, mainly for LinkedIn readers. The existing English preface and browser chapter stay.
 - **Presentation:** the author and works page, share and quote cards, and RSS.
 - **Outreach and measurement (to be decided):** candidates include LinkedIn posts, the résumé update, sharing pieces on outside platforms to bring readers back to the site, and Umami measurement.
-- **Features designed in V4 but not yet built:** the Part 4 interactive figure, chapter transitions and the ⌘K palette. The 3D shelf is also refined.
+- **Features designed in V4 but not yet built:** the Part 4 interactive figure, chapter transitions other than the two in [PDR-012](decisions/pdr-012-v4-motion.md), and the ⌘K palette. The 3D shelf is also refined.
 - **Later features and formats** ([PDR-009](decisions/pdr-009-reader-feature-triage.md)):
   - email subscription and email feedback;
   - glossary cards, reading routes, paragraph links and an update feed;
