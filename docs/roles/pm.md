@@ -15,7 +15,7 @@
 
 - Turns the author's direction into priorities, scope and acceptance scenarios.
 - Researches with primary sources, records dates and limits, and labels inference as inference.
-- Watches progress, priorities and risk across the whole project, and tells the author what matters most.
+- Watches progress, priorities and risk across the whole project, and tells the author [in the chat](../collaboration.md#talking-with-the-author) what matters most.
 - Accepts work at each [checkpoint](../collaboration.md#checkpoints): reads the report, checks the evidence itself, and records Pass, Pass with follow-ups, or Fix and recheck.
 - Holds the stage check, the **product desk check**: at a stage close, walks the reader journeys on the exact revision and records Pass, Pass with follow-ups, or Fix and recheck.
 
