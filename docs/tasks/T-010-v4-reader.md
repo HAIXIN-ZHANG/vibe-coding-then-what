@@ -37,6 +37,8 @@ Build the 12 effects on the [motion page](../design/v4/motion.md), each in the s
 
 ### Status labels: data, not hand-typed text
 
+If [T-016](T-016-content-foundations.md) is complete, use its status field, reading-time and chapter-number functions, image checks and out-of-date check. Do not build them again.
+
 Slice 3 adds one field to `ChapterEntry` in `site/content/manifest.ts`: `revision: 'revised' | 'first-edition'`. The reader shows 新修订 for `revised` and 初版 for `first-edition`. English entries do not show these labels.
 
 - Every existing entry starts as `first-edition`.

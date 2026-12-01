@@ -14,7 +14,7 @@ The author wants a modern, high-quality, Apple-like feel.
 
 ## Design of record
 
-**Figma is always the first source for frontend design** ([PDR-011](../decisions/pdr-011-figma-first.md), [drawing plan](v4/figma-plan.md)). V4 has not been drawn there yet, so T-010 cannot start. The Visual Designer draws from the repository file below and the [motion page](v4/motion.md) ([PDR-013](../decisions/pdr-013-design-split.md)). The repository file is the backup once the author accepts the drawing.
+**Figma is always the first source for frontend design** ([PDR-011](../decisions/pdr-011-figma-first.md), [drawing plan](v4/figma-plan.md)). V4 has not been drawn there yet, so T-010 cannot start. The Visual Designer draws from the repository file below and the [motion page](v4/motion.md) ([PDR-013](../decisions/pdr-013-design-split.md)). The repository file is the backup once the author accepts the drawing. The proposed fixes and extra English frames are in [fixes.md](v4/fixes.md) and need the author's approval.
 
 **[`docs/design/v4/reader-v4-design.html`](v4/reader-v4-design.html)** is the complete Phase 1 design. Open it in a browser. It has 39 frames with English reviewer captions:
 
