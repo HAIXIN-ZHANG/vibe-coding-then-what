@@ -33,7 +33,7 @@ The author, 28 November 2026: the product comes first, and its packaging, includ
 
 ## Now
 
-**Phase 1 is the current phase.** The execution group and its configuration are recorded in [Current setup](team.md#current-setup). Assignments, task status and checkpoint details live in the [queue](tasks/README.md). Prepared so far:
+**Phase 1 is the current phase.** The execution group and its configuration are recorded in [Current setup](team.md#current-setup). Assignments and task status live in the [queue](tasks/README.md). The [milestones and stop points](tasks/stop-points.md) say where each line of work stops for a check. Prepared so far:
 
 - **Per-chapter revision plans** for the five flagship pieces and for Part 8: done on 28 November ([plans](../book/planning/phase-one-chapter-plans.md), [T-011](tasks/T-011-volume-one-flagship-revision.md)). The PostgreSQL example was desk-traced instead of run ([T-012](tasks/T-012-postgresql-example.md)) and the reader trial is [T-013](audience/reader-trial-plan.md).
 - **Audience-panel rehearsals:** not started; optional before each revision.

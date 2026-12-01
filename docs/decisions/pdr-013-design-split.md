@@ -19,7 +19,7 @@ On 29 November, the direction group was going to draw V4 and test the plugin whi
    If the Designer drew a framework, the Tech Lead checks that framework. The Designer's own check of it does not count as independent.
 4. **V4 does not need a new proposal.** Its references are the accepted [design file](../design/v4/reader-v4-design.html), the [motion page](../design/v4/motion.md) with its local reference, and the [drawing plan](../design/v4/figma-plan.md). V4 keeps its look ([PDR-012](pdr-012-v4-motion.md)).
 5. **The first V4 drawing is still T-014's live check.** The Visual Designer now does it. Everything else in T-014 stays the same, including its safety rules and the author's steps. There are no separate test files.
-6. **Show the author a small part first.** For a new direction, agree the proposal, then show a few finished screens before drawing the rest. For V4, show batch 1 first.
+6. **Show the author a small part first.** For a new direction, agree the proposal, then show a few finished screens before drawing the rest. For V4, draw and check one frame, then four more. Both groups check these five sample frames, then the author looks at them. Batch 1 is checked and shown next. Every check compares side-by-side pictures, and each side can question the other's references or findings with evidence ([early checks](../design/v4/figma-plan.md#early-checks); author, 1 December).
 
 ## Alternatives
 

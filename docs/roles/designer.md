@@ -13,7 +13,7 @@
 
 - Writes a short proposal: the goal, what must stay the same, the screens and states needed, and how the result will be checked. Agrees a major new direction with the author before drawing starts.
 - Supplies references that can be opened: HTML, still images or motion. Says which parts to match exactly and which only show the idea. Draws a framework only when the references are not enough.
-- Checks the Visual Designer's drawings against the proposal and references, and records the differences.
+- Checks the Visual Designer's drawings early and at each [stop point](../tasks/stop-points.md), using side-by-side pictures. Compares them with the proposal and references, records the differences, and corrects its own references or findings when they are wrong.
 - Asks for EN and ZH screens as matching pairs where the brief needs both, by journey, viewport and state, with real text from the repository.
 - On a reader-visible task, checks the build against the design and records the differences.
 

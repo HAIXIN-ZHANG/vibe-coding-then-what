@@ -11,6 +11,8 @@ This page is the queue: the only place where task status lives. Each task has on
 - `Done`, with the PR number, or `Done, acceptance pending` for routine work;
 - `Paused` or `Blocked`, each with its reason.
 
+**The [milestones and stop points](stop-points.md) say where each line of work stops for the direction group's check** (author, 1 December).
+
 ## Queue · prepared 28 November 2026
 
 Each row shows its own status. The Tech Lead runs the execution group: one engineering task at a time, alongside the writing. **T-014 comes first** (author, 28 November). T-006 starts once T-014 has been sent for final acceptance. **While T-014 waits for a live check or acceptance,** the Developer does T-006, then T-016 if the author has approved it. Plugin bugs come first: stop the other task at a safe commit and fix them. The Visual Designer [prepares the drawings](../design/v4/figma-plan.md#prepare-before-the-plugin-is-ready) alongside the Developer, once the author has approved that session. Once T-014 is accepted and T-006 is complete, T-016 follows if it is approved and not finished. Then come T-002, T-004 and T-015, while V4 is being drawn (author, 29 November). **T-010 goes first once its dependencies are met;** any clean-up stops at a safe commit and continues later. The other tasks follow their dependencies and the order below, unless the author reorders them. Before a task starts, the PM checks its goal and acceptance criteria against current `main`, and the Tech Lead adds the approach.

@@ -1,6 +1,6 @@
 # Drawing V4 in Figma
 
-*Designer, 29 November 2026; updated 30 November for the [motion page](motion.md) and the author's changes to live testing and drawing ([PDR-013](../../decisions/pdr-013-design-split.md)). **The Visual Designer draws.** This is the order for drawing the accepted V4 design in Figma ([PDR-011](../../decisions/pdr-011-figma-first.md)). Draw the 39 screens from [`reader-v4-design.html`](reader-v4-design.html), and the 12 motion boards from the [motion page](motion.md) and its reference. Drawing starts as [T-014](../../tasks/T-014-figma-bridge.md)'s live check. This happens after the Tech Lead's first review, once the author has created and confirmed the V4 file. Draw a small part of batch 1 first. Draw the rest after T-014 passes its final acceptance. The official Figma connection may be used to read files, but all drawing uses the T-014 bridge.*
+*Designer, 29 November 2026; updated 30 November for the [motion page](motion.md) and the author's changes to live testing and drawing ([PDR-013](../../decisions/pdr-013-design-split.md)). **The Visual Designer draws.** This is the order for drawing the accepted V4 design in Figma ([PDR-011](../../decisions/pdr-011-figma-first.md)). Draw the 39 screens from [`reader-v4-design.html`](reader-v4-design.html), and the 12 motion boards from the [motion page](motion.md) and its reference. Drawing starts as [T-014](../../tasks/T-014-figma-bridge.md)'s live check. This happens after the Tech Lead's first review, once the author has created and confirmed the V4 file. Draw the five sample frames first, one frame and then four ([early checks](#early-checks)). Draw the rest after T-014 passes its final acceptance and the author has seen those five frames. The official Figma connection may be used to read files, but all drawing uses the T-014 bridge.*
 
 ## What to match and what to complete
 
@@ -30,7 +30,7 @@ Once the author approves its session, the Visual Designer can do this work while
 4. Write the descriptions for batch 0 and batch 1, then for the later batches. Use the format on the T-014 branch and note the commit. Check them with its validator, if it has one. If the format changes, update and check them again.
 5. Give the Tech Lead a list of anything the format cannot describe. The Developer fixes what V4 needs as part of T-014.
 
-This is preparation, not drawing. It does not count as tested in Figma. Drawing still starts with a small part of batch 1, and the author still sees batch 1 before the later batches are drawn.
+This is preparation, not drawing. It does not count as tested in Figma. Drawing starts with one sample frame, and the [early checks](#early-checks) set each stop.
 
 ## Batches
 
@@ -46,13 +46,51 @@ This is preparation, not drawing. It does not count as tested in Figma. Drawing 
 | **7 · More English, if approved** | The six frames in [fixes.md](fixes.md#b-six-english-frames), drawn after batch 5 | 6 |
 | | **Total** | **39 screens and 12 motion boards, or 45 screens if batch 7 is approved** |
 
-After batch 1, show the author the result in Figma before drawing the rest. This catches problems early, but it is not the final acceptance.
+Two sample frames come from batches 4 and 5. Keep them in those batches' areas and draw each one only once. They still count in those batches.
+
+## Early checks
+
+*Added on 1 December, when the author asked the groups to check each other's work early because tools can draw the same design very differently.* The [stop points](../../tasks/stop-points.md) say what must pass before the next step.
+
+1. **Before drawing (1.2).** Check the batch 0 list and the descriptions of the five sample frames. This is only a check of the files, not of how Figma draws them.
+2. **Draw one frame, then stop (2.1).** Draw *Chapter opener · ZH · 390* with only the shared resources it needs. Check Chinese type, spacing, the glass header, the dock and icons.
+3. **Draw four more, then stop (2.2):**
+
+   | Sample frame | What it checks |
+   | --- | --- |
+   | Chapter opener · EN · 390 | Spectral, English line breaks and the published text (A2) |
+   | Chapter · ZH · 1440 | Desktop width, column, margin note and header icons (A9) |
+   | Home · first visit · EN · 390 | The cover, shadow, button and title lines (A1) |
+   | Chapter opener · ZH · 390 · Paper dark Iris | A second theme, with the same components |
+
+   Both groups check the frames before the author sees them. Fix these five before drawing any other screens. Use what was learned in the remaining descriptions, and record it in the private drawing notes.
+4. **Finish batch 1, then stop (2.3).** Both groups check it before the author sees it.
+5. **Draw batch 2, then stop (2.4).** Do not draw batch 3 during this check. From batch 3, the next batch may be drawn while one is being checked, but never more than one ahead. If a check finds a blocking difference, stop drawing until the fix passes.
+6. **Draw one motion board first, then stop (2.5).** Start with effect 6, *Dock becomes the sheet*. Draw the other 11 after it passes.
+
+### Evidence for every check
+
+- **Side-by-side pictures.** For each frame, put V4 on the left and the Figma export on the right. Use the same width, scale and state, and keep the originals. Render V4 from the fixed design file in Chrome, with the same fonts if available. Name any substitute font. If an approved fix or new English frame has no exact V4 picture, use the closest one and [fixes.md](fixes.md), and mark the expected difference. If a frame is too tall to read, also show close-ups. For motion, also show the matching moments from the motion reference.
+- **One overview picture** of all the frames in that check, so that differences between frames are easy to see.
+- **One list of differences.** Give each one a number, its frame and position, the V4 and Figma results, the likely cause, and whether it is expected. Mark it **blocking** or **minor**. Wrong text, type, colour, layout, component or state is blocking, and so is any change to V4's look. Small rendering differences that cannot be controlled are minor, but must still be listed.
+- **The Figma report:** layer structure, editable text and vectors, variable links, shared-resource versions, fonts and anything unsupported.
+
+Matching numbers do not replace looking at the pictures. Matching pictures do not replace checking the layers and variables. Keep all this evidence in `.local/figma-bridge/`.
+
+### Both groups check each other
+
+- **The Visual Designer also checks the references.** They report anything missing, unclear or contradictory, and any finding they think is wrong, with the V4 evidence. They do not guess or redesign it.
+- **The Designer answers from V4 and the approved fixes,** not personal taste, and corrects any mistake in the references or findings. They do not edit the Visual Designer's frames. New choices about style go to the author, with side-by-side pictures and a recommendation.
+- **The Tech Lead keeps both sides to the same version and evidence,** and does not choose the style.
+- **If the same blocking difference returns after two fixes, drawing stops.** First find out whether the reference, the plugin, Figma or the drawing is the cause. The options include fixing the plugin or making the reference clearer. The Designer may also draw a sample frame for the Visual Designer to complete, if the author agrees. The [PDR-013](../../decisions/pdr-013-design-split.md) review rules apply to that frame.
 
 ## Checks
 
-1. **Each batch, by the Visual Designer:** export it, compare it with the references, and fix what can be fixed. List every remaining difference, and any missing font, image, vector or variable link. This is a self-check, not a review.
-2. **Each batch, by the Tech Lead:** check every frame and report against the references for text, size, spacing, colour, type and state. Return problems to the Visual Designer.
-3. **Each batch, by the Designer:** after the Tech Lead's check, check the exports, reports and listed differences for style and completeness. Check every frame and all 12 motion boards before the final acceptance.
+These checks apply to every early check and batch.
+
+1. **The Visual Designer:** export it, compare it with the references, and fix what can be fixed. List every remaining difference, and any missing font, image, vector or variable link. This is a self-check, not a review.
+2. **The Tech Lead:** look at every side-by-side picture, and check every frame and report against the references for text, size, spacing, colour, type and state. Return problems to the Visual Designer.
+3. **The Designer:** after the Tech Lead's check, look at every side-by-side picture, and check the exports, reports and listed differences for style and completeness. Check every frame and all 12 motion boards before the final acceptance.
 4. **The whole design, by the author:** accept it in Figma. Nobody else's check replaces this.
 
 Then make one read-only snapshot of the accepted version. It becomes the starting point for T-010. Record its date and hash in T-014. This plan does not change the design; any change needed while drawing goes to the author first.

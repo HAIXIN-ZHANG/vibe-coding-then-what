@@ -28,6 +28,8 @@ A change to the goal, scope, design or acceptance criteria goes to the direction
 
 Other routine work, such as archiving documents, may be merged after the first review, the author's go-ahead and green CI. It is then listed in the next stage report and accepted there. The Tech Lead proposes where each stage ends when it plans the work. If it is unclear whether something can wait, treat it as a checkpoint.
 
+The [milestones and stop points](tasks/stop-points.md) list where each line of work stops for a check before it goes further. They add to the checkpoints above and do not approve a merge.
+
 ## Stage reports
 
 The Tech Lead writes the report in the task file's **Handoff**. If a stage covers several tasks, the report goes in the last one and links to the others. Most reports are two to five pages. A small checkpoint may take one or two, and there is no minimum. Logs, screenshots and diffs are linked and do not count.
