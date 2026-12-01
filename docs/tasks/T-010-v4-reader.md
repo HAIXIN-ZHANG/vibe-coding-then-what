@@ -6,7 +6,8 @@
 
 - **Goal.** Phase 1's reader interface is live and then frozen (roadmap rule 4). A reader on a phone or a desktop gets a book-like page and a quiet interface: one serif column, a chapter opener, a next-chapter card, a bottom sheet for contents and text settings, one style for figures, code and tables, part openers, honest status labels, and a GitHub route for reporting a problem.
 - **Executor.** Developer.
-- **Design of record.** [`docs/design/v4/reader-v4-design.html`](../design/v4/reader-v4-design.html). Open it in a browser. It has 39 frames with English reviewer captions, the layout and motion tables, and an acceptance table that matches the slices below. Values come from the Editorial Reader design system (author-private artifact), which since 28 November also documents the seven V4 components and the V4 sizes ([status](../design/v4-status.md#design-system-follow-up)). Its tokens are copied into the design file. Where this brief and the design file disagree, the design file wins; report the conflict in the Handoff.
+- **First source: Figma** ([PDR-011](../decisions/pdr-011-figma-first.md)). Do not start until the author has accepted the full V4 drawing in Figma. Each slice names the snapshot it is built from.
+- **Backup.** [`docs/design/v4/reader-v4-design.html`](../design/v4/reader-v4-design.html). Use it for what Figma does not show. Open it in a browser. It has 39 frames with English reviewer captions, the layout and motion tables, and an acceptance table that matches the slices below. Values come from the Editorial Reader design system (author-private artifact), which since 28 November also documents the seven V4 components and the V4 sizes ([status](../design/v4-status.md#design-system-follow-up)). Its tokens are copied into the design file. If the sources disagree, the slice's Figma snapshot comes first, then the design file, then this brief. Report the conflict before building it. The PRD, accessibility rules and browser support still apply.
 - **Inputs.**
   - [PRD](../product/volume-one-public-edition.md): R01–R16.
   - [PDR-009](../decisions/pdr-009-reader-feature-triage.md): what is kept, deferred, paused and stopped, and the 28 November art direction.
@@ -15,7 +16,7 @@
 
 ### Slices
 
-Eight slices, one pull request each, in this order. Each slice must be accepted before the next one starts, unless the Tech Lead plans two that do not overlap and the Designer agrees. Every slice is a [checkpoint](../collaboration.md#checkpoints).
+Eight slices, one pull request each, in this order. Each slice must be accepted before the next one starts, unless the Tech Lead plans two that do not overlap and the Designer agrees. Every slice is a [checkpoint](../collaboration.md#checkpoints). Slices 1, 5 and 6 also stop after their first working screen ([stage 5.2](../roadmap.md#phase-1-milestones)).
 
 | # | Slice | Design frames | PRD | Main files, as far as can be seen today |
 | --- | --- | --- | --- | --- |
@@ -28,7 +29,15 @@ Eight slices, one pull request each, in this order. Each slice must be accepted 
 | 7 | **Search, feedback, errors and failure states.** Edition-scoped search as a phone sheet and a desktop palette, with arrow-key navigation and landing below the header; the GitHub issue-draft sheet with prefilled book, chapter, section and selected text; 404; the moved-section fallback sentence; a failed figure shows its text description; the storage-denied banner; 320 px at 1.45× with no page scroll | Search ×2, report sheet, 404, moved link, failure ×3 | R03, R11, R12, R15 | `site/components/search/*`, `passage-tools.tsx`, `sharing.ts`, `not-found-content.tsx`, `global-not-found.tsx`, `chapter-media.tsx` |
 | 8 | **English edition and wide panels.** Paired English home, contents, search and 404; the per-chapter language sheet; the adaptation-out-of-date note (PRD O10, decided); from 600 px, settings as a popover and bookmarks, report and language as a centred dialog; the footer at chapter ends and on home | English ×6, tablet ×2, desktop footer | R08, R10 | `language-switch.tsx`, `site/config/i18n.ts`, `home-page.tsx`, `document-layout.tsx` |
 
+### Motion · added 30 November 2026
+
+Build the 12 effects on the [motion page](../design/v4/motion.md), each in the slice listed there. Where it changes an earlier rule, the motion page wins. That includes the header and dock in slice 2, the phone sheet in slice 5 and the cover in slice 6. In every slice, the screens at rest must still match their accepted Figma frames.
+
+**Before slice 3 starts, the Tech Lead checks effects 2, 7 and 9** as the motion page says. If 2 or 9 fails, use a normal page load and tell the Designer.
+
 ### Status labels: data, not hand-typed text
+
+If [T-016](T-016-content-foundations.md) is complete, use its status field, reading-time and chapter-number functions, image checks and out-of-date check. Do not build them again.
 
 Slice 3 adds one field to `ChapterEntry` in `site/content/manifest.ts`: `revision: 'revised' | 'first-edition'`. The reader shows 新修订 for `revised` and 初版 for `first-edition`. English entries do not show these labels.
 
@@ -70,7 +79,7 @@ The earlier reader was strong on behaviour, edge cases, accessibility and tests.
 
 ### Decisions already made, so do not reopen them
 
-- No drop cap. No chapter-change animation in Phase 1 (View Transitions are Phase 3). No ⌘K palette features beyond the look and arrow keys. No email feedback. No quote cards, RSS or author page.
+- No drop cap. The only chapter-change animations in Phase 1 are effects 2 and 9 on the [motion page](../design/v4/motion.md), and only if the Tech Lead's check passes. No ⌘K palette features beyond the look and arrow keys. No email feedback. No quote cards, RSS or author page.
 - Accent choices are Blue, Iris and Graphite; page tones are White, Paper, Mist and Quiet grey, each light and dark. The old six accents are removed, and a stored old value falls back to Blue.
 - **Fonts.** Spectral is self-hosted as a Latin subset (SIL Open Font License; add its notice). Chinese uses local faces only, "Songti SC", then "Noto Serif SC", then the system serif, with no CJK web font in Phase 1. A CJK web font would be a new decision.
 - **No new runtime dependency.** The sheet, slider and palette are built in the codebase. Ask before adding any package.
@@ -95,7 +104,7 @@ The earlier reader was strong on behaviour, edge cases, accessibility and tests.
 
 ### Extra layers
 
-- **Designer check** on every slice: compare against the design file at the four widths, then Pass, Pass with follow-ups, or Fix and recheck.
+- **Designer check** on every slice: compare against the slice's Figma snapshot, and against the design file for what Figma does not show, at the four widths, then Pass, Pass with follow-ups, or Fix and recheck.
 - **Audience panel** after slices 3 and 6, with personas P1, P2 and P4.
 - **PM stage check** after slice 8: walk the PRD journeys on the deployed preview. Device checks on a real iPhone and iPad before the final Pass: Songti SC on iOS, serif strokes in dark mode, the feel of the sheet, and text-spacing-trim and hanging-punctuation.
 - **Freeze.** After the final Pass, typography, colour and layout changes need a decision record approved by the author.

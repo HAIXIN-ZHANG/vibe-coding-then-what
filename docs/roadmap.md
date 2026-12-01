@@ -33,18 +33,18 @@ The author, 28 November 2026: the product comes first, and its packaging, includ
 
 ## Now
 
-**Phase 1 is the current phase.** The execution group and its configuration are recorded in [Current setup](team.md#current-setup). Assignments, task status and checkpoint details live in the [queue](tasks/README.md). Prepared so far:
+**Phase 1 is the current phase.** The execution group and its configuration are recorded in [Current setup](team.md#current-setup). Assignments and task status live in the [queue](tasks/README.md). Each [milestone](#phase-1-milestones) has stages, and the direction group checks each stage before work moves on. Prepared so far:
 
 - **Per-chapter revision plans** for the five flagship pieces and for Part 8: done on 28 November ([plans](../book/planning/phase-one-chapter-plans.md), [T-011](tasks/T-011-volume-one-flagship-revision.md)). The PostgreSQL example was desk-traced instead of run ([T-012](tasks/T-012-postgresql-example.md)) and the reader trial is [T-013](audience/reader-trial-plan.md).
 - **Audience-panel rehearsals:** not started; optional before each revision.
-- **Figma, without a paid plan:** [T-014](tasks/T-014-figma-bridge.md) builds a start-once plugin. The Designer then draws the V4 design into the author's Figma draft with it. The repository design file stays the design of record.
+- **Figma, without a paid plan:** [T-014](tasks/T-014-figma-bridge.md) builds a start-once plugin. The Visual Designer then draws V4 directly in a new Figma file with it ([drawing plan](design/v4/figma-plan.md)), from the Designer's references ([PDR-013](decisions/pdr-013-design-split.md)). Figma is always the first source for frontend design, so T-010 waits until the author accepts all of V4 there ([PDR-011](decisions/pdr-011-figma-first.md)).
 - **The V4 reader design:** done on 28 November. The [design of record](design/v4/reader-v4-design.html) covers every Phase 1 screen, and the [T-010 brief](tasks/T-010-v4-reader.md) splits it into eight slices. The author accepted it on 28 November ([PDR-010](decisions/pdr-010-v4-acceptance-and-edition.md)), together with the edition label, supported browsers and English adaptation note.
 
 ## Phase 1 · Volume I v1: the book settles and the design stops changing
 
 **Work.**
 
-- **Close out the process work:** integrate the 27–28 November work, then T-002 and T-004.
+- **Tidy the documents as the work goes on:** [T-015](tasks/T-015-consolidate-history.md) tidies one group of old documents after each milestone and includes the remaining T-004 work. T-002 settles the old branches and worktrees.
 - **Rename** to the new titles (T-006).
 - **Admit** the revised preface, the trimmed Part 8 chapter, the retitled closing, the part openers and the whole-book map (T-007).
 - **Revise the five flagship pieces** (T-011). The Writer's standard-sample r1 drafts are the starting point for the Part 2 and Part 4 pieces.
@@ -56,11 +56,56 @@ The author, 28 November 2026: the product comes first, and its packaging, includ
   - one style guide for figures, tables and code blocks;
   - part openers and the whole-book map;
   - version status labels;
-  - reporting a problem through GitHub.
+  - reporting a problem through GitHub;
+  - the 12 [motion effects](design/v4/motion.md). V4's look does not change ([PDR-012](decisions/pdr-012-v4-motion.md)). Two of them, between the cover and the book and into the next chapter, depend on the Tech Lead's check.
 - **A reading with three to five target readers,** to check whether the writing works. This is not promotion.
+
+### Phase 1 milestones
+
+The author asked for these on 1 December. **After each stage, the Tech Lead reviews the work first, then the direction group checks it.** The next stage that depends on it starts only after Pass or Pass with follow-ups, and after any author step shown below. No reply is not a pass. Other approved work continues in the [queue's](tasks/README.md) order. A pass does not approve a push, pull request, merge or publication. Work that is already past a stage stops where it is for the missed check, and is not redone. If the same blocking problem returns after two fixes, find the cause before continuing. If the direction group is out of allowance, safety checks and checks that other work is waiting for come first.
+
+**M1 · The plugin is ready for Figma**
+- **1.1** Plugin code, tests, batch 0 list and data for the five sample frames. This comes before the author creates the V4 file or starts the plugin.
+
+**M2 · V4 is drawn in Figma** ([drawing checks](design/v4/figma-plan.md#early-checks))
+- **2.1** The first sample frame.
+- **2.2** The other four sample frames, then T-014's final acceptance. **The author looks at all five.**
+- **2.3** Batch 1. **The author looks at it.**
+- **2.4** Batch 2. Batch 3 waits for this check.
+- **2.5** The first motion board, after 2.3. The other 11 boards wait for this check.
+- **2.6** Each later batch. After 2.4, at most one batch may be drawn ahead, and none while a blocking difference is open.
+- **2.7** All screens and motion boards. **The author accepts V4 in Figma.**
+
+**M3 · The revised writing is ready**
+- **3.1** F4's figures and F5's figures, checked separately.
+- **3.2** The evidence for F5's timing, before its text changes.
+- **3.3** The outline and opening scene of each new piece or case, once the author has approved writing it.
+- **3.4** Each full draft. Any audience panel follows, then **the author's voice pass**.
+
+**M4 · The site is ready for the new content**
+- **4.1** T-006, before it is merged.
+- **4.2** T-016's approach, before any code.
+- **4.3** T-016, before it is merged. Its image part may be checked later.
+- **4.4** Each T-007 content change, before it is merged.
+
+**M5 · The V4 reader is built**
+- **5.1** The technical check of motion effects 2, 7 and 9, before slice 3.
+- **5.2** The first working screen of T-010 slices 1, 5 and 6: the chapter, the sheet and the home page with its cover.
+- **5.3** Each finished T-010 slice, before it is merged.
+
+**M6 · Old work is tidied**
+- **6.1** T-002's list. **The author decides from the exact list.**
+- **6.2** Each T-015 batch, at the three steps in its brief. **The author approves each exact deletion list.**
+
+**M7 · Phase 1 is ready to close**
+- **7.1** The live version and its main reader journeys. **The author decides whether to start the reader trial.**
+- **7.2** Evidence for every condition below. **The author decides whether to close the phase.**
+
+**After M1 to M5, tidy the related old documents** with one T-015 batch, and finish with the M6 batch. T-015 gives the dates, limits and steps.
 
 **Done when:**
 
+- The old project documents have been moved into their four homes, and the T-015 batches are finished.
 - The framework is fixed, the five flagship pieces have passed review, and Part 8 is deepened.
 - The V4 core interface is live and frozen.
 - The reader trial is recorded.
@@ -80,7 +125,7 @@ The author, 28 November 2026: the product comes first, and its packaging, includ
 - **English adaptations** of the flagship pieces and the guide, mainly for LinkedIn readers. The existing English preface and browser chapter stay.
 - **Presentation:** the author and works page, share and quote cards, and RSS.
 - **Outreach and measurement (to be decided):** candidates include LinkedIn posts, the résumé update, sharing pieces on outside platforms to bring readers back to the site, and Umami measurement.
-- **Features designed in V4 but not yet built:** the Part 4 interactive figure, chapter transitions and the ⌘K palette. The 3D shelf is also refined.
+- **Features designed in V4 but not yet built:** the Part 4 interactive figure, chapter transitions other than the two in [PDR-012](decisions/pdr-012-v4-motion.md), and the ⌘K palette. The 3D shelf is also refined.
 - **Later features and formats** ([PDR-009](decisions/pdr-009-reader-feature-triage.md)):
   - email subscription and email feedback;
   - glossary cards, reading routes, paragraph links and an update feed;

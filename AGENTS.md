@@ -15,7 +15,7 @@ The [roadmap](docs/roadmap.md) sets the order of work, the [decision records](do
 The author is the final authority on goals, voice, scope and publication. The AI roles form two groups:
 
 - **Direction and acceptance:** PM and Designer;
-- **Execution:** Tech Lead, Developer and Writer.
+- **Execution:** Tech Lead, Developer, Visual Designer and Writer.
 
 Two AI tools split the groups between them; one tool holds both. These rules name no particular AI. The [team file](docs/team.md) records which tool holds which group today. The [collaboration page](docs/collaboration.md) holds the working rules, and the [role cards](docs/roles/) say what each role does. This file is the one set of instructions for every AI. A tool that reads a different file name gets a one-line file that imports this one. `CLAUDE.md` is that file for Claude Code. If another tool joins, add the same kind of file for it, for example `GEMINI.md` containing only `@AGENTS.md`.
 
@@ -34,8 +34,24 @@ Work follows three phases: Volume I, then the guide and Volume II, then promotio
 
 ## Design and private material
 
-- The design of record is [`docs/design/v4/reader-v4-design.html`](docs/design/v4/reader-v4-design.html) ([status](docs/design/v4-status.md)).
+- **Figma is always the first source for frontend design** ([PDR-011](docs/decisions/pdr-011-figma-first.md)). Change a design in Figma before changing code, and build only from an accepted Figma design. T-010 waits for the author to accept all of V4 there. The Designer supplies the proposal and references, the Visual Designer draws, and the author accepts ([PDR-013](docs/decisions/pdr-013-design-split.md)). V4 is drawn from [`docs/design/v4/reader-v4-design.html`](docs/design/v4/reader-v4-design.html) ([status](docs/design/v4-status.md)), which is the backup once V4 is accepted.
 - The author's design system is private. A git-ignored local copy, never committed, lives in `.local/design-system/` in the **author's main checkout**. Worktrees do not contain it: from `.local/worktrees/<task-id>/`, read it at `../../design-system/`.
+
+## Where documents live
+
+The author's final rule is to keep project information in a few places, and to merge old documents as the work goes on (1 December). **[T-015](docs/tasks/T-015-consolidate-history.md) moves it into four main documents:**
+
+| Document | Holds |
+| --- | --- |
+| `AGENTS.md` | Agent roles, ways of working, checks and hand-offs |
+| The [PRD](docs/product/volume-one-public-edition.md) | Product requirements, design rules and lasting decisions |
+| The [roadmap](docs/roadmap.md) | Milestones, stages, task status and what comes next |
+| `docs/engineering.md`, created in T-015 batch 4 | Code standards, tests, security and releases |
+
+- **Do not add a Markdown file if one of these can hold the content.** Update the existing text instead of adding another version, and link to it instead of copying it. Until T-015 moves a subject, its current page still applies.
+- **Each active task may have one file** for its Brief, Approvals, Handoff and Review. When it is done, move what still applies into a main document, with its source. T-015 then proposes the task file for deletion.
+- **These files stay separate:** manuscripts and the book material needed to write them, public files such as `README.md`, licences and the security policy, files a tool needs, and current design references until they are no longer needed. Temporary notes stay in `.local/`.
+- **Never delete a tracked document without the author's approval of the exact list.** Git history still holds the old versions.
 
 ## Hard rules
 

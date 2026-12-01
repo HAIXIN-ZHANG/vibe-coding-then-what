@@ -5,6 +5,7 @@ Every session reads this page at startup. Its rules name no particular AI: Codex
 ## Current setup
 
 - **Direction and acceptance:** Claude, in one session.
+- **Drawing (author, 30 November):** Codex draws the designs. Its Visual Designer session has not been set up. The Tech Lead proposes it, and the author approves it.
 - **Execution:** Codex, with separate Tech Lead, Developer and Writer sessions. The Tech Lead is **核舟 · Tech Lead**; the other session names are **Developer · Reading Platform** and **Writer · Work and Life**. The author approved `gpt-6.2-sol` with High effort for the Developer and Writer; this records the requested configuration, not an independent verification of the runtime settings. The Tech Lead coordinates assignments, progress, first review and rework directly with those sessions. Assignments and task status live only in the [queue](tasks/README.md).
 - **Author:** each session talks with the author in its own chat ([rules](collaboration.md#talking-with-the-author)).
 - **Between the groups:** the [shared mailbox](collaboration.md#shared-mailbox). The author says “看信箱” to the group that should read it, and pastes a [relay prompt](collaboration.md#relay-prompts) only if the mailbox cannot be used.
@@ -13,8 +14,8 @@ Every session reads this page at startup. Its rules name no particular AI: Codex
 
 | Group | Roles | Work |
 | --- | --- | --- |
-| **Direction and acceptance** | PM, Designer | Explore the market and readers, set direction, priorities and designs, say what counts as done, watch progress and risk across the project, and accept results |
-| **Execution** | Tech Lead, Developer, Writer | Plan how to do the work, do it, review it first, and report at each checkpoint |
+| **Direction and acceptance** | PM, Designer | Explore the market and readers, set direction, priorities and design proposals, say what counts as done, watch progress and risk across the project, and accept results |
+| **Execution** | Tech Lead, Developer, Visual Designer, Writer | Plan how to do the work, do it (including drawing the designs), review it first, and report at each checkpoint |
 
 - **Two tools:** each claims one group.
 - **One tool:** it claims both, in separate sessions, and its acceptance reads **Pass (not independent)**.
@@ -28,7 +29,7 @@ Role cards are in [`roles/`](roles/). The author owns goals, voice, scope and pu
 When the author says "set up the team", "建立团队" or similar:
 
 1. **Ask which group to claim:** "Which group should this tool claim: direction and acceptance, execution, or both?" Quote Current setup so the author can simply confirm it.
-2. **Propose the sessions.** For each session, list its roles, the kind of model and the effort (see below), its first task and a one-line startup prompt. Use as few sessions as possible, but keep the Tech Lead, Developer and Writer separate from one another and from the direction group.
+2. **Propose the sessions.** For each session, list its roles, the kind of model and the effort (see below), its first task and a one-line startup prompt. Use as few sessions as possible, but keep the Tech Lead, Developer, Visual Designer and Writer separate from one another and from the direction group.
 3. **After the author approves,** create the sessions, or hand the author the startup prompts to paste.
 4. **Update Current setup** so later sessions do not ask again.
 
@@ -40,7 +41,7 @@ Start with a capable main model, not the largest one. **If the author is not hap
 
 | Work | Model | Effort |
 | --- | --- | --- |
-| PM, Designer, Tech Lead and Writer | The main general model | High |
+| PM, Designer, Visual Designer, Tech Lead and Writer | The main general model | High |
 | Developer | The main coding model | High. Medium for simple tasks such as archiving or renaming |
 | Audience panel | A smaller, faster model | Medium |
 
