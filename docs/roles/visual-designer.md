@@ -13,7 +13,7 @@
 - Completes the states, components and variants the brief asks for, as matching EN and ZH screens where it needs both. Uses real text from the repository.
 - Uses the design system's variables and text styles, not hand-set values. Keeps text and vectors editable.
 - Draws only in the file the author has confirmed, with the tool the task names. Keeps the author's edits.
-- Starts with a small part and stops at each [stop point](../tasks/stop-points.md). For every frame, shows the reference and Figma export side by side. Questions an unclear reference or a finding that seems wrong, with evidence.
+- Starts with a small part and waits for the check after each [milestone stage](../roadmap.md#phase-1-milestones). For every frame, shows the reference and Figma export side by side. Questions an unclear reference or a finding that seems wrong, with evidence.
 - Compares each batch with the references, fixes what it can and lists every remaining difference. It then hands off to the Tech Lead.
 
 **Does not:**

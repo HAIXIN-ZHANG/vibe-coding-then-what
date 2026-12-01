@@ -50,9 +50,9 @@ Two sample frames come from batches 4 and 5. Keep them in those batches' areas a
 
 ## Early checks
 
-*Added on 1 December, when the author asked the groups to check each other's work early because tools can draw the same design very differently.* The [stop points](../../tasks/stop-points.md) say what must pass before the next step.
+*Added on 1 December, when the author asked the groups to check each other's work early because tools can draw the same design very differently.* The numbers are stages in [M1 and M2](../../roadmap.md#phase-1-milestones), which say what must pass before the next step.
 
-1. **Before drawing (1.2).** Check the batch 0 list and the descriptions of the five sample frames. This is only a check of the files, not of how Figma draws them.
+1. **Before drawing (1.1).** Check the batch 0 list and the descriptions of the five sample frames. This is only a check of the files, not of how Figma draws them.
 2. **Draw one frame, then stop (2.1).** Draw *Chapter opener · ZH · 390* with only the shared resources it needs. Check Chinese type, spacing, the glass header, the dock and icons.
 3. **Draw four more, then stop (2.2):**
 

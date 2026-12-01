@@ -93,7 +93,7 @@ The plugin, the receiver and the schema are generic and go in the public reposit
    - one imported SVG;
    - one placed image with editable text on top.
 4. Write `tools/figma-bridge/README.md`. It covers how to import the plugin, how to start the receiver (`node tools/figma-bridge/receiver.mjs`), how to paste the token, how to stop, and what the plugin can and cannot touch.
-5. After the Tech Lead's first review, stop at [stop points 1.1 and 1.2](stop-points.md) for the direction group's check. After both pass, hand the candidate to the Visual Designer for live drawing (see Acceptance). The author starts the plugin. The Developer does not operate the author's Figma.
+5. After the Tech Lead's first review, wait for the direction group's check at [stage 1.1](../roadmap.md#phase-1-milestones). After it passes, hand the candidate to the Visual Designer for live drawing (see Acceptance). The author starts the plugin. The Developer does not operate the author's Figma.
 
 ### Must not change
 
@@ -101,7 +101,7 @@ The plugin, the receiver and the schema are generic and go in the public reposit
 - No new npm packages.
 - No third-party Figma plugins or bridges.
 - No Figma REST API tokens.
-- Nothing in the author's existing Figma files. After the Tech Lead's first review, the Visual Designer may use the bridge only in the new V4 file that the author has confirmed, under point 9. They test with the five sample frames in the [drawing plan](../design/v4/figma-plan.md#early-checks), at stop points 2.1 and 2.2, and draw the rest after the final acceptance. Nothing in the V3.1 file, or any other existing file, changes.
+- Nothing in the author's existing Figma files. After the Tech Lead's first review, the Visual Designer may use the bridge only in the new V4 file that the author has confirmed, under point 9. They test with the five sample frames in the [drawing plan](../design/v4/figma-plan.md#early-checks), at stages 2.1 and 2.2, and draw the rest after the final acceptance. Nothing in the V3.1 file, or any other existing file, changes.
 
 ### Acceptance
 
@@ -150,7 +150,7 @@ After the Tech Lead's first review, the PM and Designer check:
 - the schema, checking it can express the V4 frames;
 - one round-trip run, comparing the PNGs and the report with the description.
 
-The round-trip run is the Visual Designer's live drawing in the V4 file. The Tech Lead checks it first. The direction group then checks it at stop points 2.1 and 2.2. If T-014 passes final acceptance and the author has seen the five sample frames, the Visual Designer draws the rest of V4 in that file. They stop as the [stop points](stop-points.md) say.
+The round-trip run is the Visual Designer's live drawing in the V4 file. The Tech Lead checks it first. The direction group then checks it at stages 2.1 and 2.2. If T-014 passes final acceptance and the author has seen the five sample frames, the Visual Designer draws the rest of V4 in that file. They follow the [M2 stages](../roadmap.md#phase-1-milestones).
 
 ## Handoff
 
