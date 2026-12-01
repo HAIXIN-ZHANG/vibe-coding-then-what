@@ -2,6 +2,8 @@
 
 *PM and Designer, 29 November 2026. This page fills in the details of the [V4 style guide](reader-v4-design.html#content) for figures, tables and code. It applies to every revised piece. Pieces marked 初版 stay as they are.*
 
+**Checked again on 1 December 2026, after the author kept V4's look.** The colours, fonts, strokes, corners and 380 px limit still match V4, so the rules below did not change. V4's screens keep their own 图 2-1 as an example of the style. Site figures follow the rules below, and their arrangement can differ from that example. T-010 checks their style, not the example's arrangement. The same SVG must stay sharp and complete when it grows or is dragged in the figure view. T-010 slice 4 tests this.
+
 ## Numbers
 
 1. **Use the chapter number the reader sees, not the part number.** It is the entry's `order` in `site/content/manifest.ts`, minus one, because the preface has no number. The preface and the closing carry no numbered items.
