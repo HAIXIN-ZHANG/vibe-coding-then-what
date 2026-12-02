@@ -2,7 +2,7 @@
 
 Status: **Direction set by the author; details proposed.** On 29 November 2026 the author said that Figma must be finished first, and that it should be Codex's first reference. Later that day, they added that Figma is always the frontend's first source of truth, and that V4 can be drawn directly. The PM and Designer wrote the details below. They take effect when the author approves the merge. Decision-maker: author. Recorded against main `86ac73d`. This amends decision 1 of [PDR-010](pdr-010-v4-acceptance-and-edition.md). On 30 November, [PDR-013](pdr-013-design-split.md) changed who draws and checks V4. The decisions below use the new roles.
 
-**V4 update, 3 December 2026.** Figma remains first for frontend design, and implementation still requires the accepted snapshot. The separate-file and Bridge instructions, original frame count and intermediate V4 stops below record the earlier drawing plan. See the [current route and acceptance entry](../design/v4/figma-plan.md) for the author’s later execution decision.
+**V4 update, 3 December 2026.** Figma remains first for frontend design, and implementation still requires the accepted snapshot. The separate-file and Bridge instructions, original frame count and intermediate V4 stops below record the earlier drawing plan. See the [current route and acceptance entry](../design/v4/figma-plan.md#current-route) for the author’s later execution decision.
 
 ## Context
 

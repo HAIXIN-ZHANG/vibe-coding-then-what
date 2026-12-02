@@ -1,11 +1,12 @@
 # Drawing V4 in Figma
 
-**Current route, 3 December 2026.** The [current design milestone](../../roadmap.md#phase-1-milestones) supersedes the file, plugin and staged drawing instructions below. Use the original material for design references and historical checks. Independent review and the author’s visual acceptance are pending.
+## Current route
 
+The author retired the custom Bridge and approved drawing the complete native V4 set through the official Figma MCP in the existing Design History file. The Visual Designer completed the set and the Tech Lead finished first review. Claude's independent review and the author's final acceptance in Figma are pending. The detailed review is recorded on the local T-014 task branch and has been handed to the direction group.
+
+**Historical drawing plan.** The rest of this page preserves the original design references and checks. The earlier file and Bridge instructions and the intermediate sample and framework stops describe past work.
 
 *Designer, 29 November 2026; updated 30 November for the [motion page](motion.md) and the author's changes to live testing and drawing ([PDR-013](../../decisions/pdr-013-design-split.md)). **The Visual Designer draws.** This is the order for drawing the accepted V4 design in Figma ([PDR-011](../../decisions/pdr-011-figma-first.md)). Draw the 39 screens from [`reader-v4-design.html`](reader-v4-design.html), and the 12 motion boards from the [motion page](motion.md) and its reference. Drawing starts as [T-014](../../tasks/T-014-figma-bridge.md)'s live check. This happens after the Tech Lead's first review, once the author has created and confirmed the V4 file. Draw the five sample frames first, one frame and then four ([early checks](#early-checks)). Draw the rest after T-014 passes its final acceptance and the author has seen those five frames. The official Figma connection may be used to read files, but all drawing uses the T-014 bridge.*
-
-**Author decision and evidence.** The author retired the custom Bridge and approved drawing the complete native V4 set through the official Figma MCP in the existing Design History file. The earlier file and plugin instructions and the sample and framework stops below are historical. See the [T-014 task record](../../tasks/T-014-figma-bridge.md#review) for the author-approved route, first review and remaining acceptance.
 
 ## What to match and what to complete
 

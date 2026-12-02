@@ -2,7 +2,7 @@
 
 Status: **Split set by the author; details proposed.** On 30 November 2026 the author decided how the two groups share design work. The Designer wrote the role name, the order of checks and the other details below. They take effect when the author approves the merge. This amends the roles in [PDR-008](pdr-008-roles-and-modes.md) and who draws and checks V4 in [PDR-011](pdr-011-figma-first.md).
 
-**V4 update, 3 December 2026.** The Visual Designer still owns drawing and the Designer still checks fidelity. Decisions 5 and 6 preserve the original Bridge trial and early V4 review schedule. The [current route and acceptance entry](../design/v4/figma-plan.md) supersedes those V4-specific instructions.
+**V4 update, 3 December 2026.** The Visual Designer still owns drawing and the Designer still checks fidelity. Decisions 5 and 6 preserve the original Bridge trial and early V4 review schedule. The [current route and acceptance entry](../design/v4/figma-plan.md#current-route) supersedes those V4-specific instructions.
 
 ## Context
 
