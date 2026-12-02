@@ -4,7 +4,7 @@
 
 *Author request, 2 December 2026. Tech Lead approach. Base `ca252826e644f0d3e444ee71c789e761c2f928cb`.*
 
-- **Goal:** maintain the site's tests, scripts and supported configuration in TypeScript alongside the existing TypeScript application.
+- **Goal:** maintain the project's tests, scripts, print-production tools and supported configuration in TypeScript alongside the existing TypeScript application.
 - **Executor:** Developer, with Tech Lead first review. This is the first engineering task at the author's request; T-016 follows it.
 - **Inputs:** existing entry points, package scripts, CI callers, strict application configuration and current tests.
 - **Approach:** inventory callers, migrate maintained `.mjs` sources to typed `.ts`, update local commands/imports and include them in strict type checking. Preserve required external entry paths through minimal compatibility adapters where callers require them. Use the existing Node and TypeScript dependencies. Keep the frozen T-014 review candidate available; record the corresponding TypeScript source requirement for that branch when it resumes.
@@ -37,4 +37,13 @@ The root export is in ignored `site/out/`. The Pages export with the local relea
 
 ## Review
 
-Awaiting Developer candidate and independent Tech Lead first review.
+### Tech Lead · first local candidate review · 2 December 2026
+
+**Sent back for completion and default-build diagnosis.** 核舟 independently reviewed candidate `befb39df2ee9ffb40dfc8a013edcc67a0834631b` against `669acee6ed7695358109ce25b75067f4a5158865`. Read the runtime/configuration diff and the type-erased comparison of all renamed sources, traced package and workflow callers, browser collector emission, preview HTTP and release projections, and checked the test expectation changes. No supported logic defect found in the examined migration. The CI, Next and PostCSS adapters retain their required entry paths and point to typed sources. No workflow, lockfile, application or manuscript change is included.
+
+Independent `npm run check` succeeded: lint, site/Panda/tools strict checking and 86/86 unit tests. Developer evidence for default Pages build, export verification, root Webpack export, root/Pages smoke and the opt-in preview was inspected; these were not all independently rerun. Full browser matrix and hosted CI are unrun.
+
+Two completion items remain. First, migrate the four maintained print-production scripts as well; the author's project-wide TypeScript request does not justify leaving these as JavaScript maintenance sources. Preserve manuscripts, PDF bytes and layout, reuse installed dependencies and verify existing entry points. This clarifies coverage of the original request, not permission to redesign print production. Second, the independent candidate default root build failed with the same CSS-worker port-bind EPERM in `lead-candidate-default-build.log`. A separate archive of the exact main base with a physical clone of the same installed dependencies completed the default build (`lead-baseline-isolated-build.log`); an earlier symlink-only baseline was invalid for Turbopack resolution and is not passing evidence. Different directories/caches remain a possible cause. Diagnose this difference before calling the migration complete. Keep the default backend and CI unchanged; Webpack success does not satisfy the default-build item. Evidence and the type-erased comparison are private under `.artifacts/t017/`.
+
+Developer is continuing these two items. No push, PR, merge, deployment or Final Reviewer acceptance has occurred. T-016 remains plan-only until this engineering task is handed off.
+
