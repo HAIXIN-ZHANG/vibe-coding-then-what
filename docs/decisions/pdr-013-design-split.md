@@ -2,6 +2,8 @@
 
 Status: **Split set by the author; details proposed.** On 30 November 2026 the author decided how the two groups share design work. The Designer wrote the role name, the order of checks and the other details below. They take effect when the author approves the merge. This amends the roles in [PDR-008](pdr-008-roles-and-modes.md) and who draws and checks V4 in [PDR-011](pdr-011-figma-first.md).
 
+**V4 update, 3 December 2026.** The Visual Designer still owns drawing and the Designer still checks fidelity. Decisions 5 and 6 preserve the original Bridge trial and early V4 review schedule. The [current route and acceptance entry](../design/v4/figma-plan.md) supersedes those V4-specific instructions.
+
 ## Context
 
 On 29 November, the direction group was going to draw V4 and test the plugin while drawing. On 30 November the author decided that both groups should work on the design, because the direction group's tool has too little token budget. The direction group supplies a proposal and references, such as HTML, images or motion. The execution group's tool then completes and draws the designs. The author also allowed another option: the direction group draws the framework, and the execution group's tool completes it.
@@ -21,7 +23,7 @@ On 29 November, the direction group was going to draw V4 and test the plugin whi
 5. **The first V4 drawing is still T-014's live check.** The Visual Designer now does it. Everything else in T-014 stays the same, including its safety rules and the author's steps. There are no separate test files.
 6. **Show the author a small part first.** For a new direction, agree the proposal, then show a few finished screens before drawing the rest. For V4, draw and check one frame, then four more. Both groups check these five sample frames, then the author looks at them. Batch 1 is checked and shown next. Every check compares side-by-side pictures, and each side can question the other's references or findings with evidence ([early checks](../design/v4/figma-plan.md#early-checks); author, 1 December).
 
-The [1 December PDR-008 amendment](pdr-008-roles-and-modes.md#amendment--assign-tools-by-role-1-december-2026) adds the Final Reviewer's verdict after the Designer's check. See the [current V4 drawing and review order](../design/v4/figma-plan.md#early-checks), updated by the author on 2 December.
+The [1 December PDR-008 amendment](pdr-008-roles-and-modes.md#amendment--assign-tools-by-role-1-december-2026) adds the Final Reviewer's verdict after the Designer's check.
 
 ## Alternatives
 
