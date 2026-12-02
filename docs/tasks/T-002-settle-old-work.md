@@ -14,6 +14,7 @@
   - 18 worktrees under `/tmp` that Git can prune.
 - **Scope.**
   1. Before changing anything, record every worktree, local branch and stash, with its commit and status.
+     Also record every other folder in `.local/` except `design-system/`, with its size, date and contents. On 29 November these folders took up about 1.4 GB, and the worktrees 4.8 GB. Do not open credentials.
   2. Save each worktree's uncommitted changes, including untracked files, on a **local** `preserve/<worktree>` branch. Do not commit credentials, dependencies or build output: list any you find. List ignored files that may hold unique work too. Check that each preserved branch holds the same content as its worktree.
   3. Give the author one table. For each item, say what it holds, whether `main` already has it, and whether you suggest keeping or removing it, with the reason. Include the items in the PDR-005 table.
   4. Stop for acceptance. After that and the author's approval, remove only the approved items. Recheck each one just before removing it.

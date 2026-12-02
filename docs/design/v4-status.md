@@ -1,6 +1,6 @@
 # V4 reader design · status
 
-Updated 28 November 2026. The author accepted the V4 design that day ([PDR-010](../decisions/pdr-010-v4-acceptance-and-edition.md)). This page collects where the V4 design stands, so that no session has to rely on chat history. Decisions are in [PDR-009](../decisions/pdr-009-reader-feature-triage.md); the order of work is in the [roadmap](../roadmap.md#order-of-work--rules-for-every-role-and-ai).
+Updated 30 November 2026. The author accepted the V4 design on 28 November ([PDR-010](../decisions/pdr-010-v4-acceptance-and-edition.md)). On 30 November the author kept its look and added 12 motion effects ([PDR-012](../decisions/pdr-012-v4-motion.md), [motion page](v4/motion.md)). This page collects where the V4 design stands, so that no session has to rely on chat history. Decisions are in [PDR-009](../decisions/pdr-009-reader-feature-triage.md); the order of work is in the [roadmap](../roadmap.md#order-of-work--rules-for-every-role-and-ai).
 
 ## Direction
 
@@ -13,6 +13,8 @@ Direction **A + B**:
 The author wants a modern, high-quality, Apple-like feel.
 
 ## Design of record
+
+**Figma is always the first source for frontend design** ([PDR-011](../decisions/pdr-011-figma-first.md), [drawing plan](v4/figma-plan.md)). V4 has not been drawn there yet, so T-010 cannot start. The Visual Designer draws from the repository file below and the [motion page](v4/motion.md) ([PDR-013](../decisions/pdr-013-design-split.md)). The repository file is the backup once the author accepts the drawing. The proposed fixes and extra English frames are in [fixes.md](v4/fixes.md) and need the author's approval.
 
 **[`docs/design/v4/reader-v4-design.html`](v4/reader-v4-design.html)** is the complete Phase 1 design. Open it in a browser. It has 39 frames with English reviewer captions:
 
@@ -35,7 +37,12 @@ The [figure format](v4/figure-format.md) adds the rules for numbering figures, t
 
 The design page also holds the V3.1 → V4 change table, the layout, type and motion rules, and the acceptance table for [T-010](../tasks/T-010-v4-reader.md). The same page is published as an author-private artifact (https://claude.ai/artifact/Mi5obCcxQMJBLMHL9Tw2Fp, version 7); edit both together.
 
-Figma is no longer a blocker. [T-014](../tasks/T-014-figma-bridge.md) builds a start-once plugin. With it, Claude and Codex can draw this design into the author's free Figma draft and check the result, because the paid Figma MCP write path is not available on the author's plan. The author's seat is View, so the V3.1 file stays read-only as history. If the seat is upgraded later, the design can be redrawn there, but the repository file stays the reference until a decision record changes it.
+The V4 drawing depends on T-014. [T-014](../tasks/T-014-figma-bridge.md) builds a start-once plugin. With it, the Visual Designer can draw this design in the author's new V4 file. The Tech Lead and Designer then check the exports and reports, without Figma's official connection for writing. There are two separate routes:
+
+- **Official Figma connection.** On 29 November, the account was on the Starter plan with a View seat. A read-only check worked. Writing was not tried, and this route is not used to make changes.
+- **The T-014 plugin, run by the author in the desktop app.** Its step 1 trial drew and updated a small test card in the V3.1 file. The full plugin was still being built on 29 November and has not been accepted.
+
+V4 will be drawn directly in a new Figma file. The file that holds V3.1 is now named `Editorial Reader Archive · V1–V3.1`. Its `Bridge trial` page from step 1 was already gone when the file was tidied on 29 November, and nothing was deleted. The bridge and the execution group do not use this file. A check of the unfinished plugin on 29 November found that it could not yet draw some of V4's styles, or work in the V4 file. T-014 now requires both.
 
 ## Design-system follow-up
 
@@ -70,7 +77,7 @@ All are private to the author.
 
 ## Decided in the V4 design (28 November)
 
-- **Phone chrome:** one header that hides on scroll, plus a glass dock with Contents, Search, Text and Bookmark.
+- **Phone chrome:** a glass header and a glass dock with Contents, Search, Text and Bookmark. Since 30 November, the header stays on scroll and shows the chapter title, and the dock becomes a progress pill ([motion page](v4/motion.md)).
 - **Contents:** a bottom sheet on phones; from 1200 px, a 300 px sidebar that is closed by default and can be pinned.
 - **Text settings:**
   - a five-stop size slider (0.9, 1, 1.15, 1.3, 1.45×);
