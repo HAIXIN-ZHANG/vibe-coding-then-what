@@ -48,7 +48,7 @@ Run the smoke group with `npm run test:e2e:smoke` and the full suite with `npm r
 To exercise the collector deliberately on an existing export, pick a free loopback port. For a Pages build:
 
 ```sh
-node scripts/local-reading-preview.mjs site/out 4398 /vibe-coding-then-what
+node scripts/local-reading-preview.ts site/out 4398 /vibe-coding-then-what
 ```
 
 Open the URL printed by the preview, read a chapter or an overview and open the report URL in the same tab. The report counts observed entry sessions, chapter bodies and overviews separately, plus clicks on the print PDF. A click measures the action on the link. The collector runs only in this explicit local preview. The public static site does not send reading events.

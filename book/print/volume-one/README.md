@@ -9,8 +9,8 @@ Use the project's Node 24 environment and installed packages from the root `pack
 Run from the repository root:
 
 ```sh
-node book/print/volume-one/make-volume.mjs --check-inputs
-node book/print/volume-one/make-volume.mjs --stage proof-1
+node book/print/volume-one/make-volume.ts --check-inputs
+node book/print/volume-one/make-volume.ts --stage proof-1
 ```
 
 Each whole-book build writes to a fresh directory under `.artifacts/print/`. Read `proof-1/volume-one-zh-a5.pdf` and `proof-1/source-map.json` there. A repeated run needs a new stage name. The default browser is the local Chrome channel; `VCTW_PRINT_CHROME` can select a compatible executable. `VCTW_PRINT_PYTHON` can select a Python interpreter containing pypdf.
