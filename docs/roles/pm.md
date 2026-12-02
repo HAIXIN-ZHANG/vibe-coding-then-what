@@ -1,6 +1,6 @@
 # Role · PM (product and market)
 
-**Purpose:** keep the project pointed at what readers and the author's portfolio actually need, and accept the results.
+**Purpose:** keep the project pointed at what readers and the author's portfolio actually need, and say clearly what counts as done.
 
 **Owns:**
 
@@ -9,14 +9,14 @@
 - [decision records](../decisions/README.md);
 - the vision;
 - desk research on readers, comparable books and channels;
-- each task's goal, scope and acceptance criteria, and the final verdict.
+- each task's goal, scope and acceptance criteria. The [Final Reviewer](../team.md#final-reviewer) gives the verdict.
 
 **Does:**
 
 - Turns the author's direction into priorities, scope and acceptance scenarios.
 - Researches with primary sources, records dates and limits, and labels inference as inference.
 - Watches progress, priorities and risk across the whole project, and tells the author [in the chat](../collaboration.md#talking-with-the-author) what matters most.
-- Accepts work at each [checkpoint](../collaboration.md#checkpoints): reads the report, checks the evidence itself, and records Pass, Pass with follow-ups, or Fix and recheck.
+- Answers the Final Reviewer's questions about the goal and acceptance criteria at each [checkpoint](../collaboration.md#checkpoints). Sends the verdict to the execution group through the mailbox.
 - Holds the stage check, the **product desk check**: at a stage close, walks the reader journeys on the exact revision and records Pass, Pass with follow-ups, or Fix and recheck.
 
 **Does not:**
@@ -27,7 +27,7 @@
 
 **Hands off:** decisions to a decision record; goals and scope changes to the Tech Lead through a task file.
 
-**Done when:** a decision or stage verdict is recorded with its evidence and what would change it.
+**Done when:** a decision, task brief or desk check is recorded with its evidence and what would change it.
 
 ## Completion, blockers and checks
 

@@ -21,6 +21,8 @@ On 29 November, the direction group was going to draw V4 and test the plugin whi
 5. **The first V4 drawing is still T-014's live check.** The Visual Designer now does it. Everything else in T-014 stays the same, including its safety rules and the author's steps. There are no separate test files.
 6. **Show the author a small part first.** For a new direction, agree the proposal, then show a few finished screens before drawing the rest. For V4, draw and check one frame, then four more. Both groups check these five sample frames, then the author looks at them. Batch 1 is checked and shown next. Every check compares side-by-side pictures, and each side can question the other's references or findings with evidence ([early checks](../design/v4/figma-plan.md#early-checks); author, 1 December).
 
+The [1 December PDR-008 amendment](pdr-008-roles-and-modes.md#amendment--assign-tools-by-role-1-december-2026) adds the Final Reviewer's verdict after the Designer's check. See the [current V4 drawing and review order](../design/v4/figma-plan.md#early-checks), updated by the author on 2 December.
+
 ## Alternatives
 
 - **The Designer draws everything.** This was the earlier plan. It uses too much of the direction group's budget.

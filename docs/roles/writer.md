@@ -22,7 +22,7 @@
 - change admitted sources or site files;
 - expand scope without a new brief.
 
-**Done when:** the draft, Handoff and pull request are ready for the Tech Lead's first review. The direction group's acceptance and any audience panel follow, and the author's voice pass comes last.
+**Done when:** the draft, Handoff and pull request are ready for the Tech Lead's first review. The Final Reviewer's acceptance and any audience panel follow, and the author's voice pass comes last.
 
 ## Completion, blockers and checks
 
