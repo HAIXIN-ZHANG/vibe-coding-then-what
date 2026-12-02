@@ -6,18 +6,43 @@ import { fileURLToPath } from 'node:url';
 import { execFile as callbackExec } from 'node:child_process';
 import { promisify } from 'node:util';
 import { chromium } from '@playwright/test';
+import type { Image, Link, Nodes, Root, TableRow } from 'mdast';
 import { fromMarkdown } from 'mdast-util-from-markdown';
 import { gfmTable } from 'micromark-extension-gfm-table';
 import { gfmTableFromMarkdown } from 'mdast-util-gfm-table';
 import { parseArgs } from 'node:util';
 import { prototypeFile, choiceHeadings, firstResultHeading, introductionHeading,
-  wrapPrototypePanel, paperReference, facingPlacement } from './prototype-layout.mjs';
+  wrapPrototypePanel, paperReference, facingPlacement } from './prototype-layout.ts';
+import { readPrintJson, type ChapterSourceMap, type PdfAudit, type PdfDestination, type PdfLink, type PdfNamedDestinations } from './print-data.ts';
+
+type PrintSection = { id: string; title: string; depth: number };
+type IndexEntry = { file: string; indexTitle: string };
+type PrintGroup = { key: string; title: string; number?: number; entries: IndexEntry[] };
+type PrintChapter = IndexEntry & {
+  id: string; title: string; part: string; tree: Root; headings: Map<string, PrintSection>;
+  sha256: string; han: number; nonWhitespace: number; lastText: string;
+};
+type PrintLink = {
+  file: string; part: string; line: number; label: string; href: string;
+  sourceId: string; sourceTitle: string; targetFile: string; targetId: string; targetTitle: string;
+  printedFolio?: number | string; referenceText?: string;
+};
+type ContentsEntry = { id: string; title: string; file: string; nested?: true };
+type PrintedChapter = ChapterSourceMap['chapters'][number] & { sha256: string; han: number; nonWhitespace: number };
+type PrintConflict = { file?: string } & (
+  { tag: string; width: number; scrollWidth: number; head: string } | { issue: string }
+);
+
+declare module 'mdast' {
+  interface HeadingData { printAnchor?: string }
+  interface LinkData { printFollowingText?: string; printSourceSection?: PrintSection }
+}
 
 const execFile = promisify(callbackExec);
 const printPython = process.env.VCTW_PRINT_PYTHON || 'python3';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '../../..');
-const release = JSON.parse(await readFile(path.join(here, 'edition.json'), 'utf8'));
+const release = await readPrintJson<{ orderedSourceSha256: string; pages: number; chapters: number }>(path.join(here, 'edition.json'));
 const { values } = parseArgs({ options: {
   stage: { type: 'string', default: 'final' },
   'check-inputs': { type: 'boolean' },
@@ -31,37 +56,38 @@ if (!values['check-inputs']) {
   await mkdir(path.dirname(output), { recursive: true });
   await mkdir(output);
 }
-const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
-const write = (name, data) => writeFile(path.join(output, name), data);
-const json = (name, data) => write(name, JSON.stringify(data, null, 2) + '\n');
-const escape = html => html.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-const element = (tag, html, attrs = '') => `<${tag}${attrs}>${html}</${tag}>`;
-const markdown = source => fromMarkdown(source, {
+const sha256 = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
+const write = (name: string, data: string) => writeFile(path.join(output, name), data);
+const json = (name: string, data: unknown) => write(name, JSON.stringify(data, null, 2) + '\n');
+const escape = (html: string) => html.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const element = (tag: string, html: string, attrs = '') => `<${tag}${attrs}>${html}</${tag}>`;
+const markdown = (source: string) => fromMarkdown(source, {
   extensions: [gfmTable()], mdastExtensions: [gfmTableFromMarkdown()],
 });
-const text = node => node.type === 'image' ? node.alt : 'value' in node ? node.value : node.children?.map(text).join('') ?? '';
-const normalize = source => source.normalize('NFKC').replace(/\s/gu, '');
-function walk(node, visit) {
+const text = (node: Nodes): string => node.type === 'image' ? node.alt ?? '' :
+  'value' in node ? node.value : 'children' in node ? node.children.map(text).join('') : '';
+const normalize = (source: string) => source.normalize('NFKC').replace(/\s/gu, '');
+function walk(node: Nodes, visit: (node: Nodes) => void) {
   visit(node);
-  node.children?.forEach(child => walk(child, visit));
+  if ('children' in node) node.children.forEach(child => walk(child, visit));
 }
-function slug(title) {
+function slug(title: string) {
   return title.normalize('NFC').toLowerCase().replace(/[^\p{Letter}\p{Number}\p{Mark}\s-]/gu, '')
     .trim().replace(/[\s-]+/g, '-') || 'section';
 }
 const indexBytes = await readFile(path.join(manuscriptRoot, 'README.md'));
 const rawIndex = indexBytes.toString('utf8');
 const volumeHash = createHash('sha256');
-const includeInVolumeHash = (file, bytes) => volumeHash
+const includeInVolumeHash = (file: string, bytes: Buffer) => volumeHash
   .update(path.relative(repo, path.join(manuscriptRoot, file))).update('\0').update(bytes).update('\0');
 includeInVolumeHash('README.md', indexBytes);
 const partLabels = '一二三四五六七八';
-const groups = [{ key: 'preface', title: '序言', entries: [] }];
-const ignoredIndexLinks = [];
-let group = groups[0];
+const groups: PrintGroup[] = [{ key: 'preface', title: '序言', entries: [] }];
+const ignoredIndexLinks: string[] = [];
+let group: PrintGroup | null = groups[0];
 let lastPart = 0;
-const subentries = [];
-function addIndexLink(link) {
+const subentries: { file: string; fragment: string; title: string }[] = [];
+function addIndexLink(link: Link) {
   const [localPath, fragment] = link.url.split('#');
   const name = localPath.replace(/^\.\//, '');
   if (!group || !/^[^/\\]+\.md$/u.test(name) || name === 'README.md' || name.includes(':')) {
@@ -102,7 +128,8 @@ for (const node of markdown(rawIndex).children) {
   }
   if (node.type === 'list') {
     for (const item of node.children) {
-      const link = item.children[0]?.children?.find(child => child.type === 'link');
+      const first = item.children[0];
+      const link = first && 'children' in first ? first.children.find(child => child.type === 'link') : undefined;
       if (link) addIndexLink(link);
     }
   }
@@ -116,8 +143,13 @@ const selected = groups;
 assert.equal(selected[0].entries.length, 1, 'Index must identify exactly one preface');
 assert.equal(selected.filter(part => part.number).length, 8, 'The whole book needs eight parts');
 assert.ok(selected.every(part => part.entries.length > 0), 'Every printed group must have chapters in the index');
-assert.equal(selected.at(-1).key, 'closing', 'The whole book needs a closing section');
-const files = new Map();
+assert.equal(selected.at(-1)?.key, 'closing', 'The whole book needs a closing section');
+const files = new Map<string, PrintChapter>();
+function chapterFor(file: string): PrintChapter {
+  const entry = files.get(file);
+  assert.ok(entry, `Missing print chapter: ${file}`);
+  return entry;
+}
 const snapshot = path.join(output, 'source-files');
 if (!values['check-inputs']) {
   await mkdir(snapshot, { recursive: true });
@@ -137,16 +169,17 @@ for (const part of selected) {
     assert.equal(tree.children[0]?.depth, 1, entry.file);
     if (tree.children[1]?.type === 'blockquote' && text(tree.children[1]) === '中文初稿 · 待 review') tree.children.splice(1, 1);
     const body = tree.children.slice(1).map(text).join('\n');
-    const headings = new Map();
+    const headings = new Map<string, PrintSection>();
     const used = new Set(['main']);
     const id = 'chapter-' + (files.size + 1);
     let titleCount = 0;
-    let section;
+    let section: PrintSection | undefined;
     walk(tree, node => {
-      node.children?.forEach((child, index, siblings) => {
-        if (child.type === 'link' && siblings[index + 1]?.type === 'text') child.followingText = siblings[index + 1].value;
+      if ('children' in node) node.children.forEach((child, index, siblings) => {
+        const next = siblings[index + 1];
+        if (child.type === 'link' && next?.type === 'text') child.data = { ...child.data, printFollowingText: next.value };
       });
-      if (node.type === 'link') node.sourceSection = section;
+      if (node.type === 'link') node.data = { ...node.data, printSourceSection: section };
       if (node.type !== 'heading') return;
       const title = text(node);
       const base = slug(title);
@@ -154,39 +187,42 @@ for (const part of selected) {
       for (let ordinal = 2; used.has(headingId); ordinal++) headingId = base + '-' + ordinal;
       used.add(headingId);
       if (node.depth === 1) titleCount++;
-      node.anchor = node.depth === 1 ? id : id + '-' + headingId;
-      section = { id: node.anchor, title, depth: node.depth };
+      const anchor = node.depth === 1 ? id : id + '-' + headingId;
+      node.data = { ...node.data, printAnchor: anchor };
+      section = { id: anchor, title, depth: node.depth };
       headings.set(headingId, section);
     });
     assert.equal(titleCount, 1, `Expected one chapter title in ${entry.file}`);
-    const data = Object.assign(entry, { id, title: text(tree.children[0]), part: part.key, tree, headings,
+    const data: PrintChapter = { ...entry, id, title: text(tree.children[0]), part: part.key, tree, headings,
       sha256: sha256(sourceBytes), han: Array.from(body.matchAll(/\p{Script=Han}/gu)).length,
-      nonWhitespace: Array.from(body.replace(/\s/gu, '')).length, lastText: normalize(body).slice(-60) });
+      nonWhitespace: Array.from(body.replace(/\s/gu, '')).length, lastText: normalize(body).slice(-60) };
     files.set(entry.file, data);
   }
 }
 
 const orderedSourceSha256 = volumeHash.digest('hex');
 assert.equal(orderedSourceSha256, release.orderedSourceSha256, 'The manuscript differs from this print edition');
-const assetInfo = new Map();
-const assets = new Map();
-async function assetData(assetFile) {
-  if (!assets.has(assetFile)) {
-    const ext = path.extname(assetFile).toLowerCase();
-    const format = { '.svg': 'svg+xml', '.png': 'png', '.jpg': 'jpeg', '.jpeg': 'jpeg', '.webp': 'webp' }[ext];
-    assert.ok(format, `Unsupported print image: ${assetFile}`);
-    const bytes = await readFile(assetFile);
-    assetInfo.set(assetFile, { path: path.relative(repo, assetFile), sha256: sha256(bytes), bytes: bytes.length });
-    assets.set(assetFile, 'data:image/' + format + ';base64,' + bytes.toString('base64'));
-  }
-  return assets.get(assetFile);
+const assetInfo = new Map<string, { path: string; sha256: string; bytes: number }>();
+const assets = new Map<string, string>();
+async function assetData(assetFile: string): Promise<string> {
+  const cached = assets.get(assetFile);
+  if (cached !== undefined) return cached;
+  const ext = path.extname(assetFile).toLowerCase();
+  const formats: Record<string, string> = { '.svg': 'svg+xml', '.png': 'png', '.jpg': 'jpeg', '.jpeg': 'jpeg', '.webp': 'webp' };
+  const format = formats[ext];
+  assert.ok(format, `Unsupported print image: ${assetFile}`);
+  const bytes = await readFile(assetFile);
+  assetInfo.set(assetFile, { path: path.relative(repo, assetFile), sha256: sha256(bytes), bytes: bytes.length });
+  const data = 'data:image/' + format + ';base64,' + bytes.toString('base64');
+  assets.set(assetFile, data);
+  return data;
 }
 const cover = await assetData(await realpath(path.join(repo, 'book/assets/covers/cover-c-route-en-zh.png')));
 const enrolment = files.has('01-a-page-and-a-system.md') ?
   await assetData(await realpath(path.join(repo, 'site/public/illustrations/home-systems-desktop.svg'))) : null;
-const declaredImages = new Map();
+const declaredImages = new Map<Image, string>();
 for (const entry of files.values()) {
-  const images = [];
+  const images: Image[] = [];
   walk(entry.tree, node => { if (node.type === 'image') images.push(node); });
   for (const image of images) {
     assert.ok(!/^[\w+.-]+:|^\/\//u.test(image.url), `Print images require a local approved input: ${image.url}`);
@@ -196,9 +232,9 @@ for (const entry of files.values()) {
   }
 }
 
-const internalLinks = [];
-let routeFolioNumbers = {};
-function linkTo(node, entry) {
+const internalLinks: PrintLink[] = [];
+let routeFolioNumbers: Record<string, number> = {};
+function linkTo(node: Link, entry: PrintChapter) {
   if (/^https?:\/\//i.test(node.url)) return { href: node.url, reference: '' };
   const [file, fragment] = node.url.split('#');
   const name = file ? path.posix.normalize(decodeURIComponent(file)) : entry.file;
@@ -209,34 +245,41 @@ function linkTo(node, entry) {
   const panelLink = entry.file === prototypeFile || name === '02-browser-foundations.md' && target.title === '标题怎样出现在屏幕上';
   const grouped = panelLink && paperSuffix(node, entry);
   const folio = panelLink ? routeFolioNumbers[target.id] ?? '000' : null;
-  const referenceText = panelLink ? grouped
+  const referenceText = folio !== null ? grouped
     ? `〔${target.title} · 第${folio}页〕`
     : `〔第${folio}页 · ${target.title}〕` : '';
+  const sourceSection = node.data?.printSourceSection;
+  assert.ok(node.position && sourceSection, `${entry.file}: print link must follow a chapter heading`);
   internalLinks.push({ file: entry.file, part: entry.part, line: node.position.start.line, label: text(node),
-    href: node.url, sourceId: node.sourceSection.id, sourceTitle: node.sourceSection.title,
+    href: node.url, sourceId: sourceSection.id, sourceTitle: sourceSection.title,
     targetFile: name, targetId: target.id, targetTitle: target.title,
-    ...(panelLink ? { printedFolio: folio, referenceText } : {}) });
-  return { href: '#' + target.id, reference: panelLink ? paperReference(target.title, folio, Boolean(grouped)) : '' };
+    ...(folio !== null ? { printedFolio: folio, referenceText } : {}) });
+  return { href: '#' + target.id, reference: folio !== null ? paperReference(target.title, folio, Boolean(grouped)) : '' };
 
 }
 
-function paperSuffix(link, entry) {
+function paperSuffix(link: Nodes | undefined, entry: PrintChapter) {
   if (entry.file !== prototypeFile || link?.type !== 'link' || !/^#纸[一二三四五六七八]$/u.test(link.url)) return '';
   const title = link.url.slice(1);
-  return [`（${title}）`, `(${title})`].find(suffix => link.followingText?.startsWith(suffix)) ?? '';
+  return [`（${title}）`, `(${title})`].find(suffix => link.data?.printFollowingText?.startsWith(suffix)) ?? '';
 }
 
-function render(node, entry) {
-  const children = () => node.children?.map((child, index, siblings) => {
-    const consumed = child.type === 'text' ? paperSuffix(siblings[index - 1], entry) : '';
-    return consumed ? escape(child.value.slice(consumed.length)) : render(child, entry);
-  }).join('') ?? '';
+function render(node: Nodes, entry: PrintChapter): string {
+  const children = () => 'children' in node ? node.children.map((child, index, siblings) => {
+    if (child.type === 'text') {
+      const consumed = paperSuffix(siblings[index - 1], entry);
+      if (consumed) return escape(child.value.slice(consumed.length));
+    }
+    return render(child, entry);
+  }).join('') : '';
   switch (node.type) {
     case 'heading': {
       const title = children();
       const opening = entry.file === '02-browser-foundations.md' && node.depth === 1 ?
         title.replace('页面出现之前，', '页面出现之前，<br>') : title;
-      return element('h' + node.depth, opening, ` id="${escape(node.anchor)}"`);
+      const anchor = node.data?.printAnchor;
+      assert.ok(anchor, `${entry.file}: missing print heading anchor`);
+      return element('h' + node.depth, opening, ` id="${escape(anchor)}"`);
     }
     case 'text': return escape(node.value);
     case 'paragraph': {
@@ -246,7 +289,7 @@ function render(node, entry) {
           (image.title ? element('figcaption', escape(image.title)) : ''));
       }
       const action = entry.file === prototypeFile && node.children.some(child =>
-        child.type === 'link' && choiceHeadings.includes(child.sourceSection.title) && Boolean(paperSuffix(child, entry)));
+        child.type === 'link' && choiceHeadings.some(title => title === child.data?.printSourceSection?.title) && Boolean(paperSuffix(child, entry)));
       return element('p', children(), action ? ' class="prototype-option"' : '');
     }
     case 'image': return `<img src="${declaredImages.get(node)}" alt="${escape(node.alt ?? '')}">`;
@@ -267,7 +310,7 @@ function render(node, entry) {
       return element('a', children() + link.reference, ` href="${escape(link.href)}"`);
     }
     case 'table': {
-      const row = (item, tag) => element('tr', item.children.map(cell => element(tag, cell.children.map(child => render(child, entry)).join(''))).join(''));
+      const row = (item: TableRow, tag: string) => element('tr', item.children.map(cell => element(tag, cell.children.map(child => render(child, entry)).join(''))).join(''));
       const [head, ...rows] = node.children;
       return element('table', element('thead', row(head, 'th')) + element('tbody', rows.map(item => row(item, 'td')).join('')));
     }
@@ -275,7 +318,7 @@ function render(node, entry) {
   }
 }
 
-function renderChapter(entry, part, firstInPart, leadPlacement) {
+function renderChapter(entry: PrintChapter, part: PrintGroup, firstInPart: boolean, leadPlacement: number) {
   const blocks = entry.tree.children;
   const originalDiagram = entry.file === '02-browser-foundations.md' ? blocks.findIndex(node => node.type === 'code' && node.value.includes('合成与呈现画面')) : -1;
   const diagramHeading = originalDiagram > 1 && blocks[originalDiagram - 2].type === 'heading' &&
@@ -328,8 +371,9 @@ function renderChapter(entry, part, firstInPart, leadPlacement) {
     ` class="chapter" data-file="${escape(entry.file)}"`);
 }
 
-const tocEntries = selected.flatMap(part => part.entries.flatMap(entry => {
-  const items = [{ id: entry.id, title: entry.indexTitle, file: entry.file }];
+const tocEntries = selected.flatMap(part => part.entries.flatMap(indexEntry => {
+  const entry = chapterFor(indexEntry.file);
+  const items: ContentsEntry[] = [{ id: entry.id, title: entry.indexTitle, file: entry.file }];
   if (part.key === 'closing') for (const sub of subentries.filter(item => item.file === entry.file)) {
     const target = entry.headings.get(sub.fragment);
     assert.ok(target, `Closing section not found: ${sub.fragment}`);
@@ -337,14 +381,14 @@ const tocEntries = selected.flatMap(part => part.entries.flatMap(entry => {
   }
   return items;
 }));
-function renderBook(leadPlacement) {
-  return selected.flatMap(part => part.entries.map((entry, index) => renderChapter(entry, part, index === 0, leadPlacement))).join('');
+function renderBook(leadPlacement: number) {
+  return selected.flatMap(part => part.entries.map((entry, index) => renderChapter(chapterFor(entry.file), part, index === 0, leadPlacement))).join('');
 }
 const style = await readFile(path.join(here, 'print.css'), 'utf8');
 const edition = '中文试读修订版 · A5';
-function makeHtml(pageNumbers, body) {
+function makeHtml(pageNumbers: Record<string, number>, body: string) {
   const rows = selected.map(part => {
-    const chapters = tocEntries.filter(item => files.get(item.file).part === part.key);
+    const chapters = tocEntries.filter(item => chapterFor(item.file).part === part.key);
     const links = chapters.map(({ id, title, nested }) => element('a',
       element('span', escape(title)) + element('span', String(pageNumbers[id] ?? '000')),
       ` class="${nested ? 'subentry' : 'chapter-entry'}" href="#${escape(id)}"`)).join('');
@@ -352,9 +396,9 @@ function makeHtml(pageNumbers, body) {
   }).join('');
   return `<!doctype html><html lang="zh-CN"><meta charset="utf-8">
 <title>用 AI 写代码：能跑，然后呢？</title><style>${style}</style><body class="print-volume" data-pagination="chapter">
-<header class="cover"><div class="cover-frame"><img src="${cover}" alt="用 AI 写代码：能跑，然后呢？　缸子太子与世界"></div><p class="edition">${edition}</p></header>
+<header class="cover"><div class="cover-frame"><img src="${cover}" alt="用 AI 写代码：能跑，然后呢？\u3000缸子太子与世界"></div><p class="edition">${edition}</p></header>
 <section class="credits" aria-label="署名与许可"><h2>署名与许可</h2>
-<p>作者　缸子太子与世界</p><p>署名、适用许可及第三方材料的例外见<a href="https://github.com/HAIXIN-ZHANG/vibe-coding-then-what/blob/main/LICENSE-CONTENT.md">项目内容许可说明</a>。</p></section>
+<p>作者\u3000缸子太子与世界</p><p>署名、适用许可及第三方材料的例外见<a href="https://github.com/HAIXIN-ZHANG/vibe-coding-then-what/blob/main/LICENSE-CONTENT.md">项目内容许可说明</a>。</p></section>
 <nav class="contents" aria-label="目录"><h2>目录</h2>${rows}</nav>
 <main>${body}</main></body></html>`;
 }
@@ -373,7 +417,7 @@ await execFile(printPython, ['-c', 'import pypdf']);
 const browser = await chromium.launch(process.env.VCTW_PRINT_CHROME
   ? { executablePath: process.env.VCTW_PRINT_CHROME }
   : { channel: 'chrome' });
-const emitPdf = async (name, html) => {
+const emitPdf = async (name: string, html: string) => {
   const context = await browser.newContext({ locale: 'zh-CN', viewport: { width: 439, height: 680 } });
   try {
     await context.route('**/*', route => route.abort());
@@ -383,13 +427,13 @@ const emitPdf = async (name, html) => {
     const measured = await page.evaluate(async () => {
       await document.fonts.ready;
       await Promise.all([...document.images].map(image => image.decode()));
-      const printWidth = document.querySelector('main').getBoundingClientRect().width;
-      const conflicts = [...document.querySelectorAll('main pre, main table, main figure')].flatMap(element =>
+      const printWidth = document.querySelector('main')!.getBoundingClientRect().width;
+      const conflicts: PrintConflict[] = [...document.querySelectorAll<HTMLElement>('main pre, main table, main figure')].flatMap(element =>
         element.scrollWidth > Math.ceil(element.clientWidth) + 1 ? [{ tag: element.tagName, width: element.clientWidth,
           scrollWidth: element.scrollWidth, file: element.closest('article')?.dataset.file, head: element.innerText.slice(0, 80) }] : []);
       for (const table of document.querySelectorAll('th')) {
-        const header = table.closest('thead').getBoundingClientRect();
-        const first = table.closest('table').querySelector('tbody tr')?.getBoundingClientRect().height ?? 0;
+        const header = table.closest('thead')!.getBoundingClientRect();
+        const first = table.closest('table')!.querySelector('tbody tr')?.getBoundingClientRect().height ?? 0;
         if (header.height + first > 680) conflicts.push({ file: table.closest('article')?.dataset.file, issue: 'header and one row exceed a whole page' });
       }
       return { printWidth, conflicts, images: document.images.length, h1: document.querySelectorAll('main h1').length,
@@ -409,25 +453,27 @@ const emitPdf = async (name, html) => {
   }
 };
 
-const inspect = async (pdf, outputName) => {
+const inspect = async (pdf: string, outputName: string) => {
   await execFile(inspector, [path.join(output, pdf), path.join(output, outputName)]);
-  return JSON.parse(await readFile(path.join(output, outputName), 'utf8'));
+  return readPrintJson<PdfAudit>(path.join(output, outputName));
 };
-function contentsLinks(proof) {
-  return proof.pages.slice(1).flatMap(page => page.links.filter(link => link.destination)
+function contentsLinks(proof: PdfAudit) {
+  return proof.pages.slice(1).flatMap(page => page.links
+    .filter((link): link is PdfLink & { destination: PdfDestination } => Boolean(link.destination))
     .sort((a, b) => b.y - a.y || a.x - b.x).map(link => ({ ...link, onPage: page.page })));
 }
 
-const readDestinations = async name => {
+const readDestinations = async (name: string): Promise<PdfNamedDestinations> => {
   const linked = await execFile(printPython, [path.join(here, 'extract-targets.py'), path.join(output, name)]);
-  return JSON.parse(linked.stdout);
+  const parsed: unknown = JSON.parse(linked.stdout);
+  return parsed as PdfNamedDestinations;
 };
 try {
   const hasPrototype = files.has(prototypeFile);
   const pagesFromLayout = [];
-  let first;
+  let first: PdfAudit | undefined;
   let placement = 0;
-  let facing;
+  let facing: ReturnType<typeof facingPlacement> | undefined;
   for (const candidate of hasPrototype ? [0, 1, 2, 3] : [0]) {
     internalLinks.length = 0;
     const body = renderBook(candidate);
@@ -439,11 +485,12 @@ try {
     pagesFromLayout.push({ leadPlacement: candidate, ...facing });
     if (facing.onFacingSpread) break;
   }
-  assert.ok(!hasPrototype || facing.onFacingSpread, `Cannot place A even-left, B odd-right and result on the following leaf: ${JSON.stringify(pagesFromLayout)}`);
+  assert.ok(first, 'The pagination proof did not run');
+  assert.ok(!hasPrototype || facing?.onFacingSpread, `Cannot place A even-left, B odd-right and result on the following leaf: ${JSON.stringify(pagesFromLayout)}`);
   await json('prototype-placement.json', { accepted: facing ?? null, passes: pagesFromLayout });
   const firstInternal = contentsLinks(first).slice(0, tocEntries.length);
   assert.equal(firstInternal.length, tocEntries.length, 'Chrome must emit an actual destination for each contents link');
-  const numbers = {};
+  const numbers: Record<string, number> = {};
   for (const [index, entry] of tocEntries.entries()) numbers[entry.id] = firstInternal[index].destination.page;
   const firstDestinations = await readDestinations('pagination.pdf');
   routeFolioNumbers = Object.fromEntries(Object.entries(firstDestinations).map(([id, target]) => [id, target.page]));
@@ -469,8 +516,9 @@ try {
     assert.equal(normalize(link.label), normalize(entry.title + String(numbers[entry.id])),
       `Printed contents label or page number differs: ${entry.title}`);
     const page = proof.pages[link.destination.page - 1];
-    const chapter = files.get(entry.file);
-    const heading = entry.nested ? [...chapter.headings.values()].find(heading => heading.id === entry.id).title : chapter.title;
+    const chapter = chapterFor(entry.file);
+    const heading = entry.nested ? [...chapter.headings.values()].find(heading => heading.id === entry.id)?.title : chapter.title;
+    assert.ok(heading, `Missing printed contents heading: ${entry.title}`);
     assert.ok(normalize(page.text).includes(normalize(heading)), `Contents points to wrong chapter page: ${heading}`);
     return { ...entry, actualHeading: heading, printed: numbers[entry.id], tocPage: link.onPage,
       annotationPage: link.destination.page, annotationLabel: link.label, startY: link.destination.y };
@@ -490,7 +538,7 @@ try {
     figures.push({ kind: 'enrolment-overview', page: graph.page });
   }
 
-  const chapters = [];
+  const chapters: PrintedChapter[] = [];
   for (const entry of files.values()) {
     const start = numbers[entry.id];
     const entryPages = proof.pages.slice(start - 1);
@@ -501,7 +549,8 @@ try {
     });
     assert.ok(matched, `Missing chapter ending or text extraction mismatch: ${entry.file} (${entry.lastText})`);
     const part = selected.find(group => group.key === entry.part);
-    const label = part.number && part.entries[0] === entry ? part.title : null;
+    assert.ok(part, `Missing chapter group: ${entry.part}`);
+    const label = part.number && part.entries[0].file === entry.file ? part.title : null;
     const openingParagraph = entry.tree.children.slice(1).find(node => node.type === 'paragraph');
     chapters.push({ file: entry.file, sha256: entry.sha256, title: entry.title, part: entry.part,
       openingPartLabel: label, openingExcerpt: openingParagraph ? normalize(text(openingParagraph)).slice(0, 24) : '',
@@ -509,7 +558,7 @@ try {
   }
   const computedParts = selected.map(part => {
     const entries = chapters.filter(chapter => chapter.part === part.key);
-    const start = entries[0].start, end = entries.at(-1).end;
+    const start = entries[0].start, end = entries.at(-1)!.end;
     return { key: part.key, title: part.title, start, end, span: end - start + 1,
       chapters: entries.length,
       han: entries.reduce((sum, chapter) => sum + chapter.han, 0),
@@ -532,10 +581,10 @@ try {
   assert.ok(summary.allFootersValid, 'Every printed physical page needs the correct footer');
   assert.equal(measured.conflicts.length, 0, `Print width conflicts: ${JSON.stringify(measured.conflicts)}`);
   assert.equal(sourceDrift.length, 0, 'The live manuscript changed during this build');
-  const textAudit = await execFile(process.execPath, [path.join(here, 'audit-prose.mjs'), output]);
+  const textAudit = await execFile(process.execPath, [path.join(here, 'audit-prose.ts'), output]);
   await write('prose-audit.json', textAudit.stdout);
   assert.equal(JSON.parse(textAudit.stdout).unmatchedCount, 0, 'Final proof must retain ordered manuscript text');
 } finally {
   await browser.close();
 }
-await execFile(process.execPath, [path.join(here, 'audit-chapter-starts.mjs'), output]);
+await execFile(process.execPath, [path.join(here, 'audit-chapter-starts.ts'), output]);

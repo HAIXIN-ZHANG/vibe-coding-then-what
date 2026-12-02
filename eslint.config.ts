@@ -15,7 +15,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['site/**/*.{ts,tsx}', 'scripts/**/*.ts', 'tests/**/*.ts', 'eslint.config.ts', 'playwright.config.ts',
+    files: ['site/**/*.{ts,tsx}', 'scripts/**/*.ts', 'book/print/**/*.ts', 'tests/**/*.ts', 'eslint.config.ts', 'playwright.config.ts',
       'panda.config.ts', 'panda/**/*.ts'],
     extends: [js.configs.recommended, tseslint.configs.recommended],
     languageOptions: {

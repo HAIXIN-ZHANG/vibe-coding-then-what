@@ -11,7 +11,7 @@
     "dev": "npm run codegen && NEXT_TELEMETRY_DISABLED=1 next dev site",
     "build": "npm run codegen && NEXT_TELEMETRY_DISABLED=1 next build site",
     "build:pages": "NEXT_PUBLIC_BASE_PATH=/vibe-coding-then-what npm run build",
-    "lint": "eslint --flag unstable_native_nodejs_ts_config site scripts tests eslint.config.ts playwright.config.ts panda.config.ts panda --max-warnings=0",
+    "lint": "eslint --flag unstable_native_nodejs_ts_config site scripts tests book/print eslint.config.ts playwright.config.ts panda.config.ts panda --max-warnings=0",
     "test": "node --test tests/*.test.ts",
     "test:e2e": "playwright test",
     "test:e2e:smoke": "playwright test --grep @smoke",
