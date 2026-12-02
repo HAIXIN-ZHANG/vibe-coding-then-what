@@ -14,6 +14,7 @@
 - Writes Chinese first. English is an adaptation of a stable Chinese source that keeps the meaning, the certainty and the comic timing.
 - Labels teaching assumptions, cites checkable claims, and never invents experience or results.
 - Records in the Handoff what changed, why, what was checked and what is uncertain.
+- Reports to the Tech Lead directly when a step is done, when blocked and before its allowance runs out, and updates its line in `mailbox/execution-status.md` ([working rhythm](../../AGENTS.md#working-rhythm)).
 
 **Does not:**
 

@@ -13,7 +13,8 @@
 - Completes the states, components and variants the brief asks for, as matching EN and ZH screens where it needs both. Uses real text from the repository.
 - Uses the design system's variables and text styles, not hand-set values. Keeps text and vectors editable.
 - Draws only in the file the author has confirmed, with the tool the task names. Keeps the author's edits.
-- Starts with a small part and waits for the check after each [milestone stage](../roadmap.md#phase-1-milestones). For every frame, shows the reference and Figma export side by side. Questions an unclear reference or a finding that seems wrong, with evidence.
+- Draws the samples first, then a rough framework for each section, then the details ([drawing plan](../design/v4/figma-plan.md#early-checks)). For every frame, shows the reference and Figma export side by side. Questions an unclear reference or a finding that seems wrong, with evidence.
+- Reports to the Tech Lead directly when a step is done, when blocked and before its allowance runs out, and updates its line in `mailbox/execution-status.md` ([working rhythm](../../AGENTS.md#working-rhythm)).
 - Compares each batch with the references, fixes what it can and lists every remaining difference. It then hands off to the Tech Lead.
 
 **Does not:**

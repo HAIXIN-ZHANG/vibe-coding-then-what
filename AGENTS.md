@@ -32,6 +32,20 @@ Work follows three phases: Volume I, then the guide and Volume II, then promotio
   5. Claim the task and keep your section of its file current ([the loop](docs/collaboration.md#the-loop)). The Developer and Writer hand off to the Tech Lead. At a [checkpoint](docs/collaboration.md#checkpoints), the Tech Lead writes the report and puts a request in the mailbox. The direction group records its verdict and replies in the mailbox. Each group tells the author about its own result in the chat.
   6. **Talk with the author in the chat, in full.** Anything they need to know, decide or do goes there, with the steps and a recommendation ([rules](docs/collaboration.md#talking-with-the-author)). The mailbox is only for messages between the two groups.
 
+## Working rhythm
+
+The author set this on 2 December 2026, to cut stops and hand-offs that stall.
+
+- **Report to the Tech Lead yourself.** The Developer, Visual Designer and Writer message the Tech Lead directly when a step is done, when they are blocked and before their allowance runs out. They also update their own line in the local `mailbox/execution-status.md`. A Handoff alone is not a report.
+- **The Tech Lead keeps the work moving.** It waits for the result of work it assigns, reviews it, then assigns the next step. Before ending its own turn, it checks every session's status. If a session is stuck or out of allowance, it moves the work to another session. That session first checks the Handoff, the pull requests and any unfinished local changes. It never reviews its own work, and asks the author only for decisions or actions, all at once.
+- **Review first, then ask the direction group.** Every request carries the Tech Lead's own verdict and evidence, and its recommendation for any open question. A claim that something was checked says how: commands, files, lines and results. A sample is never described as a full check.
+- **Work in segments.** Inside a segment, each step gets the Tech Lead's first review and work continues. At the end of the segment, the Tech Lead sends the direction group one mailbox request covering all of it. The direction group may watch the mailbox, so the author does not need to relay it.
+- **Stop and wait only for:**
+  - deletion, clean-up, recovery or unlocking in Figma or the repository;
+  - a push, pull request, merge, publication, deployment, payment, installation, CI change or access change;
+  - the author's design reviews;
+  - a blocking problem still there after two fixes, or a change to scope, style or new copy.
+
 ## Design and private material
 
 - **Figma is always the first source for frontend design** ([PDR-011](docs/decisions/pdr-011-figma-first.md)). Change a design in Figma before changing code, and build only from an accepted Figma design. T-010 waits for the author to accept all of V4 there. The Designer supplies the proposal and references, the Visual Designer draws, and the author accepts ([PDR-013](docs/decisions/pdr-013-design-split.md)). V4 is drawn from [`docs/design/v4/reader-v4-design.html`](docs/design/v4/reader-v4-design.html) ([status](docs/design/v4-status.md)), which is the backup once V4 is accepted.
