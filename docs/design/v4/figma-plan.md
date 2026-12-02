@@ -50,11 +50,10 @@ Two sample frames come from batches 4 and 5. Keep them in those batches' areas a
 
 ## Early checks
 
-*Added on 1 December, when the author asked the groups to check each other's work early because tools can draw the same design very differently.* The numbers are stages in [M1 and M2](../../roadmap.md#phase-1-milestones), which say what must pass before the next step.
+*Added on 1 December, when the author asked the groups to check each other's work early because tools can draw the same design very differently. Changed on 2 December, when the author asked for fewer stops: samples and section frameworks first, then one check.* The numbers are stages in [M1 and M2](../../roadmap.md#phase-1-milestones), which say what must pass before the next step.
 
 1. **Before drawing (1.1).** Check the batch 0 list and the descriptions of the five sample frames. This is only a check of the files, not of how Figma draws them.
-2. **Draw one frame, then stop (2.1).** Draw *Chapter opener · ZH · 390* with only the shared resources it needs. Check Chinese type, spacing, the glass header, the dock and icons.
-3. **Draw four more, then stop (2.2):**
+2. **Draw the five sample frames (2.1).** Start with *Chapter opener · ZH · 390*, using only the shared resources it needs, then draw the other four. The Tech Lead compares each frame with V4 before the next one is drawn. Fix any blocking difference first. There is no wait for the direction group between frames.
 
    | Sample frame | What it checks |
    | --- | --- |
@@ -63,10 +62,12 @@ Two sample frames come from batches 4 and 5. Keep them in those batches' areas a
    | Home · first visit · EN · 390 | The cover, shadow, button and title lines (A1) |
    | Chapter opener · ZH · 390 · Paper dark Iris | A second theme, with the same components |
 
-   Both groups check the frames before the author sees them. Fix these five before drawing any other screens. Use what was learned in the remaining descriptions, and record it in the private drawing notes.
-4. **Finish batch 1, then stop (2.3).** Both groups check it before the author sees it.
-5. **Draw batch 2, then stop (2.4).** Do not draw batch 3 during this check. From batch 3, the next batch may be drawn while one is being checked, but never more than one ahead. If a check finds a blocking difference, stop drawing until the fix passes.
-6. **Draw one motion board first, then stop (2.5).** Start with effect 6, *Dock becomes the sheet*. Draw the other 11 after it passes.
+3. **Rough out every section (2.2).** For batches 1 to 7, set up each frame's size, areas, main components, text levels and area labels. Details can stay rough, but V4's look must not change. The Tech Lead checks as the work goes on and records the differences.
+4. **One check for both (Stop).** The Tech Lead sends one mailbox request covering the samples and frameworks. The direction group checks them together, then T-014's final acceptance follows. The author then looks at both.
+5. **Fill in the details and motion boards (2.3), section by section.** Start the motion boards with effect 6, *Dock becomes the sheet*, as the pattern for the rest. The Tech Lead checks each section. The direction group checks at the end of the segment.
+6. **The whole design (2.4, Stop):** the author accepts it in Figma.
+
+Stop early only under the [working rhythm](../../../AGENTS.md#working-rhythm), for example for a blocking difference still there after two fixes, or a change to V4's look, screens or copy. Use what was learned in later descriptions, and record it in the private drawing notes.
 
 ### Evidence for every check
 

@@ -13,6 +13,7 @@
 - Follows the [content contract](../content-contract.md) when admitting manuscripts. Never bypasses source hashes or the allowlist.
 - Runs the acceptance commands and records their real output, including anything not run.
 - Opens or updates the pull request at the end of a round and hands it to the Tech Lead. Merges follow [the loop](../collaboration.md#the-loop).
+- Reports to the Tech Lead directly when a step is done, when blocked and before its allowance runs out, and updates its line in `mailbox/execution-status.md` ([working rhythm](../../AGENTS.md#working-rhythm)).
 - Follows the [release runbook](../release.md) for releases. Deployment needs its own authorisation.
 
 **Does not:**

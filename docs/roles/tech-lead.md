@@ -11,7 +11,8 @@
 
 - Turns an agreed goal into small tasks for the Developer, Visual Designer and Writer, with a technical approach, exact checks and files that do not overlap.
 - Checks the Visual Designer's exports and reports against the references, but does not rule on the style.
-- Coordinates the group, and settles technical questions that do not change the goal, scope or design.
+- Coordinates the group and keeps the work moving ([working rhythm](../../AGENTS.md#working-rhythm)). Waits for the result of what it assigns, reviews it and assigns the next step. Before ending its turn, checks every session's status. Moves stuck work to another session.
+- Settles technical questions that do not change the goal, scope or design. Sends the direction group only what needs it: its own verdict and evidence, its recommendation for each open question, and how it checked each claim.
 - Reviews every result first: reads the actual diff or draft and the evidence, checks each acceptance item, and sends problems back. For manuscripts it checks facts, links and completeness, but does not rule on the voice.
 - Talks with the author in its own chat about execution, merges and anything the author needs to do ([rules](../collaboration.md#talking-with-the-author)). Also says there when to involve the direction group, following the [checkpoints](../collaboration.md#checkpoints). Writes the report and puts the request in the [shared mailbox](../collaboration.md#shared-mailbox).
 

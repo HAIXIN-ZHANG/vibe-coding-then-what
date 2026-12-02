@@ -62,19 +62,16 @@ The author, 28 November 2026: the product comes first, and its packaging, includ
 
 ### Phase 1 milestones
 
-The author asked for these on 1 December. **After each stage, the Tech Lead reviews the work first, then the direction group checks it.** The next stage that depends on it starts only after Pass or Pass with follow-ups, and after any author step shown below. No reply is not a pass. Other approved work continues in the [queue's](tasks/README.md) order. A pass does not approve a push, pull request, merge or publication. Work that is already past a stage stops where it is for the missed check, and is not redone. If the same blocking problem returns after two fixes, find the cause before continuing. If the direction group is out of allowance, safety checks and checks that other work is waiting for come first.
+The author asked for these on 1 December, and changed how they are checked on 2 December. **Stages say what the direction group checks. Work does not stop at each stage.** It follows the [working rhythm](../AGENTS.md#working-rhythm): the Tech Lead reviews each step and the work continues. At the end of each segment, the direction group checks every stage the segment completed. A stage marked **Stop** waits for that check, and for any author step shown, before the work that depends on it starts. No reply is not a pass. A pass does not approve a push, pull request, merge or publication. If the same blocking problem returns after two fixes, find the cause before continuing. If the direction group is out of allowance, safety checks and checks that other work is waiting for come first.
 
 **M1 · The plugin is ready for Figma**
-- **1.1** Plugin code, tests, batch 0 list and data for the five sample frames. This comes before the author creates the V4 file or starts the plugin.
+- **1.1** Plugin code, tests, batch 0 list and data for the five sample frames. **Stop:** this comes before the author creates the V4 file or starts the plugin.
 
 **M2 · V4 is drawn in Figma** ([drawing checks](design/v4/figma-plan.md#early-checks))
-- **2.1** The first sample frame.
-- **2.2** The other four sample frames, then T-014's final acceptance. **The author looks at all five.**
-- **2.3** Batch 1. **The author looks at it.**
-- **2.4** Batch 2. Batch 3 waits for this check.
-- **2.5** The first motion board, after 2.3. The other 11 boards wait for this check.
-- **2.6** Each later batch. After 2.4, at most one batch may be drawn ahead, and none while a blocking difference is open.
-- **2.7** All screens and motion boards. **The author accepts V4 in Figma.**
+- **2.1** The five sample frames, drawn one after another. The Tech Lead compares each one with V4.
+- **2.2** A rough framework for every section, batches 1 to 7. **Stop:** the direction group checks 2.1 and 2.2 together, then T-014's final acceptance follows. **The author looks at the samples and frameworks.**
+- **2.3** Details and the motion boards, section by section. The Tech Lead checks each section, and the direction group checks at the end of the segment.
+- **2.4** All screens and motion boards. **Stop: the author accepts V4 in Figma.**
 
 **M3 · The revised writing is ready**
 - **3.1** F4's figures and F5's figures, checked separately.
@@ -83,23 +80,23 @@ The author asked for these on 1 December. **After each stage, the Tech Lead revi
 - **3.4** Each full draft. Any audience panel follows, then **the author's voice pass**.
 
 **M4 · The site is ready for the new content**
-- **4.1** T-006, before it is merged.
+- **4.1** T-006. **Stop** before it is merged.
 - **4.2** T-016's approach, before any code.
-- **4.3** T-016, before it is merged. Its image part may be checked later.
-- **4.4** Each T-007 content change, before it is merged.
+- **4.3** T-016. **Stop** before it is merged. Its image part may be checked later.
+- **4.4** Each T-007 content change. **Stop** before it is merged.
 
 **M5 · The V4 reader is built**
 - **5.1** The technical check of motion effects 2, 7 and 9, before slice 3.
 - **5.2** The first working screen of T-010 slices 1, 5 and 6: the chapter, the sheet and the home page with its cover.
-- **5.3** Each finished T-010 slice, before it is merged.
+- **5.3** Each finished T-010 slice. **Stop** before it is merged.
 
 **M6 · Old work is tidied**
-- **6.1** T-002's list. **The author decides from the exact list.**
-- **6.2** Each T-015 batch, at the three steps in its brief. **The author approves each exact deletion list.**
+- **6.1** T-002's list. **Stop: the author decides from the exact list.**
+- **6.2** Each T-015 batch, at the three steps in its brief. **Stop: the author approves each exact deletion list.**
 
 **M7 · Phase 1 is ready to close**
-- **7.1** The live version and its main reader journeys. **The author decides whether to start the reader trial.**
-- **7.2** Evidence for every condition below. **The author decides whether to close the phase.**
+- **7.1** The live version and its main reader journeys. **Stop: the author decides whether to start the reader trial.**
+- **7.2** Evidence for every condition below. **Stop: the author decides whether to close the phase.**
 
 **After M1 to M5, tidy the related old documents** with one T-015 batch, and finish with the M6 batch. T-015 gives the dates, limits and steps.
 
