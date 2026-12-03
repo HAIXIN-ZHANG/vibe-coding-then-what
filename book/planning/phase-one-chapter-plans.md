@@ -20,7 +20,7 @@ Lengths count Chinese characters only (CJK ideographs), excluding code, tables a
 
 ## Rules for every piece in this batch
 
-- **Figures follow the V4 style guide** ([design](../../docs/design/v4/reader-v4-design.html#content)). Each text-art diagram becomes an SVG figure numbered per chapter (图 1-1), with a caption and a text description for when the image fails to load. Keep a text-art diagram only where the arrangement of characters is itself the point.
+- **Figures follow the V4 style guide** ([design](../../docs/design/v4/reader-v4-design.html#content)). Each text-art diagram becomes an SVG figure in the [figure format](../../docs/design/v4/figure-format.md), with a caption and a text description. Its first number is the chapter number the reader sees. The headings 43 to 50 below are positions in the manifest, so those pieces are chapters 42 to 49. Keep a text-art diagram only where the arrangement of characters is itself the point.
 - **Example numbers are fictional and labelled as such.** Measurements appear only if they were actually run, with the version and date.
 - **Hedging is spent where the uncertainty really is.** In the current text, sentences of the form "这不是说……而是……" and "并不保证……" sometimes come three to a paragraph. Keep the ones that protect a real misreading and cut the ones that guard against nobody.
 - **Each piece ends on a question or a scene that the next piece picks up.** No closing summaries.
@@ -92,8 +92,8 @@ Lengths count Chinese characters only (CJK ideographs), excluding code, tables a
 
 **What is missing.** The reader is told evaluation has parts but never sees one run.
 
-1. **Show the four cards as a table** (表 8-1). Columns: the question, the materials allowed, the identity and permission, what counts as done, and how the result is checked (deterministic or human). Then run version 甲 and version 乙 against it in the text, card by card.
-2. **Make the release gate explicit.** One failure on the permission card blocks the release, whatever the score. Draw it as a small figure (图 8-1): the cards on the left, a gate in the middle, the outcome on the right.
+1. **Show the four cards as a table** (表 46-1). Columns: the question, the materials allowed, the identity and permission, what counts as done, and how the result is checked (deterministic or human). Then run version 甲 and version 乙 against it in the text, card by card.
+2. **Make the release gate explicit.** One failure on the permission card blocks the release, whatever the score. Draw it as a small figure (图 46-1): the cards on the left, a gate in the middle, the outcome on the right.
 3. **Make grader calibration concrete with fictional numbers.**
    - Twenty answers are judged by a teacher and by a model grader. They agree on seventeen.
    - The three disagreements all involve weather conditions, so the grader is not trusted on that kind of question.
@@ -119,12 +119,12 @@ Lengths count Chinese characters only (CJK ideographs), excluding code, tables a
 
 **Review against:**
 
-- **Structure.** 纸一 to 纸八 are eight subsections under one section. Check whether a reader can follow the two paper prototypes without a scratch pad. If not, present the walk as one table (表 2-x: paper, what the learner looks for, what happened) and keep two or three of the papers as prose moments.
+- **Structure.** 纸一 to 纸八 are eight subsections under one section. Check whether a reader can follow the two paper prototypes without a scratch pad. If not, present the walk as one table (表 5-x: paper, what the learner looks for, what happened) and keep two or three of the papers as prose moments.
 - **Evidence chain.** The piece moves from "上一次" interviews through borrowed patterns and paper prototypes to a live test. Check that each step changes the next sketch for a stated reason, and that no step claims more than its evidence. The live-test section (人不多的时候，值不值得上线试？) must say what a small sample cannot show.
 - **Joins.** The previous piece is 标题长了半行; the next is 点了"报名"…. The Writer checked the openings and endings; recheck them after any change.
 - **Sources.** GOV.UK, AAPOR and Kohavi et al.: check that the links resolve and say what the text says they say.
 
-**Figure.** 图 2-x: the two list versions (甲版, 乙版) as a paper-prototype sketch in the V4 figure style. This replaces the two `###` list blocks if the table route is taken.
+**Figure.** 图 5-x: the two list versions (甲版, 乙版) as a paper-prototype sketch in the V4 figure style. This replaces the two `###` list blocks if the table route is taken.
 
 **Interactive "choose your path".** This is a Phase 3 reader feature. In Phase 1 the paths stay in prose.
 
@@ -141,7 +141,7 @@ Lengths count Chinese characters only (CJK ideographs), excluding code, tables a
 - **Retry and cancel.** Check that cancelling once returns exactly one seat in the SQL as written.
 - **The email warning** (don't hold the session lock while sending mail). Keep it. It joins forward to background work.
 
-**Figure.** 图 4-x: the two-session timeline, with 甲 and 乙 in two lanes against one row of `remaining`. It shows where each waits, commits or gets zero rows. This is the most-needed figure in Part 4.
+**Figure.** 图 21-x: the two-session timeline, with 甲 and 乙 in two lanes against one row of `remaining`. It shows where each waits, commits or gets zero rows. This is the most-needed figure in Part 4.
 
 **Changed condition already present:** cancellation. Keep it.
 
@@ -182,7 +182,7 @@ The pieces in order (manifest order 43–50), with a decision for each:
   4. the values are allowed (C-99 does not exist);
   5. the course is visible to this learner;
   6. each claim in the reason points to an authorised passage.
-- **Figure.** 图 8-x: the three answers (right code with a source; right code with an invented 外拍; wrong code with a moving reason) against the six layers, marked where each one fails. The text already describes this comparison; draw it.
+- **Figure.** 图 42-x: the three answers (right code with a source; right code with an invented 外拍; wrong code with a moving reason) against the six layers, marked where each one fails. The text already describes this comparison; draw it.
 - **Changed condition.** The prerequisite record is missing. What should the page say? The current text says it; make it the reader's question.
 - **Keep.** The poster-slogan opening. The two kinds of "能". Memory versus business records ("兴高采烈地替名单盖章").
 - **Join.** It ends on 钥匙能动名单, which opens 44. Keep it.
@@ -202,21 +202,21 @@ The pieces in order (manifest order 43–50), with a decision for each:
   2. the draft and the confirmation;
   3. the last seat and the transaction (one paragraph pointing back to Part 4's 最后一把椅子, not a re-explanation);
   4. the tunnel and the receipt.
-- **Figure.** 图 8-x: the sequence. Question, read tool, draft shown, 小林 confirms, server checks, transaction, receipt, then the lost reply looked up by ID.
+- **Figure.** 图 43-x: the sequence. Question, read tool, draft shown, 小林 confirms, server checks, transaction, receipt, then the lost reply looked up by ID.
 - **Keep.** The acceptance test in the last paragraph: "拿开鼠标，只打那句…两份名单都该纹丝不动". It is the best checkable moment in Part 8.
 
 ### 45 · Halfway through a sentence, can I change the question?
 
 - **Keep.** It already teaches generation IDs, late fragments, cancellation versus business state, and screen-reader announcements.
 - **Verify.** Check the accessibility advice against the WAI-ARIA Authoring Practices and MDN on `aria-live` and `aria-busy`, and cite one of them. The text currently has no sources.
-- **Figure.** 表 8-x: the termination table the text already describes (completed, stopped by the reader, connection error), with what the interface shows and what the reader can do for each.
+- **Figure.** 表 44-x: the termination table the text already describes (completed, stopped by the reader, connection error), with what the interface shows and what the reader can do for each.
 - **Trim.** The first paragraph is a dense summary of the whole piece before its first scene. Move it after 小林听到了哪个字？ or cut it.
 
 ### 46 · Whose page twelve did the assistant open?
 
 - **Refocus on retrieval.** Upload metadata, chunking that keeps conditions together, hybrid search, tenant filtering before the model sees anything, re-ranking, citations that re-authorise, and index versioning and withdrawal. Then the three failure layers: wrong candidates, right candidates but wrong extraction, and another school's text in the candidates.
 - **Move out** the agent and workflow sections to 44 (above).
-- **Figure.** 图 8-x: the retrieval path. Upload, chunks, index, tenant filter, candidates, re-rank, model, answer with citation. Mark where each of the three failures happens.
+- **Figure.** 图 45-x: the retrieval path. Upload, chunks, index, tenant filter, candidates, re-rank, model, answer with citation. Mark where each of the three failures happens.
 - **Keep.** The 北门 and 南门 opening. "态度十分认真的北门". The replay-material paragraph about not keeping every handout forever.
 
 ### 48 · Answers got faster. Why did more people press 问老师?
@@ -226,7 +226,7 @@ The pieces in order (manifest order 43–50), with a decision for each:
   - Worked fictional check: a two-proportion test gives roughly *p* ≈ 0.08. Say what that means without the formula: at this size, a difference like this turns up fairly often by chance alone.
   - The piece already refuses to over-claim; give the reader the tool to see why.
 - **Take in the cost section from 47.** Quality, time to first line, time to a useful answer and resources per useful answer, compared on the same questions. The budget fallback. The note that the cache key carries identity and version. Fit it into the decision "要不要让更多人试？".
-- **Figure.** 图 8-x: the two groups of 100. Who asked again, who got no first line, and the unknown — people who went to the wrong gate and never asked.
+- **Figure.** 图 47-x: the two groups of 100. Who asked again, who got no first line, and the unknown — people who went to the wrong gate and never asked.
 - **Keep.** "再也没找过我们的用户…最不方便拿来庆祝的一类人". The correction for answers already sent.
 
 ### 49 · What do we still need to do after the AI finishes?
