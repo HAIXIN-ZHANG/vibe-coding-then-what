@@ -76,7 +76,7 @@ npm run build:pages
 NEXT_PUBLIC_BASE_PATH=/vibe-coding-then-what npm run verify:export
 NEXT_PUBLIC_BASE_PATH=/vibe-coding-then-what npm run test:e2e
 RELEASE_SHA=FULL_40_CHARACTER_RELEASE_SHA NEXT_PUBLIC_BASE_PATH=/vibe-coding-then-what npm run release:metadata
-NEXT_PUBLIC_BASE_PATH=/vibe-coding-then-what node scripts/static-preview.mjs
+NEXT_PUBLIC_BASE_PATH=/vibe-coding-then-what node scripts/static-preview.ts
 # In a second terminal:
 npm run release:smoke -- http://127.0.0.1:4179/vibe-coding-then-what/ FULL_40_CHARACTER_RELEASE_SHA
 ```

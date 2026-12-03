@@ -10,7 +10,7 @@
   - The [per-chapter plans](../../book/planning/phase-one-chapter-plans.md): what each piece keeps, deepens or moves, its figures, the changed condition, its joins, the target length and what to verify.
   - The [revision plan](../../book/planning/volume-one-revision-plan.md) and [scene-led direction](../../book/planning/samples/zh/scene-led-technical-writing-20261127.md).
   - The author's [voice sample](../../book/planning/samples/zh/tomorrow-voice-reference.md).
-  - The [V4 figure style](../design/v4/reader-v4-design.html#content).
+  - The [V4 figure style](../design/v4/reader-v4-design.html#content) and the [figure format](../design/v4/figure-format.md). The format sets the numbers and the SVG rules, and replaces placeholders such as 图 2-x in earlier plans and reviews.
   - For F4 and F5, the Writer's [standard-sample handoff](../handoffs/writer/m4-standard-samples.md).
 
 ### Rounds
