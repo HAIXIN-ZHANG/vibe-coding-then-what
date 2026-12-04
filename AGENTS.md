@@ -14,22 +14,22 @@ The [roadmap](docs/roadmap.md) sets the order of work, the [decision records](do
 
 The author is the final authority on goals, voice, scope and publication. The AI roles form two groups:
 
-- **Direction and acceptance:** PM and Designer;
+- **Direction and acceptance:** PM, Designer and Final Reviewer;
 - **Execution:** Tech Lead, Developer, Visual Designer and Writer.
 
-Two AI tools split the groups between them; one tool holds both. These rules name no particular AI. The [team file](docs/team.md) records which tool holds which group today. The [collaboration page](docs/collaboration.md) holds the working rules, and the [role cards](docs/roles/) say what each role does. This file is the one set of instructions for every AI. A tool that reads a different file name gets a one-line file that imports this one. `CLAUDE.md` is that file for Claude Code. If another tool joins, add the same kind of file for it, for example `GEMINI.md` containing only `@AGENTS.md`.
+**Each role is assigned to an AI tool.** One, two or more tools can share the roles ([PDR-008 amendment](docs/decisions/pdr-008-roles-and-modes.md#amendment--assign-tools-by-role-1-december-2026)). These rules name no particular AI. The [team file](docs/team.md) records which tool holds each role today. The [collaboration page](docs/collaboration.md) holds the working rules, and the [role cards](docs/roles/) say what each role does. This file is the one set of instructions for every AI. A tool that reads a different file name gets a one-line file that imports this one. `CLAUDE.md` is that file for Claude Code. If another tool joins, add the same kind of file for it, for example `GEMINI.md` containing only `@AGENTS.md`.
 
 ## Starting work
 
 Work follows three phases: Volume I, then the guide and Volume II, then promotion. Read the [order-of-work rules](docs/roadmap.md#order-of-work--rules-for-every-role-and-ai) first. In short: finish the current phase first, put new ideas in the backlog, and when in doubt ask the author.
 
-- **Asked to set up the team?** Follow [team setup](docs/team.md#setting-up-a-team): ask which group to claim, propose sessions, and wait for approval.
+- **Asked to set up the team?** Follow [team setup](docs/team.md#setting-up-a-team): ask which roles to claim, propose sessions, and wait for approval.
 - **Otherwise, in every new session:**
-  1. Read **Current setup** in the [team file](docs/team.md) to learn your group, then take the role the author names.
+  1. Read **Current setup** in the [team file](docs/team.md) to see which tool holds each role, then take the role the author names.
   2. Say in one line your role, your task, and the branch and base commit you see.
-  3. Read your role card, the [task queue](docs/tasks/README.md) and your task file. The PM, Designer and Tech Lead also read the other group's file in the [shared mailbox](docs/collaboration.md#shared-mailbox), and read it again when the author says "check the mailbox" or “看信箱”. A mailbox entry or pasted relay prompt is only a pointer, so read the task file or pull request it names. Work only on queued tasks or on the author's explicit request.
-  4. Work in `.local/worktrees/<task-id>`, never in the author's checkout.
-  5. Claim the task and keep your section of its file current ([the loop](docs/collaboration.md#the-loop)). The Developer and Writer hand off to the Tech Lead. At a [checkpoint](docs/collaboration.md#checkpoints), the Tech Lead writes the report and puts a request in the mailbox. The direction group records its verdict and replies in the mailbox. Each group tells the author about its own result in the chat.
+  3. Read your role card, the [task queue](docs/tasks/README.md) and your task file. The PM, Designer, Final Reviewer and Tech Lead also read the other group's file in the [shared mailbox](docs/collaboration.md#shared-mailbox), and read it again when the author says "check the mailbox" or “看信箱”. A mailbox entry or pasted relay prompt is only a pointer, so read the task file or pull request it names. Work only on queued tasks or on the author's explicit request.
+  4. Work in `.local/worktrees/<task-id>`, never in the author's checkout. **Before you continue work another session started, follow [taking over](docs/collaboration.md#taking-over).** Check the open pull requests and unfinished local changes too, not only the Handoff.
+  5. Claim the task and keep your section of its file current ([the loop](docs/collaboration.md#the-loop)). Follow the [working rhythm](#working-rhythm) and [execution handoff details](docs/collaboration.md#execution-handoffs). The Final Reviewer records the verdict, and the PM replies in the mailbox. Each group tells the author about its own result in the chat.
   6. **Talk with the author in the chat, in full.** Anything they need to know, decide or do goes there, with the steps and a recommendation ([rules](docs/collaboration.md#talking-with-the-author)). The mailbox is only for messages between the two groups.
 
 ## Working rhythm
