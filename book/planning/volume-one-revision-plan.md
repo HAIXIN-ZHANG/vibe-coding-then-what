@@ -1,6 +1,6 @@
 # Volume I · structure and revision plan
 
-Updated 28 November 2026 by the PM and Delivery Lead roles ([PDR-008](../../docs/decisions/pdr-008-roles-and-modes.md)). This page fixes the book's framework and the order of revision. The [outline](outline.md) remains the content map for each part, and the [editorial brief](editorial-brief.md) and the author's [voice sample](samples/zh/tomorrow-voice-reference.md) set the voice. Codex drafts the revision batches from the per-chapter plans; the author gives the final voice pass.
+Updated 30 November 2026 by the PM and Delivery Lead roles ([PDR-008](../../docs/decisions/pdr-008-roles-and-modes.md)). This page fixes the book's framework and the order of revision. The [outline](outline.md) remains the content map for each part, and the [editorial brief](editorial-brief.md) and the author's [voice sample](samples/zh/tomorrow-voice-reference.md) set the voice. Codex drafts the revision batches from the per-chapter plans; the author gives the final voice pass.
 
 ## The framework is settled
 
@@ -51,6 +51,27 @@ Each batch covers one part. Before drafting, the PM reads every piece in the par
 2. **Parts 6 and 7, release and incidents.** Deepen how compatible versions overlap, what costs money, how alerts are written, and how a recovery is proven.
 3. **Part 3's permission chapter** 《两个学校都有一本《第一讲》》, at about 1,000 characters, carries tenant isolation.
 4. **Parts 2, 4 and 5.** These are in better shape; check the joins and update the examples only where needed.
+
+## Classic cases · added 30 November
+
+The author asked on 30 November for these classic engineering cases to be added. They go into existing pieces, so **No new chapters** still holds. Each case starts from a story, never from a question bank.
+
+A piece's chapter number, as readers see it, is one lower than its manifest order. The per-chapter plans use the manifest order.
+
+| Case | Piece | Chapter | Manifest order | When |
+| --- | --- | --- | --- | --- |
+| **Personal information (PII) and AI.** First priority among these cases | “我能报这门课吗？”要请模型来答吗？ (`p8-ask.md`) | 42 | 43 | Phase 1, in the Part 8 batch ([plan](phase-one-chapter-plans.md#43--can-the-model-say-whether-i-can-enrol)) |
+| **An atomic transfer** within one database | 最后一把椅子，两个人同时伸手 (`p4-roll-call.md`, F5) | 21 | 22 | Phase 1. The changed F5 needs a new first review ([plan](phase-one-chapter-plans.md#f5--最后一把椅子两个人同时伸手-p4-roll-callmd-writer-standard-sample-r1-about-3300-plus-sql)) |
+| **“转账失败”, but the other person received the money** | 再试一次，用的是哪一次的号码 (`p5-receipt.md`) | 26 | 27 | Phase 2, in the Part 5 batch |
+
+**For the Part 5 transfer case:**
+
+- Start from the opening saved in the [scene-led sample](samples/zh/scene-led-technical-writing-20261127.md#saved-chinese-specimen). It is fictional and does not describe a real bank.
+- Keep a timeout, an unknown result and an authoritative failure apart. When the result is unknown, look up the original transfer before sending another.
+- Separate a resend of the same operation from a person who really wants to transfer again. Before drafting, settle the points listed in the [sample's continuation notes](samples/zh/scene-led-technical-writing-20261127.md#proposed-continuation-not-a-completed-chapter).
+- Keep the enrolment story as the piece's main thread.
+
+A table that maps classic interview questions to chapters is in the [backlog](../../docs/tasks/README.md#backlog), not in this plan.
 
 ## Short pieces · default decisions, confirmed after a full reading
 

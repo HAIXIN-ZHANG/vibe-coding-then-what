@@ -143,11 +143,18 @@ Lengths count Chinese characters only (CJK ideographs), excluding code, tables a
 
 **Figure.** 图 21-x: the two-session timeline, with 甲 and 乙 in two lanes against one row of `remaining`. It shows where each waits, commits or gets zero rows. This is the most-needed figure in Part 4.
 
+**Added case · an atomic transfer (author, 30 November).** Add one short example after the seat example has explained atomicity.
+
+- Two fictional accounts sit in one database. Money leaves one and enters the other in one transaction. Show the rows before, after a commit, and after a failure between the two changes: the rollback leaves neither change. There are no fees or currency conversion, so the two balances add up to the same total.
+- Say plainly that one database transaction cannot cover a transfer between banks, because each bank keeps its own records. Do not teach how banks settle. An unknown transfer result belongs to 再试一次，用的是哪一次的号码 (`p5-receipt.md`, chapter 26).
+- Use a small table and no new SQL. Leave the existing SQL and its desk-trace label unchanged. Label the accounts and amounts as fictional. If the Writer finds that SQL is needed, trace it separately before calling it checked.
+- The Tech Lead's first review of the r2 text does not cover this addition. The changed piece needs a new first review before PM acceptance.
+
 **Changed condition already present:** cancellation. Keep it.
 
 **Joins.** The previous piece is 两个人、三份讲义，怎么数出了六个报名？ and the next is 换了课名，为什么要给三个人打电话？. Both were checked at the concept gate; recheck them after any change.
 
-**Length.** Hold around 3,300 plus SQL.
+**Length.** Hold around 3,300 plus SQL, with up to 500 more for the transfer example.
 
 **Labelling.** The piece may be admitted as `revised` once the SQL passage says plainly what was checked: "按 PostgreSQL 18 文档逐句推演，未在数据库上实跑" (traced against the documentation, not run). This follows PRD O07 and the trace's finding 3.
 
@@ -164,7 +171,7 @@ The pieces in order (manifest order 43–50), with a decision for each:
 
 | # | Piece | Now | Decision | Target |
 | --- | --- | --- | --- | --- |
-| 43 | “我能报这门课吗？”要请模型来答吗？ | 1,000 | Deepen | 2,000–2,500 |
+| 43 | “我能报这门课吗？”要请模型来答吗？ | 1,000 | Deepen; add the PII case | 2,600–3,300 |
 | 44 | 我只是问周日有没有位子 | 960, no sections | Deepen, taking in material from 46 | 2,200–2,800 |
 | 45 | 读到半句话，我还能换个问题吗？ | 1,500 | Keep; verify accessibility claims | 1,600–2,000 |
 | 46 | 助手翻到的是谁的第十二页？ | 2,400 | Keep and refocus on retrieval | 2,200–2,600 |
@@ -184,6 +191,14 @@ The pieces in order (manifest order 43–50), with a decision for each:
   6. each claim in the reason points to an authorised passage.
 - **Figure.** 图 42-x: the three answers (right code with a source; right code with an invented 外拍; wrong code with a moving reason) against the six layers, marked where each one fails. The text already describes this comparison; draw it.
 - **Changed condition.** The prerequisite record is missing. What should the page say? The current text says it; make it the reader's question.
+- **Added case · personal information (author, 30 November; first priority among the added cases).** A learner asks the assistant to check whether they can enrol. Stay in this scene and cover:
+  1. **What not to send.** The application checks the prerequisite record itself. The model does not need the learner's name, contact details, learner number or full record. A learner can still type personal details into the question, so limiting the fields is not enough.
+  2. **Why removing a name may not be enough.** A few ordinary details together can still point to one person. A replacement code that can be traced back to the learner does not make the data anonymous, and automatic redaction can miss things.
+  3. **What the logs keep.** Choose what is needed to investigate a problem, who can see it and for how long. Do not log the full prompt and answer by default.
+  4. **What the model provider keeps.** Ask what is stored, for how long, who can access it and whether it is used for training. This depends on the service, the settings and the contract, so never present one provider's policy as a general rule.
+  5. **How deletion works.** List where copies may be, such as chats, logs, caches, search indexes, test sets, backups and the provider. Say what each can delete and when, and do not promise that everything disappears at once.
+
+  Point to the pieces on retrieval (46) and evaluation (47) for replay material and test data instead of repeating them. Check every claim about a provider against its official documentation and record the date in the Handoff. The rule against naming vendors in the piece still applies, so keep any claim that cannot be sourced without a name as a question to ask. Do not give legal advice. The scene and its data are fictional and labelled.
 - **Keep.** The poster-slogan opening. The two kinds of "能". Memory versus business records ("兴高采烈地替名单盖章").
 - **Join.** It ends on 钥匙能动名单, which opens 44. Keep it.
 
