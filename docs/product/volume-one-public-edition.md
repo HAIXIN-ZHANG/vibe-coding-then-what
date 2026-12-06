@@ -1,6 +1,6 @@
 # Volume I revised edition · product requirements
 
-Updated 3 December 2026. This document covers what the next public edition of *AI Wrote It. It Runs. Then What?* must do for a reader, and how we will know. The order of work is set by the [roadmap](../roadmap.md) and the [current decisions](#current-decisions) below link back to their sources. The previous version of this document is [archived](../archive/volume-one-public-edition-2026-11-26.md).
+Updated 6 December 2026. This document covers what the next public edition of *AI Wrote It. It Runs. Then What?* must do for a reader, and how we will know. The order of work is set by the [roadmap](../roadmap.md) and the [current decisions](#current-decisions) below link back to their sources. The previous version of this document is [archived](../archive/volume-one-public-edition-2026-11-26.md).
 
 ## Reader and promise
 
@@ -51,6 +51,16 @@ Updated 3 December 2026. This document covers what the next public edition of *A
 | R10 | **Tablet split view; keyboard and touch.** The passage and figure stay in view; sidebars yield before the prose is squeezed | P1 | Tested in emulation | Real iPad check |
 | R13, R16 | **Arriving from LinkedIn at an author and works page; sharing a quote card.** | Phase 3 | Missing | Deferred with promotion (PDR-005 amendment, 28 November) |
 | R14 | **Part openers and the whole-book map.** Each part starts with its opener, and the map can be reached from any chapter | P1 | Missing | Reader support for part introductions |
+
+## Two-chapter trial
+
+The selected destination is `/beta/` under the GitHub Pages project path. This is a public URL if released. Mark every page `noindex, nofollow`. These hints do not restrict access. Its four pages pair chapters 1 and 2 in Chinese and English. Readers can switch language within the same chapter, turn between the two chapters and open each of six figures in either language. The package contains only those pages, twelve SVGs, one stylesheet and one script. Exclude other chapters, the PDF, full-book navigation, indexes, working files and private source metadata.
+
+Explicit theme choices take precedence over the system setting. The selector and the rendered colours must agree after Back and Forward. Closing an enlarged figure restores focus and keeps its trigger visible after a resize. With scripting disabled, chapter links and original SVGs remain usable.
+
+Each chapter must stand alone when opened from a shared link. Identify the excerpt and author in each language. At the end of chapter 2, mark the end of the excerpt, show the preview number and actual sharing date, and ask where readers got stuck and what they would check first next time. Invite replies through the person who shared it. No on-site feedback collection.
+
+Follow the [two-chapter release checks](../tasks/T-010-v4-reader.md#two-chapter-release). The excerpt neither authorises publication nor establishes full-reader acceptance. The checks below apply to the full revised edition.
 
 ## Verification
 
