@@ -117,8 +117,8 @@ These gates apply to each full slice before integration. The [local trial](#appr
 
 The [limited excerpt](../product/volume-one-public-edition.md#two-chapter-trial) has a separate release path. Full-reader acceptance remains open.
 
-1. Keep the approved [trial content](../product/volume-one-public-edition.md#two-chapter-trial) unchanged. Record the actual sharing date with the full reviewed head in the release record only. Leave the version label on the pages and do not rebuild them to add a date.
-2. R1 passed [final recheck](#review). Ask the author for fresh permission to push the reviewed revision. Only then push and open the trial-only PR. The seven P1 documents need their own push approval and a separate PR. The trial diff permits only four pages, twelve SVGs, one stylesheet, one script and `scripts/verify-export.ts`. Neither the rest of the book nor manuscript sources belong in that PR.
+1. Preserve the [reviewed excerpt](../product/volume-one-public-edition.md#two-chapter-trial) at `619d014` for comparison. Record the actual sharing date with the full reviewed head in the release record only. Leave the version label on the pages and do not rebuild them to add a date.
+2. Keep the trial in draft #78 and the seven P1 documents in draft #79. Review the local Chinese and English source edits separately before seeking fresh push approval. The trial diff permits only four pages, twelve SVGs, one stylesheet, one script and `scripts/verify-export.ts`. Neither the rest of the book nor manuscript sources belong in that PR.
 3. Before sharing, the author opens Chinese chapter 1 on a phone, enlarges and closes figure 1-1, switches to dark mode, visits chapter 2 and returns. Record this separately from full Safari acceptance.
 4. After green PR checks, inspect the exact diff and give the author the full head, all paths, CI results and Pages publication effect. Wait for explicit merge and automatic deployment consent. After release verify all four public pages and the deployed SHA in `release.json` before handing over links. Associate feedback with the version actually read.
 
@@ -131,8 +131,11 @@ The [limited excerpt](../product/volume-one-public-edition.md#two-chapter-trial)
 | 5 December 2026 | Finish the reader-facing Beta 1 excerpt before broader reader work | Identify the excerpt and author, mark the end of chapter 2 and invite feedback through the person who shared the book. Keep the four pages and eighteen trial files. Local only. | Tech Lead |
 | 6 December 2026 | Use the GitHub Pages project path `/beta/` for the two-chapter trial. | A trial-only PR may open after R1 corrections, Tech Lead review and Claude recheck. No merge, publication or deployment approval. | Tech Lead |
 | 6 December 2026 · later clarification | Keep R1 and P1 in separate PRs. Ask before pushing either branch. | For R1, obtain fresh push consent after Claude’s recheck and before opening the PR. The earlier choice of route grants no push permission. Merge and automatic publication still need separate approval. | Tech Lead |
+| 6 December 2026 · after R1 recheck | Push the reviewed heads and open two separate draft PRs. | R1 `619d014` and P1 `2dbca18` only. No later revisions, merge or deployment authorised. | Tech Lead |
 
 ## Handoff
+
+**6 December · draft PRs.** The three CI checks passed on each original draft head, R1 #78 at `619d014692166e0ca8c8af5d72befef646ae321a` and P1 #79 at `2dbca18df4f5861849d254f9109a9dc79bb82a92`. The documentation workflow skipped browser testing for #79. Neither PR has merged or been released. The subsequent work to trim sources in both languages remains local. The [R1 verdict](#review) and CI results cover only the reviewed bytes. Recheck changed content and run CI on any new head.
 
 **4 December · limited trial.** Developer owns the local build on `codex/t010-pages-trial-20261204` from `f72d9a7`. Tech Lead checks the [trial scope](../product/volume-one-public-edition.md#two-chapter-trial), explicit themes under a dark system preference, history restoration and return to the original figure after reflow. Verify root and project-prefix exports independently. Keep authorisation to publish separate.
 

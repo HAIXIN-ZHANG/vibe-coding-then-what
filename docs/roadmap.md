@@ -16,7 +16,7 @@ All three should be enjoyable to read, precise in language and substantial in th
 | --- | --- | --- |
 | **《AI 写完了，能跑，然后呢？》 / *AI Wrote It. It Runs. Then What?*** | Flagship: the system behind code AI wrote | 51 Chinese pieces and a 209-page A5 edition published; selective revision under way. English: preface and browser chapter |
 | **《活交给 AI，我去钓会儿鱼》 / *Leave It to the Agents. I'm Going Fishing.*** | Practical project guide, length open | Three-part, 21-chapter proposal and four local trial pieces await review |
-| **《省下来的时间，去哪儿了？》 / *Where Does the Saved Time Go?*** | Conversational serial on living with AI | Eight collections, 42 proposed topics and two local drafts await review. Serial not launched |
+| **《省下来的时间，去哪儿了？》 / *Where Does the Saved Time Go?*** | Conversational serial on living with AI | The outline now proposes 33 pieces, down from 42 topics. The outline and two trial drafts passed first review and await Claude’s recheck. No further drafting or launch. |
 
 ## Order of work · rules for every role and AI
 
@@ -39,7 +39,7 @@ The author, 28 November 2026: the product comes first, and its packaging, includ
 
 ### Reader trial
 
-1. **Beta 1.** The author chose GitHub Pages at the project’s `/beta/` path. The [bilingual excerpt](product/volume-one-public-edition.md#two-chapter-trial) passed R1 recheck at `619d014`. Follow [R1 and the release gates](tasks/T-010-v4-reader.md#two-chapter-release). Sharing is not yet authorised.
+1. **Beta 1.** The author chose GitHub Pages at the project’s `/beta/` path. The [bilingual excerpt](product/volume-one-public-edition.md#two-chapter-trial) passed R1 recheck at `619d014` in draft PR #78. The subsequent bilingual source edits remain local and need a new review. Follow [R1 and the release gates](tasks/T-010-v4-reader.md#two-chapter-release). Sharing is not yet authorised.
 2. **Feedback.** Record which edition each reader saw, what they thought happened, where they stalled and which evidence they would check under a changed condition. Keep author feedback, rehearsals and actual reader observations separate.
 3. **Beta 2.** Before preparing the next excerpt, bring the local generator into `scripts/` under version control. This follow-up does not block Beta 1. Fix observed barriers first. A lost place may justify a return marker. Difficult reading may justify size controls. Only add a change summary if readers need it. Preserve public [edition labels](decisions/pdr-010-v4-acceptance-and-edition.md#decisions) and dated release notes. The two chapters cannot replace [T-013](audience/reader-trial-plan.md), which includes the AI evaluation chapter.
 
@@ -126,8 +126,7 @@ Visits measure access, not reading or understanding.
 
 ## Waiting on the author
 
-- Decide separately on pushing the seven P1 documents and the reviewed R1 trial revision. Each has its own PR.
-- Try the corrected excerpt on a phone before sharing. Decide on merge and automatic deployment only after the exact trial PR and checks are available.
+- Try the reviewed excerpt on a phone before sharing. Decide separately on merging the trial (#78) and the seven P1 documents (#79) once each proposed head, its checks and the impact on Pages are confirmed.
 - Read both depth samples after review and decide what to expand.
 - Choose a D1 cover direction. Keep the existing cover and PDF unchanged meanwhile.
 - Decide when to run the [reader trial](audience/reader-trial-plan.md) with three to five readers, after T-011.
