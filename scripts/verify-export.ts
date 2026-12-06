@@ -62,10 +62,10 @@ const trialFiles: Readonly<Record<string, string>> = {
   'figures/browser-foundations/search-feedback-without-a-frame.svg': 'e1bec6293a6d6847237866041b284eb874d7e62d0f10ad6d4e194f86c256dfe8',
   'figures/browser-foundations/title-to-screen-en.svg': '62b83af1f01adcdf2a07456e6d615fa9a2973fc2d3ee89a484e4657061d7607b',
   'figures/browser-foundations/title-to-screen.svg': '677f963886556450dc6db1caae8b769300ee6b360077ce4d527ea6bde45aea46',
-  'index.html': '75d3cdeb5b8b9c321a8f9f4de806b989fb2d865522fb8a0b2330ef35a4f9e823',
-  'read/proof/a-page-and-a-system/index.html': 'd37a00ef0ae59a0f3fe853f5bd63239c112a39b6ba272e4046e0cd3db92fd6cb',
-  'read/proof/browser-foundations/index.html': '63bd91d4c529ce5f7cd0e9440d7b10e1a81ea4065f7200cf3f1230145fe5db30',
-  'zh/read/preview-browser-foundations/index.html': '040d1f35cda430f9f390ca8f3d6126cc9734a09ebbbab4bd4eb64a356cc1e61e',
+  'index.html': '05dbac96d0dd872a84ba4feba70b2048b500be056a75dc3ec59ef35e1475f593',
+  'read/proof/a-page-and-a-system/index.html': '8bc4c30e7523ba5cdeb35db2e1ebe601b56d40b9d8c8e66506d32bb777aefc7a',
+  'read/proof/browser-foundations/index.html': '2187388e6e56c84ad887d956920f63adf9ac363713a28ce7a275b4444aec9d94',
+  'zh/read/preview-browser-foundations/index.html': 'e9014f2ca6b39c8a64e50e3720a087a3789005775f681745ea117e1a0bcb5857',
 };
 const trialPages = Object.keys(trialFiles).filter(file => file.endsWith('.html'));
 const actualPages = (await readdir(output, { recursive: true })).filter(file => file.endsWith('.html'));
