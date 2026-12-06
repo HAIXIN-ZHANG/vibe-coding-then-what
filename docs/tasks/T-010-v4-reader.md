@@ -118,7 +118,7 @@ These gates apply to each full slice before integration. The [local trial](#appr
 The [limited excerpt](../product/volume-one-public-edition.md#two-chapter-trial) has a separate release path. Full-reader acceptance remains open.
 
 1. Use the [reviewed excerpt](../product/volume-one-public-edition.md#two-chapter-trial) at `98d4e84` as the polish baseline. Do not release the earlier draft. Record the actual sharing date with the full reviewed head in the release record only. Leave the version label on the pages and do not rebuild them to add a date.
-2. Keep the trial in draft #78 and the seven P1 documents in draft #79. After Claude checks the bilingual 390 px `Trial/Polish` frames in Figma, version `scripts/generate.py` and regenerate both languages. Keep the generator and export verifier outside the public package. Check the four pages and 18 files, explaining any count change. Verify 320 px, all six themes, keyboard navigation and VoiceOver on the theme button. Obtain first review and Claude’s recheck before asking to push. Exclude other chapters and manuscript sources.
+2. Keep the trial in draft #78 and the seven P1 documents in draft #79. After Claude checks the bilingual 390 px `Trial/Polish` frames in Figma, regenerate both languages from `scripts/generate.py`. Review that source and `scripts/verify-export.ts` separately from the [18 deployed files](../product/volume-one-public-edition.md#two-chapter-trial). Exclude private paths and local inputs from the public branch. The earlier 19-path diff predates the generator. List the new diff and explain any changes to the export count. Verify 320 px, all six themes, keyboard navigation and VoiceOver on the theme button. Obtain first review and Claude’s recheck before asking to push. Exclude other chapters and manuscript sources.
 3. Before sharing, the author opens Chinese chapter 1 on a phone, enlarges and closes figure 1-1, switches to dark mode, visits chapter 2 and returns. Record this separately from full Safari acceptance.
 4. After green PR checks, inspect the exact diff and give the author the full head, all paths, CI results and Pages publication effect. Wait for explicit merge and automatic deployment consent. After release verify all four public pages and the deployed SHA in `release.json` before handing over links. Associate feedback with the version actually read.
 
@@ -155,7 +155,7 @@ The updated pages and stylesheet were checked in a separate copy of the frozen P
 
 At 375 px in Chrome, the pages retained `noindex, nofollow` and had no horizontal scroll. The version label measured about 6:1 against white. Safari, physical devices and hosted CI were not checked in this review. The author's phone check remains outstanding. The reviewer accepted the version label alone. When shared, record the actual date and full head as described in the [release steps](#two-chapter-release).
 
-Before Beta 2, bring the local `generate.py` into `scripts/` for reproducible previews. Keep it outside the Beta 1 PR. This pass gives no push, merge or release authority.
+The 19:16 review originally deferred the generator until before Beta 2. The 7 December decision above supersedes that timing. This pass gave no push, merge or release authority.
 
 ### Earlier review evidence
 

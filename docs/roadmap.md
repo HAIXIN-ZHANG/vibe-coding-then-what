@@ -45,7 +45,7 @@ The author, 28 November 2026: the product comes first, and its packaging, includ
 
 ### Manuscript depth
 
-The author remembered the stories but wanted more technical judgement to carry away. The 6 December outline review (O1, **Fix and recheck**) calls for two **local samples** before any wider expansion. Use the earlier local proofs as starting material. On 6 December the author approved two Chinese depth pilots only. Current chapter 40 (proposed 46) covers backup and recovery. Proposed chapter 52 examines a handout that asks for the class roster.
+The author remembered the stories but wanted more technical judgement to carry away. The 6 December outline review (O1, **Fix and recheck**) calls for two **local samples** before any wider expansion. Use the earlier local proofs as starting material. On 7 December the author confirmed work on two Chinese depth pilots only. Current chapter 40 (proposed 46) covers backup and recovery. Proposed chapter 52 examines a handout that asks for the class roster.
 
 Show why a mechanism works, why a plausible shortcut fails, what evidence a reader can use, and how a changed condition alters the decision. Let the explanation take the space it needs. Use primary standards, official documentation and authoritative institutions. Keep prompt injection defensive. The Tech Lead checks both Chinese drafts before Claude reviews them. Hold English until the Chinese text stabilises. Wider expansion needs the author’s decision.
 
