@@ -117,8 +117,8 @@ These gates apply to each full slice before integration. The [local trial](#appr
 
 The [limited excerpt](../product/volume-one-public-edition.md#two-chapter-trial) has a separate release path. Full-reader acceptance remains open.
 
-1. Resolve R1 in both languages. Make the chapter 1 opening independent of the preface in both manuscripts and the excerpt. Generate the preview number and actual sharing date beside the final feedback prompt. Add the question about what to check next time.
-2. The Tech Lead checks the corrected source and output. After Claude rechecks the exact revision, ask the author for fresh permission to push it. Only then push and open the trial-only PR. The seven P1 documents need their own push approval and a separate PR. The trial diff permits only four pages, twelve SVGs, one stylesheet, one script and `scripts/verify-export.ts`. Neither the rest of the book nor manuscript sources belong in that PR.
+1. Keep the approved [trial content](../product/volume-one-public-edition.md#two-chapter-trial) unchanged. Record the actual sharing date with the full reviewed head in the release record only. Leave the version label on the pages and do not rebuild them to add a date.
+2. R1 passed [final recheck](#review). Ask the author for fresh permission to push the reviewed revision. Only then push and open the trial-only PR. The seven P1 documents need their own push approval and a separate PR. The trial diff permits only four pages, twelve SVGs, one stylesheet, one script and `scripts/verify-export.ts`. Neither the rest of the book nor manuscript sources belong in that PR.
 3. Before sharing, the author opens Chinese chapter 1 on a phone, enlarges and closes figure 1-1, switches to dark mode, visits chapter 2 and returns. Record this separately from full Safari acceptance.
 4. After green PR checks, inspect the exact diff and give the author the full head, all paths, CI results and Pages publication effect. Wait for explicit merge and automatic deployment consent. After release verify all four public pages and the deployed SHA in `release.json` before handing over links. Associate feedback with the version actually read.
 
@@ -143,6 +143,16 @@ The updated pages and stylesheet were checked in a separate copy of the frozen P
 ## Panel
 
 ## Review
+
+**6 December 2026 · 19:16 Perth · R1 · Claude (Final Reviewer) · Pass.** Reviewed `codex/r1-pages-preview-20261206` at `619d014692166e0ca8c8af5d72befef646ae321a` against `f72d9a7ff0497ef2899c73c36f49c14ff857b55a`. The 19 files were the 18 trial files and `scripts/verify-export.ts`, with no documents. Only the four HTML pages changed inside the previous trial package. Both chapter 1 openings stand alone and match the bilingual manuscript revisions at `878590e1362eec648f083ece946829f15959d9ab`. Both chapter 2 endings include the judgement question and the version label.
+
+At 375 px in Chrome, the pages retained `noindex, nofollow` and had no horizontal scroll. The version label measured about 6:1 against white. Safari, physical devices and hosted CI were not checked in this review. The author's phone check remains outstanding. The reviewer accepted the version label alone. When shared, record the actual date and full head as described in the [release steps](#two-chapter-release).
+
+Before Beta 2, bring the local `generate.py` into `scripts/` for reproducible previews. Keep it outside the Beta 1 PR. This pass gives no push, merge or release authority.
+
+### Earlier review evidence
+
+The entries below preserve what was known at each check. The 19:16 verdict supersedes their pending review and on-page date instructions.
 
 **6 December · R1 corrections · Tech Lead · First reviewed.** Local candidate `619d014692166e0ca8c8af5d72befef646ae321a` against `f72d9a7ff0497ef2899c73c36f49c14ff857b55a`. All four HTTP responses returned 200 and matched the candidate bytes. Against the previous excerpt, the complete chapter 1 HTML change in each language was the revised paragraph. Chapter 2 changed only the feedback question and Preview 1 label in each language. All fourteen assets were unchanged. Four expected hashes changed in the verifier.
 

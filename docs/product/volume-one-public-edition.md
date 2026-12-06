@@ -58,7 +58,7 @@ The selected destination is `/beta/` under the GitHub Pages project path. This i
 
 Explicit theme choices take precedence over the system setting. The selector and the rendered colours must agree after Back and Forward. Closing an enlarged figure restores focus and keeps its trigger visible after a resize. With scripting disabled, chapter links and original SVGs remain usable.
 
-Each chapter must stand alone when opened from a shared link. Identify the excerpt and author in each language. At the end of chapter 2, mark the end of the excerpt, show the preview number and actual sharing date, and ask where readers got stuck and what they would check first next time. Invite replies through the person who shared it. No on-site feedback collection.
+Each chapter must stand alone when opened from a shared link. Identify the excerpt and author in each language. At the end of chapter 2, mark the end of the excerpt, show only the version label (试读版 1 or Preview 1), and ask where readers got stuck and what they would check first next time. Invite replies through the person who shared it. No on-site feedback collection. Keep the actual sharing date in the release record with the full reviewed head. Do not regenerate pages to add a date.
 
 Follow the [two-chapter release checks](../tasks/T-010-v4-reader.md#two-chapter-release). The excerpt neither authorises publication nor establishes full-reader acceptance. The checks below apply to the full revised edition.
 

@@ -39,9 +39,9 @@ The author, 28 November 2026: the product comes first, and its packaging, includ
 
 ### Reader trial
 
-1. **Beta 1.** The author chose GitHub Pages at the project’s `/beta/` path. Deliver the [bilingual excerpt](product/volume-one-public-edition.md#two-chapter-trial) separately. Follow [R1 and the release gates](tasks/T-010-v4-reader.md#two-chapter-release). Sharing is not yet authorised.
+1. **Beta 1.** The author chose GitHub Pages at the project’s `/beta/` path. The [bilingual excerpt](product/volume-one-public-edition.md#two-chapter-trial) passed R1 recheck at `619d014`. Follow [R1 and the release gates](tasks/T-010-v4-reader.md#two-chapter-release). Sharing is not yet authorised.
 2. **Feedback.** Record which edition each reader saw, what they thought happened, where they stalled and which evidence they would check under a changed condition. Keep author feedback, rehearsals and actual reader observations separate.
-3. **Beta 2.** Fix observed barriers first. A lost place may justify a return marker. Difficult reading may justify size controls. Only add a change summary if readers need it. Preserve public [edition labels](decisions/pdr-010-v4-acceptance-and-edition.md#decisions) and dated release notes. The two chapters cannot replace [T-013](audience/reader-trial-plan.md), which includes the AI evaluation chapter.
+3. **Beta 2.** Before preparing the next excerpt, bring the local generator into `scripts/` under version control. This follow-up does not block Beta 1. Fix observed barriers first. A lost place may justify a return marker. Difficult reading may justify size controls. Only add a change summary if readers need it. Preserve public [edition labels](decisions/pdr-010-v4-acceptance-and-edition.md#decisions) and dated release notes. The two chapters cannot replace [T-013](audience/reader-trial-plan.md), which includes the AI evaluation chapter.
 
 ### Manuscript depth
 
@@ -126,7 +126,7 @@ Visits measure access, not reading or understanding.
 
 ## Waiting on the author
 
-- Decide separately on pushing the seven P1 documents and, after R1 recheck, the trial revision. Each has its own PR.
+- Decide separately on pushing the seven P1 documents and the reviewed R1 trial revision. Each has its own PR.
 - Try the corrected excerpt on a phone before sharing. Decide on merge and automatic deployment only after the exact trial PR and checks are available.
 - Read both depth samples after review and decide what to expand.
 - Choose a D1 cover direction. Keep the existing cover and PDF unchanged meanwhile.

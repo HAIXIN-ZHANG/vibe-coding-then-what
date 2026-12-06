@@ -18,7 +18,7 @@ Record findings and rework in Review. Show author decisions separately. A partia
 
 | ID | Deliverable | Owner | Recorded progress | Next action or dependency |
 | --- | --- | --- | --- | --- |
-| T-010 | [Two-chapter trial and V4](T-010-v4-reader.md) | Developer | First reviewed · local R1 corrections at `619d014` only | After Claude rechecks R1, ask the author before pushing for a trial-only PR. Keep full integration private pending [platform gates](../roadmap.md#platform). |
+| T-010 | [Two-chapter trial and V4](T-010-v4-reader.md) | Developer | Accepted · local R1 excerpt at `619d014` only | Ask the author before pushing for a trial-only PR. Keep full integration private pending [platform gates](../roadmap.md#platform). |
 | T-011 | [Volume I revisions](T-011-volume-one-flagship-revision.md) | Writer | First reviewed · [two local O1 samples](../roadmap.md#manuscript-depth) only | Await recheck and the author’s decision. Hold renumbering, other expansion and admission. |
 | T-013 | [Reader trial](../audience/reader-trial-plan.md) | PM and author | | Three to five readers on F1–F3 after T-011 and deployment. Beta 1 alone cannot complete this. |
 | T-006 | [Titles and public metadata](T-006-rename-and-public-pages.md) | Developer | | Review titles separately. D1 cover directions await the author’s choice. No design changes. Preserve old URLs and the 209-page PDF. |
