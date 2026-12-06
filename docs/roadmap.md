@@ -45,9 +45,9 @@ The author, 28 November 2026: the product comes first, and its packaging, includ
 
 ### Manuscript depth
 
-The author remembered the stories but wanted more technical judgement to carry away. The 6 December outline review (O1, **Fix and recheck**) calls for two **local samples** before any wider expansion. Deepen the current chapter 40 on backup and recovery (proposed 46). Draft the proposed chapter 52 on a handout that asks for the class roster. Mark both as samples.
+The author remembered the stories but wanted more technical judgement to carry away. The 6 December outline review (O1, **Fix and recheck**) calls for two **local samples** before any wider expansion. Both are now drafted locally. Current chapter 40 (proposed 46) covers backup and recovery. Proposed chapter 52 examines a handout that asks for the class roster.
 
-Show why a mechanism works, why a plausible shortcut fails, what evidence a reader can use, and how a changed condition alters the decision. Let the explanation take the space it needs. The lead reads both in full, the Final Reviewer rechecks them, then the author reads and decides how to proceed.
+Show why a mechanism works, why a plausible shortcut fails, what evidence a reader can use, and how a changed condition alters the decision. Let the explanation take the space it needs. The lead has read both samples. Hold further expansion for the Final Reviewer’s recheck and the author’s decision.
 
 The 57-chapter outline remains a proposal. Hold the other new chapters, the extra opening diagram and any renumbering. Keep current slugs, figure numbers, references and translations stable. Revisit the [five flagship pieces and Part 8](../book/planning/phase-one-chapter-plans.md) after the samples. Preserve the author’s voice pass for each exact revision.
 
@@ -126,8 +126,10 @@ Visits measure access, not reading or understanding.
 
 ## Waiting on the author
 
+- Decide separately on pushing the seven P1 documents and, after R1 recheck, the trial revision. Each has its own PR.
 - Try the corrected excerpt on a phone before sharing. Decide on merge and automatic deployment only after the exact trial PR and checks are available.
 - Read both depth samples after review and decide what to expand.
+- Choose a D1 cover direction. Keep the existing cover and PDF unchanged meanwhile.
 - Decide when to run the [reader trial](audience/reader-trial-plan.md) with three to five readers, after T-011.
 - Check the V4 reader on a real iPhone and iPad as slices land.
 - Promotion as a whole, later and on its own time: channels, platforms and measurement are to be decided.

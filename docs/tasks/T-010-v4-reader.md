@@ -118,7 +118,7 @@ These gates apply to each full slice before integration. The [local trial](#appr
 The [limited excerpt](../product/volume-one-public-edition.md#two-chapter-trial) has a separate release path. Full-reader acceptance remains open.
 
 1. Resolve R1 in both languages. Make the chapter 1 opening independent of the preface in both manuscripts and the excerpt. Generate the preview number and actual sharing date beside the final feedback prompt. Add the question about what to check next time.
-2. The Tech Lead checks the corrected source and output. Claude rechecks the exact revision before a trial-only PR. Keep the seven P1 documents separate. The trial diff permits only four pages, twelve SVGs, one stylesheet, one script and `scripts/verify-export.ts`. Neither the rest of the book nor manuscript sources belong in that PR.
+2. The Tech Lead checks the corrected source and output. After Claude rechecks the exact revision, ask the author for fresh permission to push it. Only then push and open the trial-only PR. The seven P1 documents need their own push approval and a separate PR. The trial diff permits only four pages, twelve SVGs, one stylesheet, one script and `scripts/verify-export.ts`. Neither the rest of the book nor manuscript sources belong in that PR.
 3. Before sharing, the author opens Chinese chapter 1 on a phone, enlarges and closes figure 1-1, switches to dark mode, visits chapter 2 and returns. Record this separately from full Safari acceptance.
 4. After green PR checks, inspect the exact diff and give the author the full head, all paths, CI results and Pages publication effect. Wait for explicit merge and automatic deployment consent. After release verify all four public pages and the deployed SHA in `release.json` before handing over links. Associate feedback with the version actually read.
 
@@ -130,6 +130,7 @@ The [limited excerpt](../product/volume-one-public-edition.md#two-chapter-trial)
 | 4 December 2026 | Prepare chapters 1 and 2 only, fix the review findings and update the documentation | Local bilingual Pages candidate and checks only. No push, PR, release or deployment. | Tech Lead |
 | 5 December 2026 | Finish the reader-facing Beta 1 excerpt before broader reader work | Identify the excerpt and author, mark the end of chapter 2 and invite feedback through the person who shared the book. Keep the four pages and eighteen trial files. Local only. | Tech Lead |
 | 6 December 2026 | Use the GitHub Pages project path `/beta/` for the two-chapter trial. | A trial-only PR may open after R1 corrections, Tech Lead review and Claude recheck. No merge, publication or deployment approval. | Tech Lead |
+| 6 December 2026 · later clarification | Keep R1 and P1 in separate PRs. Ask before pushing either branch. | For R1, obtain fresh push consent after Claude’s recheck and before opening the PR. The earlier choice of route grants no push permission. Merge and automatic publication still need separate approval. | Tech Lead |
 
 ## Handoff
 
