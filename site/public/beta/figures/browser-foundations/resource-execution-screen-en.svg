@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 359" fill="none" stroke="var(--fig-ink, #222326)" stroke-width="1.3">
+  <g fill="var(--fig-box, #ffffff)">
+    <rect x="60" y="78" width="202" height="60" rx="9"/>
+    <rect x="60" y="155" width="202" height="94" rx="9" stroke="var(--fig-accent, #1958cf)" stroke-width="2"/>
+    <rect x="60" y="270" width="202" height="75" rx="9"/>
+  </g>
+  <path d="M60 59h196m-4-4 4 4-4 4"/>
+  <path d="M128 85v46m66-46v46M128 163v78m66-78v78" stroke-dasharray="3 3"/>
+  <path d="M72 325h111" stroke-dasharray="3 3"/>
+  <path d="M183 325h15m-4-4 4 4-4 4"/>
+  <g fill="var(--fig-ink, #222326)" stroke="none" font-size="13" font-family="var(--fig-font, 'Songti SC', 'Noto Serif SC', serif)">
+    <text x="2" y="19" font-weight="700">One possible order</text>
+    <text x="2" y="63">Order</text>
+    <text x="2" y="113">Network</text>
+    <text x="2" y="203">JS work</text>
+    <text x="2" y="311">Screen</text>
+    <text x="94" y="103" text-anchor="middle">Send</text>
+    <text x="94" y="123" text-anchor="middle">request</text>
+    <text x="161" y="103" text-anchor="middle">Wait for</text>
+    <text x="161" y="123" text-anchor="middle">result</text>
+    <text x="229" y="103" text-anchor="middle">Result</text>
+    <text x="229" y="123" text-anchor="middle">arrives</text>
+    <text x="94" y="191" text-anchor="middle">Function</text>
+    <text x="94" y="211" text-anchor="middle">suspends</text>
+    <text x="161" y="181" text-anchor="middle">Other</text>
+    <text x="161" y="201" text-anchor="middle">work can</text>
+    <text x="161" y="221" text-anchor="middle">run</text>
+    <text x="229" y="180" text-anchor="middle">Handle</text>
+    <text x="229" y="200" text-anchor="middle">result,</text>
+    <text x="229" y="219" text-anchor="middle">update</text>
+    <text x="229" y="236" text-anchor="middle">DOM</text>
+    <text x="119" y="299" text-anchor="middle">Previous frame</text>
+    <text x="119" y="317" text-anchor="middle">stays on screen</text>
+    <text x="229" y="293" text-anchor="middle">Update</text>
+    <text x="229" y="311" text-anchor="middle">when</text>
+    <text x="229" y="330" text-anchor="middle">able</text>
+  </g>
+</svg>

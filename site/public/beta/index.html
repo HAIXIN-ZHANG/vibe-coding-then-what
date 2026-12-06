@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>一个页面，究竟连着什么？ | AI 写完了，能跑，然后呢？</title>
+<link rel="stylesheet" href="assets/reading.css">
+<script src="assets/reading.js" defer></script>
+</head>
+<body>
+<div class="chapter-layout" data-reader-locale="zh" data-reader-tone="white">
+<a class="trial-skip" href="#reading">跳到正文</a>
+<header class="trial-header">
+  <span class="trial-book">AI 写完了，能跑，然后呢？</span>
+  <label class="trial-theme" hidden>主题 <select autocomplete="off"><option value="system">跟随系统</option><option value="white">白色</option><option value="paper">纸色</option><option value="mist">雾色</option><option value="grey">灰色</option><option value="dark">深色</option></select></label>
+  <a class="trial-language" href="read/proof/a-page-and-a-system/" lang="en" hreflang="en">Read in English</a>
+</header>
+<main class="reader-body" id="reading" tabindex="-1">
+<div class="chapter-column">
+<article class="chapter-prose"><header class="chapter-opener"><p class="chapter-reading-time trial-edition"><span>两章试读 · 第 1 章</span><span>作者：缸子太子与世界</span></p><p class="chapter-part-label">第一部分 · 一个页面连着什么</p><p class="chapter-number" aria-label="第 1 章">1</p><div class="section-heading"><h1 id="一个页面究竟连着什么" tabindex="-1"><a class="heading-link" href="#%E4%B8%80%E4%B8%AA%E9%A1%B5%E9%9D%A2%E7%A9%B6%E7%AB%9F%E8%BF%9E%E7%9D%80%E4%BB%80%E4%B9%88">一个页面，究竟连着什么？</a></h1></div><p class="chapter-lead">顺着一个功能，串起界面、服务、数据库，以及它们之间的问题。</p><p class="chapter-reading-time"><time datetime="PT18M">约 18 分钟</time></p></header><p id="passage-8839651048a0518485409fbc" data-passage-section="一个页面究竟连着什么" tabindex="-1">课程列表已经显示出来了。搜索能用，按钮也能点。你选中一门课程，按下“报名”，页面弹出“报名成功”。看起来可以收工了。</p><p id="passage-e925587d09cc24987c0c42fd" data-passage-section="一个页面究竟连着什么" tabindex="-1">这时，有人把页面关掉又打开，发现报名不见了。另一个人没看到成功提示，点了两次，结果报了两遍。还有人问：我明明没有这门课的访问权限，为什么改个地址就能看到资料？这些问题都出现在同一个页面上，原因却可能落在不同的地方。沿着这个功能走一遍，才知道该到哪里看。</p><p id="passage-24da441b8ae9bdfeb39262d0" data-passage-section="一个页面究竟连着什么" tabindex="-1">本章使用一个虚构课程网站。假设它有浏览器页面、一个应用服务和一个业务数据库，报名记录由应用服务写入数据库。</p><div class="section-heading"><h2 id="从用户要完成的事开始" tabindex="-1"><a class="heading-link" href="#%E4%BB%8E%E7%94%A8%E6%88%B7%E8%A6%81%E5%AE%8C%E6%88%90%E7%9A%84%E4%BA%8B%E5%BC%80%E5%A7%8B">从用户要完成的事开始</a></h2></div><p id="passage-f08c60a262d93a25f53b7d78" data-passage-section="从用户要完成的事开始" tabindex="-1">周五下午，老师准备锁门。她还得抄下明天要来的人，早晨照着摆椅子。想象朋友刚做了学校的报名页，正拿手机给你看那颗漂亮的按钮。等他演示完，你还可以问一句“明天老师从哪里看见我？”如今老师手里拿着一张纸，等着抄上那个人的名字。</p><p id="passage-60c0c9e320f77acc56da3faf" data-passage-section="从用户要完成的事开始" tabindex="-1">小林在家找到明天的课。他想把手机合上，跟家里说一声明早出门。我们先让这一切顺利发生。小林按下“报名”，页面给了他这条报名的编号 R17。他把浏览器关掉。第二天再登录，打开“我的报名”，昨晚那条 R17 还在，旁边写着是哪门课。此时离开原来的页面再回来，才算试完了这次报名。如果 R17 只存在按钮旁边那行字里，程序便要面对一个颇为朴素的困难：昨晚替它作证的那一页已经不在了。</p><p id="passage-83a043e680c04afb5364f3ae" data-passage-section="从用户要完成的事开始" tabindex="-1">再让老师用自己的账号打开这门课的名单。她在那里看见小林。应用服务可以从同一条报名记录出发，给小林看他自己的报名，给获准管这门课的老师看名单。两个人拿到的东西刚好够各自用。那位没报名的同学来查这门课，也能认出课名。她若在自己的页面上也看见 R17，刚才那次顺利的验收便得再走一遍。只试小林一个账号，恰好看不出程序有没有把最后一张确认给了每个人。</p><p id="passage-0cd13732723ef3ddaa832e7a" data-passage-section="从用户要完成的事开始" tabindex="-1">这个周末的课先定得简单一点。每门课这周只开一场，说“报这门课”就能指明要去哪里。学员只能报自己有资格参加的课，同一个人在一门课里只留一条有效报名，报完还能查回来。以后同一门课开两场，记录就得写明是哪一场。这里暂时没有收费和候补。老师有张名单，小林知道明早要不要出门，眼下先把这两件事办妥。</p><div class="section-heading"><h2 id="先画一张够用的图" tabindex="-1"><a class="heading-link" href="#%E5%85%88%E7%94%BB%E4%B8%80%E5%BC%A0%E5%A4%9F%E7%94%A8%E7%9A%84%E5%9B%BE">先画一张够用的图</a></h2></div><p id="passage-b73ef2cd8feb297fb39eb61c" data-passage-section="先画一张够用的图" tabindex="-1">打开课程列表时，手机上只有几张课程卡片，小林从这里就能选课、报名。老师那张名单从哪来？得越过屏幕再看两步。图 1-1 先画页面、应用服务和数据库。</p><figure class="chapter-figure" id="chapter-figure-1-1" data-figure-place="before" data-chapter-figure="1-1"><div class="chapter-figure-content"><div class="chapter-figure-art" role="img" aria-label="由上到下是浏览器中的页面、应用服务和业务数据库。页面发出 HTTP 请求并显示反馈，应用服务判断权限、执行报名规则并操作数据库，数据库保存和读取报名记录。数据库先把结果返回应用服务，服务再把结果返回页面。"><div class="chapter-figure-svg"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 288" fill="none" stroke="var(--fig-ink, #222326)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="24" y="34" width="216" height="48" rx="9" fill="var(--fig-box, #ffffff)"/>
+  <path d="M45 82v50m-4-4 4 4 4-4M219 135V85m-4 4 4-4 4 4"/>
+  <rect x="24" y="135" width="216" height="48" rx="9" fill="var(--fig-box, #ffffff)" stroke="var(--fig-accent, #1958cf)" stroke-width="2"/>
+  <path d="M45 183v50m-4-4 4 4 4-4M219 236v-50m-4 4 4-4 4 4"/>
+  <rect x="24" y="236" width="216" height="48" rx="9" fill="var(--fig-box, #ffffff)"/>
+  <g fill="var(--fig-ink, #222326)" stroke="none" font-size="13" font-family="var(--fig-font, 'Songti SC', 'Noto Serif SC', serif)">
+    <g text-anchor="middle">
+      <text x="132" y="54" font-weight="700">浏览器中的页面</text>
+      <text x="132" y="74" font-size="12.5">收集选择，显示反馈</text>
+    </g>
+    <text x="56" y="113" font-size="12.5">HTTP 请求</text>
+    <text x="208" y="113" font-size="12.5" text-anchor="end">返回结果</text>
+    <g text-anchor="middle">
+      <text x="132" y="155" font-weight="700">应用服务</text>
+      <text x="132" y="175" font-size="12.5">判断权限，执行报名规则</text>
+    </g>
+    <text x="56" y="214" font-size="12.5">数据库操作</text>
+    <text x="208" y="214" font-size="12.5" text-anchor="end">返回结果</text>
+    <g text-anchor="middle">
+      <text x="132" y="256" font-weight="700">业务数据库</text>
+      <text x="132" y="276" font-size="12.5">保存和读取报名记录</text>
+    </g>
+  </g>
+</svg>
+</div></div><a class="chapter-figure-trigger" href="figures/a-page-and-a-system/browser-service-database.svg" aria-label="查看图 1-1 大图">查看大图</a></div><figcaption>图 1-1　页面把请求交给应用服务，服务按权限和规则操作数据库，再把结果交回页面。</figcaption></figure><p id="passage-9c9e2581a174634ec6442c58" data-passage-section="先画一张够用的图" tabindex="-1">小林搜课程时，浏览器发出一个 HTTP 请求，应用服务查课程，把找到的内容送回来。按下报名时，浏览器发的是另一个请求，服务先看是谁、能不能报，再决定写不写记录。隔天点开“我的报名”，浏览器又发出一个请求，这次只读小林有权查的报名。页面上的动作相隔好久，服务是一次一次接的。它们都叫“请求”，至于该查什么、能不能改东西，要看这一次来办什么事。假如隔天小林换了一台电脑，新的浏览器里没有昨夜的页面，也没有那行成功提示。登录后发来的查询，只要仍能认出是他、认对那门课，就能读回原来那条记录。要把“关了还能查”做出来，保存是一头，日后还有一条读得到的路是另一头。</p><p id="passage-44ebfcbbfd7a197df7b3f615" data-passage-section="先画一张够用的图" tabindex="-1">图里向下的箭头是请求和操作。页面发出 HTTP 请求，应用服务去操作数据库。向上的箭头是返回结果，先从数据库到应用服务，再从服务回到页面。这样的三个框，一个普通应用就能组织起来。前端和服务端可以用同一个全栈框架，代码甚至可以放在同一个仓库。小林关掉浏览器里的那一页，服务还得能接老师的查询。两个地方运行的代码不会因为文件挨着就一起停下。网站也可以先在服务端生成 HTML，或者经由缓存取回部分内容。这里的图只追页面已经打开之后这三次请求，不用把整站都塞进来。</p><div class="section-heading"><h2 id="边界谁负责这件事" tabindex="-1"><a class="heading-link" href="#%E8%BE%B9%E7%95%8C%E8%B0%81%E8%B4%9F%E8%B4%A3%E8%BF%99%E4%BB%B6%E4%BA%8B">边界：谁负责这件事？</a></h2></div><p id="passage-69748873c677313fada62358" data-passage-section="边界谁负责这件事" tabindex="-1">老师点开名单时，服务得知道来的是谁、她有权看哪门课。小林也登录了，但给他查自己那条报名就够了。如果老师的入口在学员页面上根本没画出来，服务收到名单查询时，照样得问一遍“你能看这门课的名单吗”。讲义也是同一回事。课名可以展示，是否能取讲义要另查权限。浏览器知道要画什么，真正放行的权限检查得在服务端这样的可信边界完成。</p><p id="passage-a86698f74796ab5df87c5ade" data-passage-section="边界谁负责这件事" tabindex="-1">假如那个没报名的同学从小林那里听见了 R17，她还是查不到小林那条报名。R17 能让老师对上名单里的那一行，却不会把看那一行的权利一道送出去。反过来，小林没收到 R17，只要服务仍能确认他的身份，就可以从“我报了哪门课”查起。记得编号的人未必有权看，忘了编号的人也未必不能查。</p><p id="passage-515b9cd72a6c9f937cdd247c" data-passage-section="边界谁负责这件事" tabindex="-1">报名按钮也有一件合适交给浏览器的事：小林按下以后，先把它变灰，让手指知道刚才那一下已经点到了。隔壁标签页没见过这一下，仍然能发出自己的请求。规则说同一个人只能有一条有效报名，服务就得按同一个人和同一门课处理这两次请求。数据库可以用约束守住数据里的这个条件，前提是团队已经把“同一个人”“同一门课”和“有效”写成它能检查的规则。等一等再按和重复写不进去，给的是两份不同的保证。</p><p id="passage-ffafd22139f0939dd262c7b3" data-passage-section="边界谁负责这件事" tabindex="-1">回头查开场的三个毛病，去处便有了。关页后找不到记录，可以从查询和保存找起。两条有效报名要去查服务的写入和数据库规则，光盯着按钮很难查到。拿错账号还能打开讲义，就去看实际把讲义交出去的那一环。先顺着哪条线走，比争论这个算前端问题还是后端问题早一步。</p><div class="section-heading"><h2 id="状态我们在描述哪一份事实" tabindex="-1"><a class="heading-link" href="#%E7%8A%B6%E6%80%81%E6%88%91%E4%BB%AC%E5%9C%A8%E6%8F%8F%E8%BF%B0%E5%93%AA%E4%B8%80%E4%BB%BD%E4%BA%8B%E5%AE%9E">状态：我们在描述哪一份事实？</a></h2></div><p id="passage-822c0cbb3d13cf8960ae021a" data-passage-section="状态我们在描述哪一份事实" tabindex="-1">把周五这次报名重来一遍。小林按下“报名”，服务写好了 R17，成功响应还在路上，手机断网了。他等到页面不再转，手里没有编号。此时看老师的名单，名字已经在里面。小林看着手机，能断定自己没报上吗？</p><p id="passage-11d48da812022e74b02eaeaf" data-passage-section="状态我们在描述哪一份事实" tabindex="-1">图 1-2 从两边各看一遍刚才的事。服务所能确认的，比页面那时知道的多一步。</p><figure class="chapter-figure" id="chapter-figure-1-2" data-figure-place="before" data-chapter-figure="1-2"><div class="chapter-figure-content"><div class="chapter-figure-art" role="img" aria-label="左栏是浏览器，右栏是应用服务与数据库。浏览器提交报名并等待。服务收到请求、通过检查并写入报名记录。成功响应从服务返回浏览器的途中丢失。等待结束后，浏览器仍未确认，名单里已有 R17。"><div class="chapter-figure-svg"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 312" fill="none" stroke="var(--fig-ink, #222326)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M23 53h97m34 0h96" stroke-width="2"/>
+  <path d="M12 89v166" stroke-dasharray="2 5"/>
+  <g fill="var(--fig-box, #ffffff)">
+    <rect x="24" y="63" width="94" height="38" rx="9"/>
+    <rect x="155" y="63" width="94" height="38" rx="9"/>
+    <rect x="24" y="119" width="94" height="48" rx="9"/>
+    <rect x="155" y="119" width="94" height="48" rx="9" stroke="var(--fig-accent, #1958cf)" stroke-width="2"/>
+    <rect x="24" y="200" width="94" height="38" rx="9"/>
+    <rect x="155" y="200" width="94" height="38" rx="9"/>
+    <rect x="24" y="256" width="94" height="50" rx="9"/>
+    <rect x="155" y="256" width="94" height="50" rx="9"/>
+  </g>
+  <path d="M118 82h34m-4-4 4 4-4 4"/>
+  <path d="M155 219h-16" stroke-dasharray="3 2"/>
+  <path d="m143 215-4 4 4 4M127 215l8 8m0-8-8 8" stroke-width="1.5"/>
+  <g fill="var(--fig-box, #ffffff)" stroke="none">
+    <circle cx="12" cy="82" r="7"/>
+    <circle cx="12" cy="143" r="7"/>
+    <circle cx="12" cy="219" r="7"/>
+    <circle cx="12" cy="279" r="7"/>
+  </g>
+  <g fill="var(--fig-ink, #222326)" stroke="none" font-size="13" font-family="var(--fig-font, 'Songti SC', 'Noto Serif SC', serif)" text-anchor="middle">
+    <text x="71" y="45" font-weight="700">浏览器</text>
+    <text x="202" y="45" font-weight="700">应用服务与数据库</text>
+    <text x="12" y="87" font-weight="700">1</text>
+    <text x="71" y="87">提交报名</text>
+    <text x="202" y="87">收到请求</text>
+    <text x="12" y="148" font-weight="700">2</text>
+    <text x="71" y="148">等待响应</text>
+    <text x="202" y="137" font-size="12.5">检查通过</text>
+    <text x="202" y="157" font-weight="700">写入报名记录</text>
+    <text x="12" y="224" font-weight="700">3</text>
+    <text x="136" y="190" font-size="12.5">响应在途中丢失</text>
+    <text x="202" y="224">返回成功结果</text>
+    <text x="71" y="224">未收到响应</text>
+    <text x="12" y="284" font-weight="700">4</text>
+    <text x="71" y="275" font-size="12.5">等待结束</text>
+    <text x="71" y="295" font-weight="700">仍未确认</text>
+    <text x="202" y="275" font-size="12.5">名单里已有</text>
+    <text x="202" y="295" font-weight="700">R17</text>
+  </g>
+</svg>
+</div></div><a class="chapter-figure-trigger" href="figures/a-page-and-a-system/enrolment-response-lost.svg" aria-label="查看图 1-2 大图">查看大图</a></div><figcaption>图 1-2　成功响应丢在路上。名单里已有 R17，浏览器仍未确认报名结果。</figcaption></figure><p id="passage-6d67dabbae8eaedab10d279c" data-passage-section="状态我们在描述哪一份事实" tabindex="-1">在图右栏找到“写入报名记录”，再沿着“响应在途中丢失”横过来，看左栏的“未收到响应”。名单里已经有了你，你自己还不知道。表 1-1 把两边各自知道的事放在一起。</p><figure class="reading-comparison__root"><div class="reading-comparison__region" tabindex="0" role="region" aria-labelledby="_S_1_"><table class="reading-comparison__table" aria-labelledby="_S_1_"><thead><tr><th class="reading-comparison__header" scope="col">状态</th><th class="reading-comparison__header" scope="col">本例里的问题</th><th class="reading-comparison__header" scope="col">从哪里知道</th></tr></thead><tbody><tr><td class="reading-comparison__cell">页面输入</td><td class="reading-comparison__cell">小林现在选了哪门课？</td><td class="reading-comparison__cell">页面记着的选择</td></tr><tr><td class="reading-comparison__cell">请求进度</td><td class="reading-comparison__cell">这次提交还在等吗？浏览器拿到了回复吗？</td><td class="reading-comparison__cell">浏览器对这次请求的观察</td></tr><tr><td class="reading-comparison__cell">业务记录</td><td class="reading-comparison__cell">小林现在有这门课的有效报名吗？</td><td class="reading-comparison__cell">应用服务按权限查询的记录</td></tr></tbody></table></div><figcaption class="reading-comparison__caption" id="_S_1_">表 1-1　页面的选择、请求的进度和报名记录，各有各的查法。</figcaption></figure><p id="passage-90c596e792bc4a76080bef3a" data-passage-section="状态我们在描述哪一份事实" tabindex="-1">小林选了课，还可以改主意。按了按钮，浏览器开始等。服务写完了，浏览器才有机会收到确认。这几个时刻在顺利时挨得很近，容易看成同一件事。断网把它们拉开了。页面把某个变量改成 <code>true</code>，当然可以立即变绿。老师那边的纸上会不会有名字，还要看服务到底记下了什么。</p><p id="passage-4da0726ce99f5d73fe80edc7" data-passage-section="状态我们在描述哪一份事实" tabindex="-1">这时页面可以说：“暂时无法确认。网络恢复后，请到‘我的报名’查看。”小林听得懂这句话，也知道接下来去哪里。一个笼统的“出错了”容易让他以为得再按一次。再次提交会怎样，要看服务怎么处理重复请求。页面把灰按钮变回来，只说明这时又可以接受点击。要知道小林有没有座位，还得回名单里看。</p><div class="section-heading"><h2 id="时间先发生什么用户要等到哪里" tabindex="-1"><a class="heading-link" href="#%E6%97%B6%E9%97%B4%E5%85%88%E5%8F%91%E7%94%9F%E4%BB%80%E4%B9%88%E7%94%A8%E6%88%B7%E8%A6%81%E7%AD%89%E5%88%B0%E5%93%AA%E9%87%8C">时间：先发生什么，用户要等到哪里？</a></h2></div><p id="passage-be5b3bb4cfa5780aa34dc1e8" data-passage-section="时间先发生什么用户要等到哪里" tabindex="-1">老师抄名单时，有一行刚多出来。服务得先完成资格和报名规则的检查，再把有效记录存好，才有依据把这行交给她。假如小林一按按钮，页面就让他放心去睡，而保存随后才尝试，老师关门前拿到的名单仍可能少一人。在这条报名路径上，等到确认保存成功，才有那句“已报名”。</p><p id="passage-59e3b5c17509da6693308194" data-passage-section="时间先发生什么用户要等到哪里" tabindex="-1">现在只改老师手上这一件事。她平常打开名单就能抄。假设学校后来加了“导出名单”，文件需要另行生成，她可以先收到“已受理”，过一阵再取。这里多出来的等待是为了得到一份文件，小林的有效报名已经有了。读到“已受理”时，老师还没拿到那份可以照着摆椅子的文件。</p><p id="passage-a5a994d336c3d07eacd12231" data-passage-section="时间先发生什么用户要等到哪里" tabindex="-1">HTTP 用 <code>202 Accepted</code> 表达请求已被接受处理、处理尚未完成。最后是否做成，还要另看结果。服务可以在回复里给一个查进度的入口；生成失败时，老师从那里知道该重来还是用原来的名单页面。我们还要把“已受理”和“可下载”各放在它该出现的时候。状态码只管眼下这一次回复，到了可以下载的时候，老师得有地方去看。</p><p id="passage-d0d76c10124cb38d4cc735d7" data-passage-section="时间先发生什么用户要等到哪里" tabindex="-1">就算文件终于可以下载，老师还有一件值得核对的事。假如程序在 R17 存好以前就取了导出用的名单，小林的名字便不会随着文件一起出现。她可以看文件上的取数时间，再去名单页面核对后来有没有人报上。“文件做好了”和“名单抄到哪一刻”要各说清楚，免得她拿着一张已经过时的纸去摆椅子。</p><p id="passage-1f65046cccc85730ec19ded3" data-passage-section="时间先发生什么用户要等到哪里" tabindex="-1">顺着这两件事来画，便知道哪些箭头要排出先后。报名要等到记录存好，导出可以让老师晚些回来取。后台处理给老师省下的是一直开着页面等的工夫，谁继续办这份文件、办不成去哪里看，仍需要有着落。</p><div class="section-heading"><h2 id="依赖哪一部分停下会影响谁" tabindex="-1"><a class="heading-link" href="#%E4%BE%9D%E8%B5%96%E5%93%AA%E4%B8%80%E9%83%A8%E5%88%86%E5%81%9C%E4%B8%8B%E4%BC%9A%E5%BD%B1%E5%93%8D%E8%B0%81">依赖：哪一部分停下，会影响谁？</a></h2></div><p id="passage-6fb7fd6c9211f4aaf1308e0b" data-passage-section="依赖哪一部分停下会影响谁" tabindex="-1">周六早上，小林已经查到 R17。假如学校给这个站加过一封提醒邮件，而他的收件箱还是空的，椅子还算不算他的？这要看学校拿什么算报名完成。在这个周末班里，老师只管名单有没有那条有效报名。邮件可以晚一点发，可以补发。即使重复收到三封确认邮件，小林需要的依然只是一把椅子。</p><p id="passage-3fce365edfaacba8960ab464" data-passage-section="依赖哪一部分停下会影响谁" tabindex="-1">换成数据库没法写入，事情就不同了。假如服务知道写入没成功，就交代这次没能办成。假如服务在等数据库回话时失去了连接，连写到哪一步都查不准，就只能先说结果待确认。同样是一个下游没回话，邮件失联时可以从名单核对报名，保存失联时那条记录本身就还得查。这两处跟着一起弹出“报名失败”，小林凭手机很难知道自己是否该出门。</p><p id="passage-7fbe94367fa251d8a9b23bef" data-passage-section="依赖哪一部分停下会影响谁" tabindex="-1">假如学校改成先留座，再由学员点击邮件里的链接确认。那样一来，老师会在名单里认出哪些人拿到了有效报名，哪些人还在等确认。她还得知道这些位置要留到什么时候。把“发封提醒”改成“点了才能拿到名额”，改动落在报名规则上。邮件依赖因此有了新的分量，值得重新走一遍小林和老师各自看见的东西。</p><div class="section-heading"><h2 id="同一个功能为什么有不同的合理方案" tabindex="-1"><a class="heading-link" href="#%E5%90%8C%E4%B8%80%E4%B8%AA%E5%8A%9F%E8%83%BD%E4%B8%BA%E4%BB%80%E4%B9%88%E6%9C%89%E4%B8%8D%E5%90%8C%E7%9A%84%E5%90%88%E7%90%86%E6%96%B9%E6%A1%88">同一个功能，为什么有不同的合理方案？</a></h2></div><p id="passage-240cc8c1ac0250985ce394a3" data-passage-section="同一个功能为什么有不同的合理方案" tabindex="-1">老师如果每周教一个班，打开名单就能抄，导出晚一点，眼下还有办法接着干。假如下学期学校把报名集中到同一时刻开放，同一张图就有了新的问题：大家同时发来的报名，服务能接多少？剩最后一把椅子时，后台拿什么决定给谁？开着一个页面等了很久的人，能不能看出来自己还在等什么？</p><p id="passage-78fbbe19f32d6e839b168694" data-passage-section="同一个功能为什么有不同的合理方案" tabindex="-1">“后来我们让报名变快了”也得拆开听。小林从按下按钮到看见结果等了多久，这是一次操作的延迟。开放后的一段时间里能办完多少报名，这是吞吐。网站一路能不能守住原先答应的事，包括挤的时候也不会把同一席许给两个人，关系到可靠性。看这几个结果，要记着当时来了多少请求、量的是哪一步。只看安静的时候能多快回出一条响应，也看不出人多的时候会堵在哪一步。</p><p id="passage-b829d58512870ed6b724ebe3" data-passage-section="同一个功能为什么有不同的合理方案" tabindex="-1">在目前这个教学例子里，一个应用服务加一个数据库，够我们把小林的请求追回名单。等新的条件出现，可以先找卡住的那一步，再决定增加什么。譬如老师看到名单打开得慢，先分开看：是迟迟取不到第一批名字，还是浏览器已经收到了名单，还在把它画出来？前一种值得去量服务和查询各花了多久，后一种得回页面上看。假如真正的问题是同时抢座时留下了两条有效记录，名单打开得再快，老师也只会更快看到一个错数。若要把导出交给后台，就一并想清楚谁看得到进度、失败后谁来处理。多画一个框容易，周五晚上它坏掉时得有人知道去哪儿找。</p><div class="section-heading"><h2 id="图应该帮我们回答问题" tabindex="-1"><a class="heading-link" href="#%E5%9B%BE%E5%BA%94%E8%AF%A5%E5%B8%AE%E6%88%91%E4%BB%AC%E5%9B%9E%E7%AD%94%E9%97%AE%E9%A2%98">图应该帮我们回答问题</a></h2></div><p id="passage-62122507a1cd3f2d1e266ca4" data-passage-section="图应该帮我们回答问题" tabindex="-1">试着替小林看一眼第二次提交的回复。第一次的 R17 在名单里，回复没到，他又按了一下。这回服务发现已经有一条有效报名，拒绝再添一条。假如页面把“这次没有添进去”翻成“你没报上”，它还是说错了。发送请求以前是一回事，收到拒绝以后，手里有没有足够的证据得出当前状态，是另一回事。图 1-3 画的是页面这边能走的路。</p><figure class="chapter-figure" id="chapter-figure-1-3" data-figure-place="before" data-chapter-figure="1-3"><div class="chapter-figure-content"><div class="chapter-figure-art" role="img" aria-label="用户从提交前进入等待结果。确认有有效报名时，页面显示已报名。本次提交未获接受时，页面说明拒绝原因，不清楚是否已报名时先查询。状态仍未确认时，页面提示待确认并提供查询方式。"><div class="chapter-figure-svg"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 341" fill="none" stroke="var(--fig-ink, #222326)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="var(--fig-box, #ffffff)">
+    <rect x="12" y="35" width="77" height="45" rx="9"/>
+    <rect x="175" y="35" width="77" height="45" rx="9"/>
+    <rect x="50" y="120" width="202" height="54" rx="9"/>
+    <rect x="50" y="193" width="202" height="66" rx="9"/>
+    <rect x="50" y="278" width="202" height="58" rx="9" stroke="var(--fig-accent, #1958cf)" stroke-width="2"/>
+  </g>
+  <path d="M89 61h83m-4-4 4 4-4 4"/>
+  <path d="M213.5 80v20H25v207h22m-4-4 4 4-4 4"/>
+  <path d="M25 147h22m-4-4 4 4-4 4M25 226h22m-4-4 4 4-4 4"/>
+  <g fill="var(--fig-ink, #222326)" stroke="none" font-size="13" font-family="var(--fig-font, 'Songti SC', 'Noto Serif SC', serif)">
+    <text x="50.5" y="63" text-anchor="middle" font-weight="700">提交前</text>
+    <text x="132" y="51" font-size="12.5" text-anchor="middle">用户提交</text>
+    <text x="213.5" y="63" text-anchor="middle" font-weight="700">等待结果</text>
+    <text x="64" y="141" font-size="12.5">确认有有效报名</text>
+    <text x="64" y="160" font-weight="700">显示已报名</text>
+    <text x="64" y="212" font-size="12.5">本次提交未获接受</text>
+    <text x="64" y="231" font-weight="700">说明拒绝原因</text>
+    <text x="64" y="251" font-size="12.5">不清楚是否已报名时，先查</text>
+    <text x="64" y="301" font-size="12.5">仍未确认状态</text>
+    <text x="64" y="321" font-weight="700">提示待确认，提供查询方式</text>
+  </g>
+</svg>
+</div></div><a class="chapter-figure-trigger" href="figures/a-page-and-a-system/enrolment-page-states.svg" aria-label="查看图 1-3 大图">查看大图</a></div><figcaption>图 1-3　页面根据已确认的报名状态给出反馈。本次提交被拒时说明原因，当前状态不明时先查询。</figcaption></figure><p id="passage-65fbedf634506af4693da013" data-passage-section="图应该帮我们回答问题" tabindex="-1">如果回复已经按权限确认“你有一条有效报名 R17”，就可以把那一条给小林看。只知道新增被拒，还不知道当前有没有报名，就去查。假如查询也失败，页面仍然只能告诉他待确认。整个过程中，返回给小林的信息都围着他自己的事转。没有必要为了证明一句“你在名单上”，把整张名单递过来。</p><p id="passage-854c952ba4f766fc4ea7a0b4" data-passage-section="图应该帮我们回答问题" tabindex="-1">三张图摊开，可以分别拿来做事。图 1-1 帮你找到保存报名的地方。图 1-2 让你看见响应丢在哪一段。图 1-3 则能用来问写页面的人，被拒绝和查不到结果时，学员各能读见哪一句。换一张图，框和箭头的意思可能也换了。看之前先找一找图想回答的问题。<a href="https://c4model.com/diagrams">C4 的图示指南</a>也建议按读者和要讲的内容选择层次，挑有用的图来画。</p><div class="section-heading"><h2 id="把这张图带进-ai-协作" tabindex="-1"><a class="heading-link" href="#%E6%8A%8A%E8%BF%99%E5%BC%A0%E5%9B%BE%E5%B8%A6%E8%BF%9B-ai-%E5%8D%8F%E4%BD%9C">把这张图带进 AI 协作</a></h2></div><p id="passage-5faae3746e23550b5b95a00c" data-passage-section="把这张图带进-ai-协作" tabindex="-1">如果你让 AI “帮我增加课程报名功能”，很快能把页面跑起来。再给它一条有点扫兴的消息：老师关门前得看见名单，小林隔天还得查得到。这句话会把检查带到页面以外。把刚才走过的几条路写进代码 1-1 的任务说明，交给 AI 时可以直接用。</p><figure class="reading-code__root"><div class="reading-code__header"><span class="reading-code__language" id="_R_unnelubsnn9fivb_">原文文本图与示例 · 把这张图带进 AI 协作</span></div><pre class="reading-code__pre" tabindex="0" aria-labelledby="_R_unnelubsnn9fivb_"><code>目标：用户能为可参加的课程报名，离开页面后仍能查询结果。
+
+现有约定：
+- 报名资格由应用服务判断，页面显示用于引导。
+- 同一用户在同一课程中只允许一条有效报名。
+- 页面只在确认业务结果后显示已报名。
+- 重复新增被拒绝时，区分本次动作与当前已有的报名状态。
+- 未能确认结果时，提供查询状态的路径。
+
+实现前需查看：现有课程权限、报名记录和请求错误处理的代码。
+若缺少上述能力，先指出缺口，再讨论本次改动范围。
+
+检查时区分：成功、无权报名、已有有效报名后再次提交、未能确认响应结果。</code></pre></figure><p id="passage-df63c7aae728a077a80f70f1" data-passage-section="把这张图带进-ai-协作" tabindex="-1">拿到 AI 交回的代码，可以先走一遍它最容易做对的事。按一下，等提示出现，关页，再登录，查到新记录。然后用另一个没有资格的测试账号走到同一门课，看服务是否拒绝报名。要查重复，就让同一个测试学员在两个窗口提交，最后查有效记录剩几条。如果改动只在按钮上把它按灰，那条关于重复报名的约定还有一半没着落。带着这句话往服务端走，才知道该翻哪个文件。</p><p id="passage-bcbcbd029d284f3321e0dc20" data-passage-section="把这张图带进-ai-协作" tabindex="-1">最后给测试留一个条件：服务已经确认保存，浏览器却没拿到那次响应。先看页面是否把未知当成失败，再用另一次查询核对那条记录能不能找回来。这个试法有个容易忽略的地方。如果在发出请求以前就把网络切断，浏览器当然拿不到回复，服务也未必收到过报名。想查的是图 1-2 那条路，就要先从服务这边确认记录已存，再让浏览器拿不到这一次成功回复。两条路在手机上可能长得一样，能说明的事情不同。</p><div class="section-heading"><h2 id="再想一步页面关掉之后呢" tabindex="-1"><a class="heading-link" href="#%E5%86%8D%E6%83%B3%E4%B8%80%E6%AD%A5%E9%A1%B5%E9%9D%A2%E5%85%B3%E6%8E%89%E4%B9%8B%E5%90%8E%E5%91%A2">再想一步：页面关掉之后呢？</a></h2></div><p id="passage-2ffd06f1bf6df92b07eaa627" data-passage-section="再想一步页面关掉之后呢" tabindex="-1">小林又把浏览器关了。第二天他照样可以登录，用自己的身份去查那门课。查到有效的 R17，就显示已报名；查询失败，眼下没法确认。最容易看错的是第三种：查询成功，暂时没看到记录。</p><p id="passage-17fa00a2285a4775b64ab435" data-passage-section="再想一步页面关掉之后呢" tabindex="-1">把这次查询往前挪一点。原来的提交还在处理，查询先回来，告诉你记录还没有。紧接着报名存好了。即使这两个操作用的是同一个数据库，先读后写也会得出这个结果。小林看到的空结果回答了查询当时有没有记录，至于刚才那次提交最后怎样，还得等能确认的结果。有未决提交，就把查找的路留着。没有待确认的操作，普通查询可以照常告诉他目前没有有效报名。</p><p id="passage-60feaff96ae59016f581affc" data-passage-section="再想一步页面关掉之后呢" tabindex="-1">故事的最后，老师手里有一份名单，小林手里有一条自己能查回来的报名。从按钮到名单，走的路比眼前那行字长一点。我们暂时把图留在桌上，回到<a href="zh/read/preview-browser-foundations/">浏览器里的那一页</a>。标题已经能看见了，输入框也能打字。为什么有时按下搜索，列表还在原地？</p><div class="section-heading"><h2 id="来源与进一步阅读" tabindex="-1"><a class="heading-link" href="#%E6%9D%A5%E6%BA%90%E4%B8%8E%E8%BF%9B%E4%B8%80%E6%AD%A5%E9%98%85%E8%AF%BB">来源与进一步阅读</a></h2></div><ul><li><p id="passage-ff2b05cbedd063a592ef0f75" data-passage-section="来源与进一步阅读" tabindex="-1">为什么不能靠浏览器里的控件决定谁能访问？<a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html#verify-that-authorization-checks-are-performed-in-the-right-location">OWASP 的授权指南</a>说明了权限检查该放在哪里。</p></li><li><p id="passage-8c4c6e1ddc80df59edf6f7c2" data-passage-section="来源与进一步阅读" tabindex="-1">收到 <code>202 Accepted</code>，页面能告诉用户什么？<a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3">RFC 9110 §15.3.3</a>说明了受理、完成与后续状态查询的关系。</p></li></ul></article>
+<nav class="trial-turn" aria-label="章节导航">
+  <a href="zh/read/preview-browser-foundations/" rel="next">下一章 →</a>
+</nav>
+</div>
+</main>
+<dialog class="chapter-figure-dialog" aria-labelledby="large-figure-title" data-title-template="图 {number} 大图" data-zoom-in="放大" data-zoom-out="还原">
+  <div class="chapter-figure-dialog-panel">
+    <div class="chapter-figure-dialog-actions">
+      <button type="button" class="trial-zoom" aria-pressed="false">放大</button>
+      <form method="dialog"><button type="submit" autofocus>关闭</button></form>
+    </div>
+    <h2 class="trial-visually-hidden" id="large-figure-title"></h2>
+    <div class="chapter-figure-dialog-scroll" role="region" aria-label="图像滚动区" tabindex="0"></div>
+    <p class="trial-dialog-caption"></p>
+  </div>
+</dialog>
+</div>
+</body>
+</html>

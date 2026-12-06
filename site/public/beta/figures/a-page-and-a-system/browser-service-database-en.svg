@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 311" fill="none" stroke="var(--fig-ink, #222326)" stroke-width="1.3">
+  <g fill="var(--fig-box, #ffffff)">
+    <rect x="22" y="34" width="220" height="51" rx="9"/>
+    <rect x="22" y="140" width="220" height="51" rx="9" stroke="var(--fig-accent, #1958cf)" stroke-width="2"/>
+    <rect x="22" y="246" width="220" height="51" rx="9"/>
+  </g>
+  <path d="M44 85v52m-4-4 4 4 4-4M220 140V88m-4 4 4-4 4 4"/>
+  <path d="M44 191v52m-4-4 4 4 4-4M220 246v-52m-4 4 4-4 4 4"/>
+  <g fill="var(--fig-ink, #222326)" stroke="none" font-size="13" font-family="var(--fig-font, 'Songti SC', 'Noto Serif SC', serif)">
+    <text x="132" y="56" font-weight="700" text-anchor="middle">Page in the browser</text>
+    <text x="132" y="76" text-anchor="middle">Collects choices and shows feedback</text>
+    <text x="132" y="162" font-weight="700" text-anchor="middle">Application service</text>
+    <text x="132" y="182" text-anchor="middle">Checks access and enrolment rules</text>
+    <text x="132" y="268" font-weight="700" text-anchor="middle">Database</text>
+    <text x="132" y="288" text-anchor="middle">Stores and reads enrolment records</text>
+    <text x="54" y="118">HTTP request</text>
+    <text x="209" y="118" text-anchor="end">Response</text>
+    <text x="54" y="224">Database operation</text>
+    <text x="209" y="224" text-anchor="end">Result</text>
+  </g>
+</svg>
