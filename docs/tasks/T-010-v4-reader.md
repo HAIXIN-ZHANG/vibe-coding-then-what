@@ -31,7 +31,7 @@ Eight slices, one pull request each, in this order. Each slice must be accepted 
 
 ### Motion · added 30 November 2026
 
-Build the 12 effects on the [motion page](../design/v4/motion.md), each in the slice listed there. Where it changes an earlier rule, the motion page wins. That includes the header and dock in slice 2, the phone sheet in slice 5 and the cover in slice 6. In every slice, the screens at rest must still match their accepted Figma frames.
+The [motion page](../design/v4/motion.md) covers the first 12 effects. Effect 13 adds a chapter-end Continue dock to V4 only, pending Figma acceptance. Follow the [PRD](../product/volume-one-public-edition.md#accessibility) for keyboard access and reduced motion. For effects 1–12, follow the motion page where it supersedes an earlier rule. That includes the header and dock in slice 2, the phone sheet in slice 5 and the cover in slice 6. In every slice, the screens at rest must still match their accepted Figma frames.
 
 **Before slice 3 starts, the Tech Lead checks effects 2, 7 and 9** as the motion page says. If 2 or 9 fails, use a normal page load and tell the Designer.
 
@@ -117,8 +117,8 @@ These gates apply to each full slice before integration. The [local trial](#appr
 
 The [limited excerpt](../product/volume-one-public-edition.md#two-chapter-trial) has a separate release path. Full-reader acceptance remains open.
 
-1. Preserve the [reviewed excerpt](../product/volume-one-public-edition.md#two-chapter-trial) at `619d014` for comparison. Record the actual sharing date with the full reviewed head in the release record only. Leave the version label on the pages and do not rebuild them to add a date.
-2. Keep the trial in draft #78 and the seven P1 documents in draft #79. Review the local Chinese and English source edits separately before seeking fresh push approval. The trial diff permits only four pages, twelve SVGs, one stylesheet, one script and `scripts/verify-export.ts`. Neither the rest of the book nor manuscript sources belong in that PR.
+1. Use the [reviewed excerpt](../product/volume-one-public-edition.md#two-chapter-trial) at `98d4e84` as the polish baseline. Do not release the earlier draft. Record the actual sharing date with the full reviewed head in the release record only. Leave the version label on the pages and do not rebuild them to add a date.
+2. Keep the trial in draft #78 and the seven P1 documents in draft #79. After Claude checks the bilingual 390 px `Trial/Polish` frames in Figma, version `scripts/generate.py` and regenerate both languages. Keep the generator and export verifier outside the public package. Check the four pages and 18 files, explaining any count change. Verify 320 px, all six themes, keyboard navigation and VoiceOver on the theme button. Obtain first review and Claude’s recheck before asking to push. Exclude other chapters and manuscript sources.
 3. Before sharing, the author opens Chinese chapter 1 on a phone, enlarges and closes figure 1-1, switches to dark mode, visits chapter 2 and returns. Record this separately from full Safari acceptance.
 4. After green PR checks, inspect the exact diff and give the author the full head, all paths, CI results and Pages publication effect. Wait for explicit merge and automatic deployment consent. After release verify all four public pages and the deployed SHA in `release.json` before handing over links. Associate feedback with the version actually read.
 
@@ -132,10 +132,11 @@ The [limited excerpt](../product/volume-one-public-edition.md#two-chapter-trial)
 | 6 December 2026 | Use the GitHub Pages project path `/beta/` for the two-chapter trial. | A trial-only PR may open after R1 corrections, Tech Lead review and Claude recheck. No merge, publication or deployment approval. | Tech Lead |
 | 6 December 2026 · later clarification | Keep R1 and P1 in separate PRs. Ask before pushing either branch. | For R1, obtain fresh push consent after Claude’s recheck and before opening the PR. The earlier choice of route grants no push permission. Merge and automatic publication still need separate approval. | Tech Lead |
 | 6 December 2026 · after R1 recheck | Push the reviewed heads and open two separate draft PRs. | R1 `619d014` and P1 `2dbca18` only. No later revisions, merge or deployment authorised. | Tech Lead |
+| 7 December 2026 | Proceed locally with the trial polish, including the generator in this round. | Recheck the new candidate. Push, merge and deployment each require separate author approval. | Tech Lead |
 
 ## Handoff
 
-**6 December · draft PRs.** The three CI checks passed on each original draft head, R1 #78 at `619d014692166e0ca8c8af5d72befef646ae321a` and P1 #79 at `2dbca18df4f5861849d254f9109a9dc79bb82a92`. The documentation workflow skipped browser testing for #79. Neither PR has merged or been released. The subsequent work to trim sources in both languages remains local. The [R1 verdict](#review) and CI results cover only the reviewed bytes. Recheck changed content and run CI on any new head.
+**6 December · draft PRs.** The three CI checks passed on each original draft head, R1 #78 at `619d014692166e0ca8c8af5d72befef646ae321a` and P1 #79 at `2dbca18df4f5861849d254f9109a9dc79bb82a92`. The documentation workflow skipped browser testing for #79. Neither PR has merged or been released. The [later source review](#review) covers a separate local revision. The earlier CI applies only to the original draft heads. Recheck changed content and run CI on any new head.
 
 **4 December · limited trial.** Developer owns the local build on `codex/t010-pages-trial-20261204` from `f72d9a7`. Tech Lead checks the [trial scope](../product/volume-one-public-edition.md#two-chapter-trial), explicit themes under a dark system preference, history restoration and return to the original figure after reflow. Verify root and project-prefix exports independently. Keep authorisation to publish separate.
 
@@ -146,6 +147,9 @@ The updated pages and stylesheet were checked in a separate copy of the frozen P
 ## Panel
 
 ## Review
+
+**6 December 2026 · 23:09 Perth · R1 sources · Claude · Pass.** At `98d4e848a3b9d0f6d3f3a9a3e92a76fe9e37319e`, the four HTML pages and four verifier digests changed from `619d014`. Both languages dropped the C4 aside and the duplicate chapter 2 reading list. The judgement question, version label and inline references remain. This was a Git review only. No new CI, browser or device check. The subsequent polish requires separate review. The 7 December approval brings the generator forward from Beta 2.
+
 
 **6 December 2026 · 19:16 Perth · R1 · Claude (Final Reviewer) · Pass.** Reviewed `codex/r1-pages-preview-20261206` at `619d014692166e0ca8c8af5d72befef646ae321a` against `f72d9a7ff0497ef2899c73c36f49c14ff857b55a`. The 19 files were the 18 trial files and `scripts/verify-export.ts`, with no documents. Only the four HTML pages changed inside the previous trial package. Both chapter 1 openings stand alone and match the bilingual manuscript revisions at `878590e1362eec648f083ece946829f15959d9ab`. Both chapter 2 endings include the judgement question and the version label.
 

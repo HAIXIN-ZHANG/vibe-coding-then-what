@@ -15,8 +15,8 @@ All three should be enjoyable to read, precise in language and substantial in th
 | Work | Role | Where it stands |
 | --- | --- | --- |
 | **《AI 写完了，能跑，然后呢？》 / *AI Wrote It. It Runs. Then What?*** | Flagship: the system behind code AI wrote | 51 Chinese pieces and a 209-page A5 edition published; selective revision under way. English: preface and browser chapter |
-| **《活交给 AI，我去钓会儿鱼》 / *Leave It to the Agents. I'm Going Fishing.*** | Practical project guide, length open | Three-part, 21-chapter proposal and four local trial pieces await review |
-| **《省下来的时间，去哪儿了？》 / *Where Does the Saved Time Go?*** | Conversational serial on living with AI | The outline now proposes 33 pieces, down from 42 topics. The outline and two trial drafts passed first review and await Claude’s recheck. No further drafting or launch. |
+| **《活交给 AI，我去钓会儿鱼》 / *Leave It to the Agents. I'm Going Fishing.*** | Practical project guide, length open | G1 requires revision of the outline and samples. The three-way comparison remains hypothetical pending approval. |
+| **《省下来的时间，去哪儿了？》 / *Where Does the Saved Time Go?*** | Conversational serial on living with AI | The outline now proposes 33 pieces, down from 42 topics. Claude passed the revised outline and two trial drafts at `39552bd`. No further drafting or launch. |
 
 ## Order of work · rules for every role and AI
 
@@ -39,15 +39,15 @@ The author, 28 November 2026: the product comes first, and its packaging, includ
 
 ### Reader trial
 
-1. **Beta 1.** The author chose GitHub Pages at the project’s `/beta/` path. The [bilingual excerpt](product/volume-one-public-edition.md#two-chapter-trial) passed R1 recheck at `619d014` in draft PR #78. The subsequent bilingual source edits remain local and need a new review. Follow [R1 and the release gates](tasks/T-010-v4-reader.md#two-chapter-release). Sharing is not yet authorised.
+1. **Beta 1.** The author chose GitHub Pages at the project’s `/beta/` path. The [bilingual source edits](product/volume-one-public-edition.md#two-chapter-trial) passed R1 recheck at `98d4e84`. Finish the Figma and generated-page polish and have it reviewed separately before updating draft #78. Follow [R1 and the release gates](tasks/T-010-v4-reader.md#two-chapter-release). Sharing is not yet authorised.
 2. **Feedback.** Record which edition each reader saw, what they thought happened, where they stalled and which evidence they would check under a changed condition. Keep author feedback, rehearsals and actual reader observations separate.
-3. **Beta 2.** Before preparing the next excerpt, bring the local generator into `scripts/` under version control. This follow-up does not block Beta 1. Fix observed barriers first. A lost place may justify a return marker. Difficult reading may justify size controls. Only add a change summary if readers need it. Preserve public [edition labels](decisions/pdr-010-v4-acceptance-and-edition.md#decisions) and dated release notes. The two chapters cannot replace [T-013](audience/reader-trial-plan.md), which includes the AI evaluation chapter.
+3. **Beta 2.** Fix observed barriers first. A lost place may justify a return marker. Difficult reading may justify size controls. Only add a change summary if readers need it. Preserve public [edition labels](decisions/pdr-010-v4-acceptance-and-edition.md#decisions) and dated release notes. The two chapters cannot replace [T-013](audience/reader-trial-plan.md), which includes the AI evaluation chapter.
 
 ### Manuscript depth
 
-The author remembered the stories but wanted more technical judgement to carry away. The 6 December outline review (O1, **Fix and recheck**) calls for two **local samples** before any wider expansion. Both are now drafted locally. Current chapter 40 (proposed 46) covers backup and recovery. Proposed chapter 52 examines a handout that asks for the class roster.
+The author remembered the stories but wanted more technical judgement to carry away. The 6 December outline review (O1, **Fix and recheck**) calls for two **local samples** before any wider expansion. Use the earlier local proofs as starting material. On 6 December the author approved two Chinese depth pilots only. Current chapter 40 (proposed 46) covers backup and recovery. Proposed chapter 52 examines a handout that asks for the class roster.
 
-Show why a mechanism works, why a plausible shortcut fails, what evidence a reader can use, and how a changed condition alters the decision. Let the explanation take the space it needs. The lead has read both samples. Hold further expansion for the Final Reviewer’s recheck and the author’s decision.
+Show why a mechanism works, why a plausible shortcut fails, what evidence a reader can use, and how a changed condition alters the decision. Let the explanation take the space it needs. Use primary standards, official documentation and authoritative institutions. Keep prompt injection defensive. The Tech Lead checks both Chinese drafts before Claude reviews them. Hold English until the Chinese text stabilises. Wider expansion needs the author’s decision.
 
 The 57-chapter outline remains a proposal. Hold the other new chapters, the extra opening diagram and any renumbering. Keep current slugs, figure numbers, references and translations stable. Revisit the [five flagship pieces and Part 8](../book/planning/phase-one-chapter-plans.md) after the samples. Preserve the author’s voice pass for each exact revision.
 
@@ -75,7 +75,7 @@ Historical cross-reference only. M1 and M2 were superseded by the official Figma
 - **The guide,** in three stages (T-008 moves its material first). Stage 3 waits until the roles-and-modes workflow has run on real tasks.
 - **The Volume II serial**, published on this site in the same reader. The home page is the landing for all three works: a shelf of three covers, each leading to its own book home. The routes already exist, for example `/books/everyday-life/`.
 - **The remaining Volume I revision batches** as ongoing maintenance: Parts 6 and 7, then Part 3's permission chapter, then Parts 2, 4 and 5 ([revision plan](../book/planning/volume-one-revision-plan.md#revision-order-after-the-flagship-pieces)).
-- **A new A5 edition** once the revisions are stable. The 209-page edition stays available until then.
+- **A new A5 edition** once the revisions are stable. Follow the [PDF rules](product/volume-one-public-edition.md#pdf-layout) and preserve the 209-page edition.
 
 ## Phase 3 · Promotion and expansion
 
@@ -97,7 +97,7 @@ Historical cross-reference only. M1 and M2 were superseded by the official Figma
 | Item | Thaw condition |
 | --- | --- |
 | Web print-edition viewer (facing pages, page turns) | Readers repeatedly ask to read the typeset layout on the web; the PDF link remains |
-| Store app | Returning readers repeatedly ask for something the web and PDF cannot do |
+| Mobile reader app and related products | Revisit after Phase 4, outside Beta 1 and V4. Keep fixed bars clear of device safe areas, honour the [touch target](product/volume-one-public-edition.md#accessibility), avoid hover dependencies and keep local storage behind one replaceable interface. |
 | Listening chapter (script exists) | A voice cleared for distribution and an end-to-end listening review |
 | Explanatory video and three-card short reads | Posts or readers show a passage that needs motion |
 | Topic filters | Enough reviewed chapters and readers asking to browse by question |
@@ -128,7 +128,7 @@ Visits measure access, not reading or understanding.
 
 - Try the reviewed excerpt on a phone before sharing. Decide separately on merging the trial (#78) and the seven P1 documents (#79) once each proposed head, its checks and the impact on Pages are confirmed.
 - Read both depth samples after review and decide what to expand.
-- Choose a D1 cover direction. Keep the existing cover and PDF unchanged meanwhile.
+- Choose among the revised covers after review. Keep the existing web covers and PDF unchanged meanwhile.
 - Decide when to run the [reader trial](audience/reader-trial-plan.md) with three to five readers, after T-011.
 - Check the V4 reader on a real iPhone and iPad as slices land.
 - Promotion as a whole, later and on its own time: channels, platforms and measurement are to be decided.
