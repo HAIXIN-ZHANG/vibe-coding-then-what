@@ -48,24 +48,24 @@ pages.push(...chapters.map((chapter): typeof pages[number] => [
 const frameworkPages = ['404/index.html', '_not-found/index.html'];
 // The approved static excerpt is independent of the published book and its search indexes.
 const trialFiles: Readonly<Record<string, string>> = {
-  'assets/reading.css': '8257ce8839391e05f606101f370f7113cd529777c70e6a97493c477d75ee63f6',
-  'assets/reading.js': '033e8828bb31f776d2f35a21ada849ef61259bf4b4bcb5ada6033c8026478b49',
+  'assets/reading.css': 'b47ef2256124cbcd63bef246c7439c559dec993d003640442c6e009d57927560',
+  'assets/reading.js': '69aa7bbd772f205f3676c5869c624ce248f81a274d6b9316d620b6a27dcd1b5e',
   'figures/a-page-and-a-system/browser-service-database-en.svg': '52a122fa4f37abdad14ab7d1440aab5630f421b7035a740c3186e376bbd0c981',
   'figures/a-page-and-a-system/browser-service-database.svg': '2b2d66dcf045b59b83768ee97983055f842dce3519bfa4a37b337aa4fc38e4c2',
-  'figures/a-page-and-a-system/enrolment-page-states-en.svg': '1e03001d00888404900724c4415fe66fd4a75f5ea94ce2b2161380b4a6503e2a',
-  'figures/a-page-and-a-system/enrolment-page-states.svg': '561440c561b8cbabb5456725c7afebfe197f1efee00b93c7b2d088656d164736',
-  'figures/a-page-and-a-system/enrolment-response-lost-en.svg': 'bd8cca7f6b14f362edae2377582d55f9f7de5380bd4b08b568e4b9d591e7830b',
-  'figures/a-page-and-a-system/enrolment-response-lost.svg': '78362d53c5c0c803efc2d323250f8d8f180eef9616af91a5c2b844d15747dfde',
+  'figures/a-page-and-a-system/enrolment-page-states-en.svg': 'ea9ceb62b4bb790770fc3086c0b8fb7f78202f4b5318516f4b6c19850fbefbfa',
+  'figures/a-page-and-a-system/enrolment-page-states.svg': '5a7e6e5c711c124fc633711cd330a9738c3859e01b461dfacb66d01e373abe49',
+  'figures/a-page-and-a-system/enrolment-response-lost-en.svg': 'aa44e5d2c3d16c44b9869cab918a602b666b7ec9728d0a2050bbfe324276fba6',
+  'figures/a-page-and-a-system/enrolment-response-lost.svg': '7401df4c9e32959fdc4a7a3f844d5a135b7729a1dfecc4122233975eed7e325a',
   'figures/browser-foundations/resource-execution-screen-en.svg': '951c2bfda174767578fdb07ccbacc6dbacd4c8314377893f28ffb2f5445b3589',
   'figures/browser-foundations/resource-execution-screen.svg': 'f638bd05098f0e4377910412920ae03dc9b516ce3ee25b99b34d28e85ad76aa3',
   'figures/browser-foundations/search-feedback-without-a-frame-en.svg': '384a796383d8039a40827e668195ddfee5a2a5ee5ecbd6c61048529c1d19fce6',
   'figures/browser-foundations/search-feedback-without-a-frame.svg': 'e1bec6293a6d6847237866041b284eb874d7e62d0f10ad6d4e194f86c256dfe8',
   'figures/browser-foundations/title-to-screen-en.svg': '62b83af1f01adcdf2a07456e6d615fa9a2973fc2d3ee89a484e4657061d7607b',
   'figures/browser-foundations/title-to-screen.svg': '677f963886556450dc6db1caae8b769300ee6b360077ce4d527ea6bde45aea46',
-  'index.html': '05dbac96d0dd872a84ba4feba70b2048b500be056a75dc3ec59ef35e1475f593',
-  'read/proof/a-page-and-a-system/index.html': '8bc4c30e7523ba5cdeb35db2e1ebe601b56d40b9d8c8e66506d32bb777aefc7a',
-  'read/proof/browser-foundations/index.html': '2187388e6e56c84ad887d956920f63adf9ac363713a28ce7a275b4444aec9d94',
-  'zh/read/preview-browser-foundations/index.html': 'e9014f2ca6b39c8a64e50e3720a087a3789005775f681745ea117e1a0bcb5857',
+  'index.html': 'aa3a7378cd42c338f6395a6e11c6df88a2815f2931b4c90aa952d838256eae5f',
+  'read/proof/a-page-and-a-system/index.html': '1d067cd1a704e78cd3efa0d6a71eb6f89983de8a5c17a5f4e6c214e7f870008e',
+  'read/proof/browser-foundations/index.html': '98e33e5a2dd04c62bb07d835f34204597faa36b0018445e741f62aac13b70f73',
+  'zh/read/preview-browser-foundations/index.html': '6ecedb029e5af4d911f34c0a8fcd63f47be2873e3c9b2174bc6df32030731ebf',
 };
 const trialPages = Object.keys(trialFiles).filter(file => file.endsWith('.html'));
 const actualPages = (await readdir(output, { recursive: true })).filter(file => file.endsWith('.html'));

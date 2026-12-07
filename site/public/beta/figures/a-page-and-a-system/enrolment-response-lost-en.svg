@@ -10,11 +10,12 @@
     <rect x="151" y="320" width="111" height="55" rx="9"/>
   </g>
   <path d="M21 68h99m31 0h111"/>
-  <path d="M11 107v45M11 179v72M11 278v47" stroke-dasharray="3 3"/>
+  <path d="M11 107v45M11 179v72M11 278v47" stroke-width="1"/>
   <path d="M120 101h28m-4-4 4 4-4 4"/>
   <path d="M151 273h-13" stroke-dasharray="3 3"/>
   <path d="m142 269-4 4 4 4M126 269l8 8m0-8-8 8"/>
   <g fill="var(--fig-ink, #222326)" stroke="none" font-size="13" font-family="var(--fig-font, 'Songti SC', 'Noto Serif SC', serif)">
+    <text x="6" y="22" font-size="12.5">Time</text>
     <text x="70" y="55" font-weight="700" text-anchor="middle">Browser</text>
     <text x="206" y="43" font-weight="700" text-anchor="middle">App service</text>
     <text x="206" y="61" font-weight="700" text-anchor="middle">and database</text>
