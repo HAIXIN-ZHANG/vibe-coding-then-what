@@ -1,5 +1,7 @@
 # T-017 · TypeScript maintenance sources
 
+**Historical task.** The [Bridge was retired](T-014-figma-bridge.md). References below to migrating its code on resumption are historical. No Bridge work is scheduled.
+
 ## Brief
 
 *Author request, 2 December 2026. Tech Lead approach. Base `ca252826e644f0d3e444ee71c789e761c2f928cb`.*
@@ -17,7 +19,9 @@
 
 ## Handoff
 
-**Claimed for Developer · Working.** Branch `codex/t017-typescript-20261202`, worktree `.local/worktrees/T-017`, starting at `ca252826e644f0d3e444ee71c789e761c2f928cb`. Tech Lead created the task and approach. Application source is already TypeScript; GitHub currently counts 402,217 JavaScript bytes and 297,909 TypeScript bytes. Forty-three tracked `.mjs` files provide most remaining maintained JavaScript. Inspect actual callers before changing them.
+**Merged in [#76](https://github.com/HAIXIN-ZHANG/vibe-coding-then-what/pull/76) at `9a821b9`.** The original claim and pre-migration figures follow.
+
+**Original claim.** Branch `codex/t017-typescript-20261202`, worktree `.local/worktrees/T-017`, starting at `ca252826e644f0d3e444ee71c789e761c2f928cb`. Tech Lead created the task and approach. Application source is already TypeScript; GitHub currently counts 402,217 JavaScript bytes and 297,909 TypeScript bytes. Forty-three tracked `.mjs` files provide most remaining maintained JavaScript. Inspect actual callers before changing them.
 
 ### Developer · first local candidate (historical)
 

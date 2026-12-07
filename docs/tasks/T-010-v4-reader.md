@@ -2,11 +2,11 @@
 
 ## Brief
 
-*Delivery Lead and Designer, 28 November 2026. Base: main after T-006. The author accepted the design on 28 November 2026 ([PDR-010](../decisions/pdr-010-v4-acceptance-and-edition.md)), with the edition label, browser support and English note decided at the same time.*
+*Delivery Lead and Designer, 28 November 2026. Base: main after T-006. The author accepted the reference design on 28 November 2026 ([PDR-010](../decisions/pdr-010-v4-acceptance-and-edition.md)), with the edition label, browser support and English note decided at the same time.*
 
 - **Goal.** Phase 1's reader interface is live and then frozen (roadmap rule 4). A reader on a phone or a desktop gets a book-like page and a quiet interface: one serif column, a chapter opener, a next-chapter card, a bottom sheet for contents and text settings, one style for figures, code and tables, part openers, honest status labels, and a GitHub route for reporting a problem.
 - **Executor.** Developer.
-- **First source: Figma** ([PDR-011](../decisions/pdr-011-figma-first.md)). Do not start until the author has accepted the full V4 drawing in Figma. Each slice names the snapshot it is built from.
+- **First source: Figma** ([PDR-011](../decisions/pdr-011-figma-first.md)). Each slice names its design snapshot. The local exception below does not confer final design acceptance.
 - **Backup.** [`docs/design/v4/reader-v4-design.html`](../design/v4/reader-v4-design.html). Use it for what Figma does not show. Open it in a browser. It has 39 frames with English reviewer captions, the layout and motion tables, and an acceptance table that matches the slices below. Values come from the Editorial Reader design system (author-private artifact), which since 28 November also documents the seven V4 components and the V4 sizes ([status](../design/v4-status.md#design-system-follow-up)). Its tokens are copied into the design file. If the sources disagree, the slice's Figma snapshot comes first, then the design file, then this brief. Report the conflict before building it. The PRD, accessibility rules and browser support still apply.
 - **Inputs.**
   - [PRD](../product/volume-one-public-edition.md): R01–R16.
@@ -16,7 +16,7 @@
 
 ### Slices
 
-Eight slices, one pull request each, in this order. Each slice must be accepted before the next one starts, unless the Tech Lead plans two that do not overlap and the Designer agrees. Every slice is a [checkpoint](../collaboration.md#checkpoints). Slices 1, 5 and 6 also stop after their first working screen ([stage 5.2](../roadmap.md#phase-1-milestones)).
+Eight slices, one pull request each, in this order. Each slice must be accepted before the next one starts, unless the Tech Lead plans two that do not overlap and the Designer agrees. Every slice is a [checkpoint](../collaboration.md#checkpoints). Slices 1, 5 and 6 also stop after their first working screen ([platform checks](../roadmap.md#platform)).
 
 | # | Slice | Design frames | PRD | Main files, as far as can be seen today |
 | --- | --- | --- | --- | --- |
@@ -31,7 +31,7 @@ Eight slices, one pull request each, in this order. Each slice must be accepted 
 
 ### Motion · added 30 November 2026
 
-Build the 12 effects on the [motion page](../design/v4/motion.md), each in the slice listed there. Where it changes an earlier rule, the motion page wins. That includes the header and dock in slice 2, the phone sheet in slice 5 and the cover in slice 6. In every slice, the screens at rest must still match their accepted Figma frames.
+The [motion page](../design/v4/motion.md) covers the first 12 effects. Effect 13 adds a chapter-end Continue dock to V4 only, pending Figma acceptance. Follow the [PRD](../product/volume-one-public-edition.md#accessibility) for keyboard access and reduced motion. For effects 1–12, follow the motion page where it supersedes an earlier rule. That includes the header and dock in slice 2, the phone sheet in slice 5 and the cover in slice 6. In every slice, the screens at rest must still match their accepted Figma frames.
 
 **Before slice 3 starts, the Tech Lead checks effects 2, 7 and 9** as the motion page says. If 2 or 9 fails, use a normal page load and tell the Designer.
 
@@ -94,6 +94,8 @@ The earlier reader was strong on behaviour, edge cases, accessibility and tests.
 
 ### Acceptance, per slice
 
+These gates apply to each full slice before integration. The [local trial](#approvals) does not satisfy or waive them.
+
 - `npm run check`, `npm run build:pages` and `npm run verify:export` pass. Paste the last lines of each.
 - The existing E2E suites still pass, updated only where the design changed the behaviour. Name each changed assertion and the reason.
 - New E2E coverage for the slice's states, including at least one keyboard-only path and one with reduced motion.
@@ -111,10 +113,66 @@ The earlier reader was strong on behaviour, edge cases, accessibility and tests.
 
 ## Product and design notes
 
+### Two-chapter release
+
+The [limited excerpt](../product/volume-one-public-edition.md#two-chapter-trial) has a separate release path. Full-reader acceptance remains open.
+
+1. Use the [reviewed excerpt](../product/volume-one-public-edition.md#two-chapter-trial) at `98d4e84` as the polish baseline. Do not release the earlier draft. Record the actual sharing date with the full reviewed head in the release record only. Leave the version label on the pages and do not rebuild them to add a date.
+2. Keep the trial in draft #78 and the seven P1 documents in draft #79. After Claude checks the bilingual 390 px `Trial/Polish` frames in Figma, regenerate both languages from `scripts/generate.py`. Review that source and `scripts/verify-export.ts` separately from the [18 deployed files](../product/volume-one-public-edition.md#two-chapter-trial). Exclude private paths and local inputs from the public branch. The earlier 19-path diff predates the generator. List the new diff and explain any changes to the export count. Verify 320 px, all six themes, keyboard navigation and VoiceOver on the theme button. Obtain first review and Claude’s recheck before asking to push. Exclude other chapters and manuscript sources.
+3. Before sharing, the author opens Chinese chapter 1 on a phone, enlarges and closes figure 1-1, switches to dark mode, visits chapter 2 and returns. Record this separately from full Safari acceptance.
+4. After green PR checks, inspect the exact diff and give the author the full head, all paths, CI results and Pages publication effect. Wait for explicit merge and automatic deployment consent. After release verify all four public pages and the deployed SHA in `release.json` before handing over links. Associate feedback with the version actually read.
+
+## Approvals
+
+| Date (Perth) | Author decision | Scope | Told to |
+| --- | --- | --- | --- |
+| 3 December 2026 | Begin local V4 implementation | Reconcile with the accepted design before full integration. | Tech Lead |
+| 4 December 2026 | Prepare chapters 1 and 2 only, fix the review findings and update the documentation | Local bilingual Pages candidate and checks only. No push, PR, release or deployment. | Tech Lead |
+| 5 December 2026 | Finish the reader-facing Beta 1 excerpt before broader reader work | Identify the excerpt and author, mark the end of chapter 2 and invite feedback through the person who shared the book. Keep the four pages and eighteen trial files. Local only. | Tech Lead |
+| 6 December 2026 | Use the GitHub Pages project path `/beta/` for the two-chapter trial. | A trial-only PR may open after R1 corrections, Tech Lead review and Claude recheck. No merge, publication or deployment approval. | Tech Lead |
+| 6 December 2026 · later clarification | Keep R1 and P1 in separate PRs. Ask before pushing either branch. | For R1, obtain fresh push consent after Claude’s recheck and before opening the PR. The earlier choice of route grants no push permission. Merge and automatic publication still need separate approval. | Tech Lead |
+| 6 December 2026 · after R1 recheck | Push the reviewed heads and open two separate draft PRs. | R1 `619d014` and P1 `2dbca18` only. No later revisions, merge or deployment authorised. | Tech Lead |
+| 7 December 2026 | Proceed locally with the trial polish, including the generator in this round. | Recheck the new candidate. Push, merge and deployment each require separate author approval. | Tech Lead |
+
 ## Handoff
+
+**6 December · draft PRs.** The three CI checks passed on each original draft head, R1 #78 at `619d014692166e0ca8c8af5d72befef646ae321a` and P1 #79 at `2dbca18df4f5861849d254f9109a9dc79bb82a92`. The documentation workflow skipped browser testing for #79. Neither PR has merged or been released. The [later source review](#review) covers a separate local revision. The earlier CI applies only to the original draft heads. Recheck changed content and run CI on any new head.
+
+**4 December · limited trial.** Developer owns the local build on `codex/t010-pages-trial-20261204` from `f72d9a7`. Tech Lead checks the [trial scope](../product/volume-one-public-edition.md#two-chapter-trial), explicit themes under a dark system preference, history restoration and return to the original figure after reflow. Verify root and project-prefix exports independently. Keep authorisation to publish separate.
+
+**5 December · Developer · Beta 1 handoff.** The four excerpt pages identify the chapter and credit the author in the page language. Chapter 2 marks the end of the excerpt and asks readers to point out an unclear passage to the person who shared the book. The site collects no feedback. Removed four unavailable or repeated return lines from the excerpt. Chapter 2 retains the working Previous chapter link in both languages, and the other article text and links remain intact.
+
+The updated pages and stylesheet were checked in a separate copy of the frozen Pages export. The verifier accepted the four trial pages and eighteen exact files, alongside 62 existing pages and 6,911 existing local links and assets. Chrome at 320 px checked direct entry to both chapter 2 pages, labels and bylines, chapter and language links, and native chapter navigation with scripting disabled. The source manuscripts, SVGs, trial script and prior exports remain untouched. No new site build, root export run, Safari or physical-device pass, hosted CI, or publication for this increment. Independent review is pending.
 
 ## Panel
 
 ## Review
+
+**6 December 2026 · 23:09 Perth · R1 sources · Claude · Pass.** At `98d4e848a3b9d0f6d3f3a9a3e92a76fe9e37319e`, the four HTML pages and four verifier digests changed from `619d014`. Both languages dropped the C4 aside and the duplicate chapter 2 reading list. The judgement question, version label and inline references remain. This was a Git review only. No new CI, browser or device check. The subsequent polish requires separate review. The 7 December approval brings the generator forward from Beta 2.
+
+
+**6 December 2026 · 19:16 Perth · R1 · Claude (Final Reviewer) · Pass.** Reviewed `codex/r1-pages-preview-20261206` at `619d014692166e0ca8c8af5d72befef646ae321a` against `f72d9a7ff0497ef2899c73c36f49c14ff857b55a`. The 19 files were the 18 trial files and `scripts/verify-export.ts`, with no documents. Only the four HTML pages changed inside the previous trial package. Both chapter 1 openings stand alone and match the bilingual manuscript revisions at `878590e1362eec648f083ece946829f15959d9ab`. Both chapter 2 endings include the judgement question and the version label.
+
+At 375 px in Chrome, the pages retained `noindex, nofollow` and had no horizontal scroll. The version label measured about 6:1 against white. Safari, physical devices and hosted CI were not checked in this review. The author's phone check remains outstanding. The reviewer accepted the version label alone. When shared, record the actual date and full head as described in the [release steps](#two-chapter-release).
+
+The 19:16 review originally deferred the generator until before Beta 2. The 7 December decision above supersedes that timing. This pass gave no push, merge or release authority.
+
+### Earlier review evidence
+
+The entries below preserve what was known at each check. The 19:16 verdict supersedes their pending review and on-page date instructions.
+
+**6 December · R1 corrections · Tech Lead · First reviewed.** Local candidate `619d014692166e0ca8c8af5d72befef646ae321a` against `f72d9a7ff0497ef2899c73c36f49c14ff857b55a`. All four HTTP responses returned 200 and matched the candidate bytes. Against the previous excerpt, the complete chapter 1 HTML change in each language was the revised paragraph. Chapter 2 changed only the feedback question and Preview 1 label in each language. All fourteen assets were unchanged. Four expected hashes changed in the verifier.
+
+Local Pages verification confirmed four pages and eighteen exact files. Chrome at 320 px covered both languages. No physical device, Safari or hosted CI check. The generator accepts the sharing date, which remains pending until the actual sharing day. Recheck the exact dated output if regenerated. Awaiting Final Reviewer recheck.
+
+**6 December · R1 · Claude · Pass with follow-ups on `bc5c1ccbb435cdfe3f894eed8721e5cf47d0fa71`.** The checked Pages copy contained four pages and eighteen trial files. Chrome at 375 px under a dark system preference showed no horizontal spill across six themes. Lead and caption contrast was 5.88–8.31:1, body contrast 13.4–15.3:1. This was a spot check of an existing export. No rebuild, physical device, Safari, rotation or history retest. This verdict covers the previous excerpt only. The [three corrections](#two-chapter-release) need their own recheck.
+
+**5 December · Tech Lead · Local excerpt increment ready for independent review.** Checked the seven-file change from 70be3cf to 6421ecf. All four served pages matched the candidate. Comparing each article after removing the new scope line and the prior trailing return paragraph preserved the original article bytes and all distinct link destinations. The two second chapters each lost one duplicate link and kept the live previous link. Checked the eighteen asset digests and reviewed the narrow Chrome evidence. No new manuscript revision, full-reader acceptance, fresh build, physical device review or publication is implied. The author has already read the book and requested deeper technical explanations. Assess that editorial work separately from the excerpt controls.
+
+**4 December · Tech Lead · Ready for acceptance, local excerpt only.** Reviewed Developer commit `18ca9132a804fe63d891279a7eab4b8392efa2f9` against the two-chapter scope. Root and Pages builds verified the existing 62 site pages and 6,911 links and assets, plus four trial pages. The verifier checks the exact 18 trial files, their hashes and internal targets. Separate copies with an extra file or a modified page were both rejected.
+
+Chrome on macOS reproduced and verified the fixes. Under a dark OS preference, White now renders white. Paper lead text improved from 1.93:1 to 6.55:1. Back and Forward kept the control and rendered theme consistent. At 320 × 600 resized to 600 × 320, Escape and the close button returned focus to a visible figure trigger. The original scroll offset remained intact without a resize. Measure after the native close event, since focus can return earlier. All twelve localised figures opened, enlarged and returned to their triggers.
+
+No change to prose or SVG bytes. One whitespace-only line from the English chapter 2 SVG remains in both the original and its inline copy. Safari, physical devices, the full browser suite, hosted CI and live deployment were not checked for this candidate. Independent review remains queued.
 
 ## Integration

@@ -8,78 +8,45 @@ This repository holds three works by one author and the website where they are r
 
 The repository slug and published URLs keep the old name, `vibe-coding-then-what`.
 
-The [roadmap](docs/roadmap.md) sets the order of work, the [decision records](docs/decisions/README.md) explain the choices, and the [task queue](docs/tasks/README.md) holds the work.
-
 ## Roles and groups
 
-The author is the final authority on goals, voice, scope and publication. The AI roles form two groups:
-
-- **Direction and acceptance:** PM, Designer and Final Reviewer;
-- **Execution:** Tech Lead, Developer, Visual Designer and Writer.
-
-**Each role is assigned to an AI tool.** One, two or more tools can share the roles ([PDR-008 amendment](docs/decisions/pdr-008-roles-and-modes.md#amendment--assign-tools-by-role-1-december-2026)). These rules name no particular AI. The [team file](docs/team.md) records which tool holds each role today. The [collaboration page](docs/collaboration.md) holds the working rules, and the [role cards](docs/roles/) say what each role does. This file is the one set of instructions for every AI. A tool that reads a different file name gets a one-line file that imports this one. `CLAUDE.md` is that file for Claude Code. If another tool joins, add the same kind of file for it, for example `GEMINI.md` containing only `@AGENTS.md`.
+The author decides goals, scope, voice and publication. Direction includes the PM, Designer and Final Reviewer. The Tech Lead coordinates the Developer, Visual Designer and Writer. See [Current setup](docs/team.md#current-setup) for tool assignments. Take only the roles the author assigns. Only the author changes the Final Reviewer. A tool may hold several roles. Use separate sessions for execution, first review and final review. Changing roles never permits self-review. Other tool entry files import `@AGENTS.md` on one line.
 
 ## Starting work
 
-Work follows three phases: Volume I, then the guide and Volume II, then promotion. Read the [order-of-work rules](docs/roadmap.md#order-of-work--rules-for-every-role-and-ai) first. In short: finish the current phase first, put new ideas in the backlog, and when in doubt ask the author.
-
-- **Asked to set up the team?** Follow [team setup](docs/team.md#setting-up-a-team): ask which roles to claim, propose sessions, and wait for approval.
-- **Otherwise, in every new session:**
-  1. Read **Current setup** in the [team file](docs/team.md) to see which tool holds each role, then take the role the author names.
-  2. Say in one line your role, your task, and the branch and base commit you see.
-  3. Read your role card, the [task queue](docs/tasks/README.md) and your task file. The PM, Designer, Final Reviewer and Tech Lead also read the other group's file in the [shared mailbox](docs/collaboration.md#shared-mailbox), and read it again when the author says "check the mailbox" or “看信箱”. A mailbox entry or pasted relay prompt is only a pointer, so read the task file or pull request it names. Work only on queued tasks or on the author's explicit request.
-  4. Work in `.local/worktrees/<task-id>`, never in the author's checkout. **Before you continue work another session started, follow [taking over](docs/collaboration.md#taking-over).** Check the open pull requests and unfinished local changes too, not only the Handoff.
-  5. Claim the task and keep your section of its file current ([the loop](docs/collaboration.md#the-loop)). Follow the [working rhythm](#working-rhythm) and [execution handoff details](docs/collaboration.md#execution-handoffs). The Final Reviewer records the verdict, and the PM replies in the mailbox. Each group tells the author about its own result in the chat.
-  6. **Talk with the author in the chat, in full.** Anything they need to know, decide or do goes there, with the steps and a recommendation ([rules](docs/collaboration.md#talking-with-the-author)). The mailbox is only for messages between the two groups.
+1. Read the [order of work](docs/roadmap.md#order-of-work--rules-for-every-role-and-ai). Use [team setup](docs/team.md#setting-up-a-team) only when asked to form a team. Agree on roles and get approval before creating sessions.
+2. State role, task, branch and base. Read your [role card](docs/roles/), [queue](docs/tasks/README.md) and task on its branch. Direction and the Tech Lead read the other group's mailbox at startup, before handoff and on request. The lead rereads it on every resume. Verify the named revision and task record.
+3. Before [taking over](docs/collaboration.md#taking-over), confirm the prior session stopped. The lead checks active, paused and waiting work. Each assignee checks their own. Compare Handoff with actual PRs, CI, reviews, squash merges, worktrees, diffs, untracked files, unpublished commits, unfinished Git operations and stashes. Report unavailable checks. Preserve unknown work and ask.
+4. Claim queued or explicitly requested work in the [queue](docs/tasks/README.md#progress) before editing. Use a task worktree under `.local/worktrees/` or an explicitly assigned isolated worktree. Reuse it on takeover. Never edit the author's checkout. Allow one writer per deliverable or shared file. Approved independent slices or chapters may proceed in parallel.
 
 ## Working rhythm
 
-The author set this on 2 December 2026, to cut stops and hand-offs that stall.
+The 6 December P1 rules below supersede older status names, repeated reports and routine review stops in [collaboration](docs/collaboration.md). The [four progress facts](docs/tasks/README.md#progress) are recorded separately.
 
-- **Report to the Tech Lead yourself.** The Developer, Visual Designer and Writer message the Tech Lead directly when a step is done, when they are blocked and before their allowance runs out. They also update their own line in the local `mailbox/execution-status.md`. A Handoff alone is not a report.
-- **The Tech Lead keeps the work moving.** It waits for the result of work it assigns, reviews it, then assigns the next step. Before ending its own turn, it checks every session's status. If a session is stuck or out of allowance, it moves the work to another session. That session first checks the Handoff, the pull requests and any unfinished local changes. It never reviews its own work, and asks the author only for decisions or actions, all at once.
-- **Review first, then ask the direction group.** Every request carries the Tech Lead's own verdict and evidence, and its recommendation for any open question. A claim that something was checked says how: commands, files, lines and results. A sample is never described as a full check.
-- **Work in segments.** Inside a segment, each step gets the Tech Lead's first review and work continues. At the end of the segment, the Tech Lead sends the direction group one mailbox request covering all of it. The direction group may watch the mailbox, so the author does not need to relay it.
-- **Decide low-risk steps yourself.** The Tech Lead does not wait for the direction group before read-only checks, diagnostics, local code changes, local tests or rework inside the agreed scope. It decides them, reviews the results and records them.
-- **Low-risk Figma steps the author approved in advance** (2 December 2026): read-only checks and snapshots, reloading the same confirmed file, and saving a named version in it. These need no new approval. Drawing, deletion, clean-up, recovery and unlocking still follow the rules below.
-- **Leave a note when you stop to wait.** Before ending a turn that waits for the direction group, the author or an allowance, tell the author in the chat in one line: who you are waiting for, what for, and what the author needs to do. Each time the Tech Lead resumes, it first reads the direction group's mailbox file.
-- **The direction group may ping the execution chat.** After replying in the mailbox, the direction group may post one fixed line in the Tech Lead's chat, through the author's own app: “Claude 已回复，请看信箱 HH:MM 版”. It never sends anything else or approves anything there, and it never overwrites a message the author is typing.
-- **Stop and wait only for:**
-  - deletion, clean-up, recovery or unlocking in Figma or the repository;
-  - a push, pull request, merge, publication, deployment, payment, installation, CI change or access change;
-  - the author's design reviews;
-  - a blocking problem still there after two fixes, or a change to scope, style or new copy.
+- **Deliver.** Work through the agreed checks. Report directly to the lead at delivery, a blocker or a quota warning. Update your own `mailbox/execution-status.md` row and [Handoff](docs/collaboration.md#execution-handoffs) with the revision, attempts, gaps, unsaved or unpublished work and next action. Save a safe checkpoint before stopping.
+- **Review.** The lead checks the actual work against every requirement, returns defects directly and keeps independent work moving. Check every session before stopping. Reassign stalled work after takeover. Escalate a blocker still present after two fixes.
+- **Route by impact.** After lead review, routine local work, inventories, internal plans, documentation and local tools can proceed without waiting for Claude. For a permitted merge all other gates still apply. List routine work once per segment for later sampling. The Final Reviewer must review manuscripts, reader-visible UI and figures, security-sensitive code, outlines and product direction. Route mixed changes through the stricter review. Keep [independence safeguards](docs/collaboration.md#independence) and separate author checks. If the reviewing tool helped make high-risk work, get an uninvolved tool to check it first or ask the author to decide on the disclosed gap. Record any non-independent verdict.
+- **Keep evidence in the task.** Record direct [approvals](docs/collaboration.md#hand-off-rules), execution evidence and review once in their own sections. Each [mailbox](docs/collaboration.md#shared-mailbox) direction fits one screen of open pointers only. Link the task, revision and next decision. Remove resolved pointers. Never put evidence, credentials or author instructions there. The optional “Claude 已回复，请看信箱 HH:MM 版” reminder never interrupts typing or grants permission.
+- **Talk to the author in chat.** Bundle decisions with options, recommendation and impact. Give steps and expected reply for actions. Before waiting, say who owes what and what the author should do.
 
 ## Design and private material
 
-- **Figma is always the first source for frontend design** ([PDR-011](docs/decisions/pdr-011-figma-first.md)). Change a design in Figma before changing code, and build only from an accepted Figma design. T-010 waits for the author to accept all of V4 there. The Designer supplies the proposal and references, the Visual Designer draws, and the author accepts ([PDR-013](docs/decisions/pdr-013-design-split.md)). V4 is drawn from [`docs/design/v4/reader-v4-design.html`](docs/design/v4/reader-v4-design.html) ([status](docs/design/v4-status.md)), which is the backup once V4 is accepted.
-- The author's design system is private. A git-ignored local copy, never committed, lives in `.local/design-system/` in the **author's main checkout**. Worktrees do not contain it: from `.local/worktrees/<task-id>/`, read it at `../../design-system/`.
+Change [Figma first](docs/decisions/pdr-011-figma-first.md). The Designer proposes, the Visual Designer draws via the [official connection](docs/design/v4/figma-plan.md#current-route), and the author accepts. Use the [HTML](docs/design/v4/reader-v4-design.html) as a reference. Follow the [local exception and integration checks](docs/roadmap.md#platform). Keep the author's private design system in the main checkout's ignored `.local/design-system/`.
+
+Within the approved scope the lead may decide read-only checks, local code, tests and rework. In the same confirmed Figma file the authorised tool may read, take snapshots, reload and save named versions. Confirm separate authority for drawing, recovery, unlocking and clean-up.
 
 ## Where documents live
 
-The author's final rule is to keep project information in a few places, and to merge old documents as the work goes on (1 December). **[T-015](docs/tasks/T-015-consolidate-history.md) moves it into four main documents:**
+Keep working rules here, requirements and lasting decisions in the [PRD](docs/product/volume-one-public-edition.md), priorities in the [roadmap](docs/roadmap.md), and technical standards in `docs/engineering.md` once migrated. Link rather than copy. Existing sources apply until superseded.
 
-| Document | Holds |
-| --- | --- |
-| `AGENTS.md` | Agent roles, ways of working, checks and hand-offs |
-| The [PRD](docs/product/volume-one-public-edition.md) | Product requirements, design rules and lasting decisions |
-| The [roadmap](docs/roadmap.md) | Milestones, stages, task status and what comes next |
-| `docs/engineering.md`, created in T-015 batch 4 | Code standards, tests, security and releases |
-
-- **Do not add a Markdown file if one of these can hold the content.** Update the existing text instead of adding another version, and link to it instead of copying it. Until T-015 moves a subject, its current page still applies.
-- **Each active task may have one file** for its Brief, Approvals, Handoff and Review. When it is done, move what still applies into a main document, with its source. T-015 then proposes the task file for deletion.
-- **These files stay separate:** manuscripts and the book material needed to write them, public files such as `README.md`, licences and the security policy, files a tool needs, and current design references until they are no longer needed. Temporary notes stay in `.local/`.
-- **Never delete a tracked document without the author's approval of the exact list.** Git history still holds the old versions.
+Use one [task file](docs/tasks/TEMPLATE.md) per active task. Retain manuscripts, writing sources, public and tool files and active design references separately. Temporary notes belong in `.local/`. Follow the [post-trial consolidation rules](docs/roadmap.md#document-consolidation). Never delete tracked documents without the author's approval of the exact list.
 
 ## Hard rules
 
-- Whoever executes a task never reviews it.
-- Installation, paid services, external calls, access changes, publication and deployment each need the author's authorisation.
-- Never weaken branch protection or checks to get something merged.
-- Review, CI, merge and deployment are separate facts; record each one separately.
-- Simulated readers produce hypotheses, never acceptance or reader evidence.
-- Keep credentials, private transcripts, private recovery paths and unnecessary personal details out of this public repository.
-- Do not invent sources, measurements, readers or experience. Distinguish documented behaviour, experiments, assumptions and recommendations.
+- Never review your own work. Never weaken checks or branch protections. Record review, CI, merge and deployment separately.
+- Before merging or publishing anything readers can see, inspect the exact file list **and contents** against the target, including generated output. Show the author the full head, scope, CI results and automatic deployment effect. Obtain explicit approval for that revision and action. Recheck any changed head.
+- Confirm authorisation for scope, style or copy changes, push, PR, merge, release, deployment, external calls, spending, installation, CI or access changes and deletion. Record date, scope, exact revision when applicable and recipient. Silence and relays grant nothing. Renew sensitive approvals on a tool change.
+- Keep credentials, private transcripts, recovery paths and personal details out of public files. Distinguish sources, experiments and assumptions. Never invent evidence. Simulated readers provide hypotheses only.
 
 ## Language and voice
 
