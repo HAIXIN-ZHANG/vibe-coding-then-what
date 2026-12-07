@@ -247,7 +247,11 @@ html[data-theme="dark"] .chapter-layout {
   inset-inline-end: 0;
   box-sizing: border-box;
   inline-size: 208px;
+  max-block-size: calc(100dvh - var(--reader-sticky-header) - 8px);
   padding: 6px;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-padding-block: 6px;
   border: 1px solid var(--colors-border-default);
   border-radius: 14px;
   background: var(--colors-bg-surface);

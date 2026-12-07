@@ -48,8 +48,8 @@ pages.push(...chapters.map((chapter): typeof pages[number] => [
 const frameworkPages = ['404/index.html', '_not-found/index.html'];
 // The approved static excerpt is independent of the published book and its search indexes.
 const trialFiles: Readonly<Record<string, string>> = {
-  'assets/reading.css': 'b47ef2256124cbcd63bef246c7439c559dec993d003640442c6e009d57927560',
-  'assets/reading.js': '69aa7bbd772f205f3676c5869c624ce248f81a274d6b9316d620b6a27dcd1b5e',
+  'assets/reading.css': 'edbaa56520a27aec1cdc2765850b39e8fc003a845622009cd306aebe7eff07d9',
+  'assets/reading.js': '048b6425e685fde13bd494a00acc7532e24ab704cee066e06daf62830d2b5fb4',
   'figures/a-page-and-a-system/browser-service-database-en.svg': '52a122fa4f37abdad14ab7d1440aab5630f421b7035a740c3186e376bbd0c981',
   'figures/a-page-and-a-system/browser-service-database.svg': '2b2d66dcf045b59b83768ee97983055f842dce3519bfa4a37b337aa4fc38e4c2',
   'figures/a-page-and-a-system/enrolment-page-states-en.svg': 'ea9ceb62b4bb790770fc3086c0b8fb7f78202f4b5318516f4b6c19850fbefbfa',

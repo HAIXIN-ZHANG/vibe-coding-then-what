@@ -24,6 +24,14 @@
     selected = choice;
   }
 
+  function chooseTheme(choice) {
+    applyTheme(choice);
+    try {
+      window.localStorage.setItem(key, choice.dataset.value);
+      temporary = false;
+    } catch { temporary = true; }
+  }
+
   function restoreTheme() {
     if (temporary) return;
     try {
@@ -60,11 +68,7 @@
   palette.addEventListener('click', event => {
     const choice = event.target.closest('[role=radio]');
     if (!choice) return;
-    applyTheme(choice);
-    try {
-      window.localStorage.setItem(key, choice.dataset.value);
-      temporary = false;
-    } catch { temporary = true; }
+    chooseTheme(choice);
     closePalette(true);
   });
 
@@ -75,7 +79,7 @@
       closePalette(true);
       return;
     }
-    const index = choices.indexOf(document.activeElement);
+    const index = choices.indexOf(selected);
     const last = choices.length - 1;
     let next;
     switch (event.key) {
@@ -97,7 +101,9 @@
         return;
     }
     event.preventDefault();
-    focusChoice(choices[next]);
+    const choice = choices[next];
+    chooseTheme(choice);
+    focusChoice(choice);
   });
 
   document.addEventListener('focusin', event => {

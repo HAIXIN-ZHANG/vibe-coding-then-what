@@ -181,23 +181,24 @@ def render_dialog(source, lang):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Verify the four HTML files without rewriting them.")
+    parser.add_argument("--check", action="store_true", help="Check generated markup and line endings without rewriting the four HTML files.")
     args = parser.parse_args()
     pending = []
     for name, lang, number in PAGES:
         page = BETA / name
-        original = page.read_text(encoding="utf-8")
-        source = render_opener(render_header(original, lang), lang, number)
+        original = page.read_bytes()
+        source = original.decode("utf-8").replace("\r\n", "\n")
+        source = render_opener(render_header(source, lang), lang, number)
         source = render_figures(source, page, lang, number)
         if number == 2:
             source = render_finish(source, lang)
-        source = render_dialog(source, lang)
+        source = render_dialog(source, lang).encode("utf-8")
         if source != original:
             pending.append((page, source))
     if args.check and pending:
         parser.exit(1, "Preview needs regeneration: " + ", ".join(str(page.relative_to(BETA)) for page, _ in pending) + "\n")
     for page, source in pending:
-        page.write_text(source, encoding="utf-8", newline="\n")
+        page.write_bytes(source)
     print(f"Verified {len(PAGES)} preview pages" if args.check else f"Regenerated {len(pending)} preview pages")
 
 
