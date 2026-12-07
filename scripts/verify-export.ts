@@ -46,8 +46,31 @@ pages.push(...chapters.map((chapter): typeof pages[number] => [
   `${chapterPath(chapter.entry).slice(1)}index.html`, 'zh-CN', `${chapter.title} | 用 AI 写代码：能跑，然后呢？`, alternateLocalePath(chapterPath(chapter.entry), 'zh'),
 ]));
 const frameworkPages = ['404/index.html', '_not-found/index.html'];
+// The approved static excerpt is independent of the published book and its search indexes.
+const trialFiles: Readonly<Record<string, string>> = {
+  'assets/reading.css': 'edbaa56520a27aec1cdc2765850b39e8fc003a845622009cd306aebe7eff07d9',
+  'assets/reading.js': '048b6425e685fde13bd494a00acc7532e24ab704cee066e06daf62830d2b5fb4',
+  'figures/a-page-and-a-system/browser-service-database-en.svg': '52a122fa4f37abdad14ab7d1440aab5630f421b7035a740c3186e376bbd0c981',
+  'figures/a-page-and-a-system/browser-service-database.svg': '2b2d66dcf045b59b83768ee97983055f842dce3519bfa4a37b337aa4fc38e4c2',
+  'figures/a-page-and-a-system/enrolment-page-states-en.svg': 'ea9ceb62b4bb790770fc3086c0b8fb7f78202f4b5318516f4b6c19850fbefbfa',
+  'figures/a-page-and-a-system/enrolment-page-states.svg': '5a7e6e5c711c124fc633711cd330a9738c3859e01b461dfacb66d01e373abe49',
+  'figures/a-page-and-a-system/enrolment-response-lost-en.svg': 'aa44e5d2c3d16c44b9869cab918a602b666b7ec9728d0a2050bbfe324276fba6',
+  'figures/a-page-and-a-system/enrolment-response-lost.svg': '7401df4c9e32959fdc4a7a3f844d5a135b7729a1dfecc4122233975eed7e325a',
+  'figures/browser-foundations/resource-execution-screen-en.svg': '951c2bfda174767578fdb07ccbacc6dbacd4c8314377893f28ffb2f5445b3589',
+  'figures/browser-foundations/resource-execution-screen.svg': 'f638bd05098f0e4377910412920ae03dc9b516ce3ee25b99b34d28e85ad76aa3',
+  'figures/browser-foundations/search-feedback-without-a-frame-en.svg': '384a796383d8039a40827e668195ddfee5a2a5ee5ecbd6c61048529c1d19fce6',
+  'figures/browser-foundations/search-feedback-without-a-frame.svg': 'e1bec6293a6d6847237866041b284eb874d7e62d0f10ad6d4e194f86c256dfe8',
+  'figures/browser-foundations/title-to-screen-en.svg': '62b83af1f01adcdf2a07456e6d615fa9a2973fc2d3ee89a484e4657061d7607b',
+  'figures/browser-foundations/title-to-screen.svg': '677f963886556450dc6db1caae8b769300ee6b360077ce4d527ea6bde45aea46',
+  'index.html': 'aa3a7378cd42c338f6395a6e11c6df88a2815f2931b4c90aa952d838256eae5f',
+  'read/proof/a-page-and-a-system/index.html': '1d067cd1a704e78cd3efa0d6a71eb6f89983de8a5c17a5f4e6c214e7f870008e',
+  'read/proof/browser-foundations/index.html': '98e33e5a2dd04c62bb07d835f34204597faa36b0018445e741f62aac13b70f73',
+  'zh/read/preview-browser-foundations/index.html': '6ecedb029e5af4d911f34c0a8fcd63f47be2873e3c9b2174bc6df32030731ebf',
+};
+const trialPages = Object.keys(trialFiles).filter(file => file.endsWith('.html'));
 const actualPages = (await readdir(output, { recursive: true })).filter(file => file.endsWith('.html'));
-assert.deepEqual(actualPages.sort(), [...pages.map(([page]) => page), ...frameworkPages].sort(), 'Unexpected public page inventory');
+assert.deepEqual(actualPages.sort(), [...pages.map(([page]) => page), ...frameworkPages, ...trialPages.map(page => 'beta/' + page)].sort(),
+  'Unexpected public page inventory');
 let checked = 0;
 
 function attributes(tag: string): Record<string, string> {
@@ -247,6 +270,40 @@ for (const [page, language, title, alternatePath] of pages) {
     checked += 1;
   }
 }
+
+const trialRoot = path.join(output, 'beta');
+const exportedTrial = await readdir(trialRoot, { recursive: true, withFileTypes: true });
+const trialPaths = exportedTrial.filter(entry => !entry.isDirectory());
+assert.ok(trialPaths.every(entry => entry.isFile()), 'The trial export must contain regular files only');
+assert.deepEqual(trialPaths.map(entry => path.relative(trialRoot, path.join(entry.parentPath, entry.name))).sort(),
+  Object.keys(trialFiles).sort(), 'Unexpected file in the public trial');
+const trialHtml = new Map<string, string>();
+for (const [file, hash] of Object.entries(trialFiles)) {
+  const bytes = await readFile(path.join(trialRoot, file));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), hash, `Trial file differs from the reviewed artifact: ${file}`);
+  if (trialPages.includes(file)) trialHtml.set(file, bytes.toString('utf8'));
+}
+
+const trialOrigin = 'https://static.invalid';
+const trialPrefix = basePath + '/beta/';
+for (const [page, html] of trialHtml) {
+  const url = new URL(trialPrefix + page.slice(0, -'index.html'.length), trialOrigin);
+  for (const [, tagName, tag] of html.matchAll(/<(a|script|link)\b([^>]*)>/g)) {
+    const attrs = attributes(tag);
+    const reference = tagName === 'script' ? attrs.src : attrs.href;
+    assert.ok(reference, `Trial ${page}: missing URL on ${tagName}`);
+    if (tagName === 'a' && reference.startsWith('https://')) continue; // Authored public citations.
+    assert.doesNotMatch(reference, /^(?:[a-z][a-z0-9+.-]*:|\/)/i, `Trial ${page}: expected a relative URL`);
+    const target = new URL(reference, url);
+    assert.ok(target.origin === trialOrigin && target.pathname.startsWith(trialPrefix) && !target.search,
+      `Trial ${page}: URL escaped the trial: ${reference}`);
+    const destination = target.pathname.slice(trialPrefix.length) + (target.pathname.endsWith('/') ? 'index.html' : '');
+    assert.ok(Object.hasOwn(trialFiles, destination), `Trial ${page}: missing destination ${reference}`);
+    if (target.hash) assert.ok(trialHtml.get(destination)?.includes(`id="${decodeURIComponent(target.hash.slice(1))}"`),
+      `Trial ${page}: missing fragment ${reference}`);
+  }
+}
+console.log(`Static trial verified: ${trialPages.length} pages, ${trialPaths.length} exact files, prefix=${trialPrefix}`);
 
 const sectionCounts: Partial<Record<'en' | 'zh', number>> = {};
 for (const locale of ['en', 'zh'] as const) {
