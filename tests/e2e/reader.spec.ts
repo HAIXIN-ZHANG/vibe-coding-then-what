@@ -5,6 +5,7 @@ import { accentOptions } from '../../site/theme/runtime.ts';
 import { loadBook } from '../../site/content/load-book.ts';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
+import { localEntries } from '../../site/content/local-edition.ts';
 import { chapterManifest, chapterPath, legacyHeadingAliases, type ChapterEntry } from '../../site/content/manifest.ts';
 import { withBasePath } from '../../site/config/deployment.ts';
 import { getMessages, type Locale } from '../../site/config/i18n.ts';
@@ -103,9 +104,9 @@ test('mobile outline stays nearby without shifting position on opening or hiding
   for (const width of [390, 320]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto(at(chapterPath(g01)));
-    const summary = page.locator('.mobile-outline summary');
+    const summary = page.locator('.reader-outline summary');
     await summary.click();
-    const target = page.locator('.mobile-outline').getByRole('link', { name: '时间：先发生什么，用户要等到哪里？', exact: true });
+    const target = page.locator('.reader-outline').getByRole('link', { name: '时间：先发生什么，用户要等到哪里？', exact: true });
     const hash = decodeURIComponent((await target.getAttribute('href'))!.slice(1));
     await target.click();
     const heading = page.locator(`[id="${hash}"]`);
@@ -401,7 +402,7 @@ test('entry, truthful availability, approved chapters, previous/next and static 
   const missing = await request.get(at('/not-a-reviewed-chapter/'));
   expect(missing.status()).toBe(404);
   const body = await missing.text();
-  expect(body).toContain('Page not found'); expect(body).toContain('这一页还没找到');
+  expect(body).toContain('This page seems to have wandered off'); expect(body).toContain('这一页好像走丢了');
 });
 
 test('Chinese search uses the real prefixed resource, native heading focus and Escape return', { tag: '@smoke' }, async ({ page, baseURL }) => {
@@ -424,11 +425,11 @@ test('Chinese search uses the real prefixed resource, native heading focus and E
   await dialog.getByRole('searchbox').press('Enter');
   await expect(page).toHaveURL(destination.href);
   await expect(page.locator(`[id="${headingId}"]`)).toBeFocused();
-  await expect(page.locator('dialog')).not.toBeVisible();
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
   const reopened = await openSearch(page);
   await reopened.getByRole('searchbox').fill('报名');
   await reopened.getByRole('searchbox').press('Escape');
-  await expect(page.locator('.search-trigger')).toBeFocused();
+  await expect(page.getByRole('button', { name: '搜索章节', exact: true })).toBeFocused();
   await openSearch(page);
   await expect(page.getByRole('searchbox')).toHaveValue('报名');
 });
@@ -514,11 +515,11 @@ test('English search is honest and never fetches another-language corpus', { tag
   expect(await hits.evaluateAll(links => links.map(link => (link as HTMLAnchorElement).pathname))).toEqual(expect.arrayContaining([at(chapterPath(browserChapter, 'en'))]));
   for (const href of await hits.evaluateAll(links => links.map(link => (link as HTMLAnchorElement).pathname))) expect(fullTexts).toContain(href);
   await dialog.getByRole('searchbox').fill('unfindable-zzzz');
-  await expect(dialog).toContainText('No matching published content');
+  await expect(dialog).toContainText('No results for “unfindable-zzzz” in English');
   await expect(dialog.locator('.search-results a')).toHaveCount(0);
   expect(resources.length).toBeGreaterThan(0);
   expect(resources.every(url => url.includes('/search-index/en.json'))).toBe(true);
-  await dialog.getByRole('link', { name: /Browse English chapters/ }).click();
+  await dialog.getByRole('link', { name: 'Open contents', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(getMessages('en').directory.title);
   await expect(page).toHaveURL(new RegExp(`${at('/read/')}$`));
 });
@@ -570,8 +571,8 @@ test('appearance separates System/Light/Dark and persists explicit choices acros
   await page.setViewportSize({ width: 320, height: 900 });
   await expect(page.locator('.appearance-panel')).not.toBeVisible();
   await expect(page.locator('.appearance-trigger')).toBeFocused();
-  await page.locator('.mobile-outline summary').click();
-  const mobileTarget = page.locator('.mobile-outline a').last();
+  await page.locator('.reader-outline summary').click();
+  const mobileTarget = page.locator('.reader-outline a').last();
   await mobileTarget.click();
   expect(await page.locator('.appearance-trigger').evaluate(element => element.getBoundingClientRect().bottom)).toBeLessThan(0);
   const beforeReveal = await page.evaluate(() => window.scrollY);
@@ -598,23 +599,27 @@ test('copy denial reveals a real manual URL and correction is deliberate preview
   await page.addInitScript(() => Object.defineProperty(window.navigator, 'clipboard', {
     configurable: true, value: { async writeText() { throw new Error('Test clipboard denial'); } },
   }));
+  const revisedChapter = localEntries.find(entry => entry.id === 'G01')!;
   const external: string[] = [];
   page.on('request', request => { if (new URL(request.url()).origin === 'https://github.com') external.push(request.url()); });
   await page.goto(`${at(chapterPath(g01))}?discard=private#old`);
   const actions = page.locator('.section-actions').nth(1);
   const headingId = await actions.getAttribute('data-heading-id');
-  await actions.locator(':scope > summary').click();
+  await actions.locator(':scope > summary').press('Enter');
   await actions.getByRole('button', { name: '复制本节链接', exact: true }).click();
   const expected = new URL(at(chapterPath(g01)), baseURL); expected.hash = encodeURIComponent(headingId!);
   await expect(actions.getByRole('textbox', { name: '本节链接', exact: true })).toHaveValue(expected.href);
   await expect(actions.getByRole('status')).toContainText('无法自动复制');
   await expect(actions.locator('.correction-preview')).toHaveCount(0);
   await actions.getByRole('button', { name: '查看纠错信息', exact: true }).click();
-  await expect(actions.locator('.correction-preview')).toContainText(g01.sha256);
-  const issue = new URL((await actions.getByRole('link', { name: /在 GitHub 查看并编辑草稿/ }).getAttribute('href'))!);
+  await expect(actions.locator('.correction-preview')).toContainText(revisedChapter.sha256);
+  const issue = new URL((await actions.getByRole('link', { name: /在 GitHub 上继续/ }).getAttribute('href'))!);
   expect(issue.origin + issue.pathname).toBe('https://github.com/HAIXIN-ZHANG/vibe-coding-then-what/issues/new');
-  expect(issue.searchParams.get('body')).toContain(expected.href);
-  expect(issue.searchParams.get('body')).toContain(g01.sha256);
+  const publicLink = new URL('/vibe-coding-then-what' + chapterPath(g01), 'https://haixin-zhang.github.io');
+  publicLink.hash = expected.hash;
+  expect(issue.searchParams.get('body')).toContain(publicLink.href);
+  expect(issue.searchParams.get('body')).not.toContain(expected.origin);
+  expect(issue.searchParams.get('body')).toContain(revisedChapter.sha256);
   expect(issue.searchParams.get('body')).not.toContain('discard=private');
   expect(context.pages()).toHaveLength(1); expect(external).toEqual([]);
 });
@@ -645,9 +650,9 @@ test('narrow keyboard navigation bounds real tables and preserves local code ove
   await skip.focus(); await expect(skip).toBeInViewport();
   expect(await skip.evaluate(element => window.getComputedStyle(element).outlineStyle)).not.toBe('none');
   await skip.press('Enter'); await expect(page.locator('main')).toBeFocused();
-  const summary = page.locator('.mobile-book-navigation summary');
+  const summary = page.locator('.reader-book-navigation summary');
   await summary.focus(); await summary.press('Enter');
-  const details = page.locator('.mobile-book-navigation details');
+  const details = page.locator('.reader-book-navigation details');
   await expect(details).toHaveAttribute('open', '');
   await page.keyboard.press('Tab');
   await expect(details.getByRole('link').first()).toBeFocused();
@@ -997,91 +1002,55 @@ for (const javaScriptEnabled of [true, false]) test(`reviewed source identity an
   } finally { await context.close(); }
 });
 
-test('V2 desktop navigation resizes, collapses, hides and restores its validated width', async ({ page }, testInfo) => {
-  const spacing: { width: number; cssGap: string; gaps: number[] }[] = [];
-  async function headerSpacing() {
-    const measured = await page.locator('.chapter-header-links').evaluate(element => {
-      const links = [...element.querySelectorAll('a')].map(link => link.getBoundingClientRect());
-      return { width: window.innerWidth, cssGap: window.getComputedStyle(element).columnGap,
-        gaps: links.slice(1).map((link, i) => link.left - links[i].right) };
-    });
-    expect(measured.gaps.every(gap => gap >= 0), 'navigation links must not overlap').toBe(true); spacing.push(measured);
-  }
-  await page.goto(at(chapterPath(g01))); await headerSpacing();
-  const layout = page.locator('.chapter-layout'), grip = page.getByRole('separator', { name: '调整章节栏宽度' });
-  await expect(layout).toHaveAttribute('data-enhanced', 'true');
-  await expect(grip).toHaveAttribute('aria-valuenow', '248');
-  await grip.focus(); await grip.press('ArrowRight');
-  await expect(grip).toHaveAttribute('aria-valuenow', '256');
-  await grip.press('End'); await expect(grip).toHaveAttribute('aria-valuenow', '360');
-  await grip.press('Home'); await expect(grip).toHaveAttribute('aria-valuenow', '224');
-  await grip.press('Enter'); await expect(grip).toHaveAttribute('aria-valuenow', '248');
-  let box = await grip.boundingBox();
-  await page.mouse.move(box!.x + box!.width / 2, box!.y + 200); await page.mouse.down();
-  await page.mouse.move(box!.x + box!.width / 2 + 56, box!.y + 200, { steps: 5 }); await page.mouse.up();
-  await expect(grip).toHaveAttribute('aria-valuenow', '304');
-  // A cancelled captured pointer must restore the prior value and leave dragging disabled.
-  box = await grip.boundingBox();
-  await page.mouse.move(box!.x + box!.width / 2, box!.y + 200); await page.mouse.down();
-  await page.mouse.move(box!.x + box!.width / 2 + 24, box!.y + 200);
-  await grip.dispatchEvent('pointercancel', { pointerId: 1 }); await page.mouse.up();
-  await expect(grip).toHaveAttribute('aria-valuenow', '304');
-  await expect(layout).toHaveAttribute('data-resizing', 'false');
-  await grip.focus(); await grip.press('End');
-  await page.setViewportSize({ width: 900, height: 900 });
-  await expect(grip).toHaveAttribute('aria-valuenow', '300'); await headerSpacing();
-  expect(await page.evaluate(() => JSON.parse(window.localStorage.getItem('btf.readerNavigation')!).width)).toBe(360);
-  await page.setViewportSize({ width: 1440, height: 900 }); await expect(grip).toHaveAttribute('aria-valuenow', '360');
-  await page.getByRole('button', { name: '收起章节栏', exact: true }).click();
-  await expect(layout).toHaveAttribute('data-sidebar', 'collapsed');
-  await expect(page.getByRole('button', { name: '展开章节栏', exact: true })).toBeFocused();
-  expect(await page.locator('.book-rail').evaluate(element => element.getBoundingClientRect().width)).toBeGreaterThan(0);
-  expect(await page.locator('.book-rail').evaluate(element => element.getBoundingClientRect().width)).toBeLessThan(360);
-  await page.reload(); await expect(layout).toHaveAttribute('data-sidebar', 'collapsed');
-  await page.getByRole('button', { name: '展开章节栏', exact: true }).click();
-  await expect(grip).toHaveAttribute('aria-valuenow', '360');
-  await page.getByRole('button', { name: '隐藏章节栏', exact: true }).filter({ visible: true }).click();
-  await expect(layout).toHaveAttribute('data-sidebar', 'hidden');
-  await expect(page.getByRole('button', { name: '显示章节栏', exact: true })).toBeFocused();
+test('desktop disclosures preserve a centered reading column and direct section navigation', async ({ page }, testInfo) => {
+  await page.goto(at(chapterPath(g01)));
+  const navigation = page.locator('.reader-book-navigation details');
+  const summary = navigation.locator('summary');
+  const article = page.locator('.chapter-prose');
+  const before = await article.boundingBox();
+  expect(before?.width).toBe(640);
+  await summary.press('Enter');
+  await expect(navigation.getByRole('link', { name: g01.title, exact: true })).toHaveAttribute('aria-current', 'page');
+  expect(await article.boundingBox()).toEqual(before);
+  await summary.press('Escape');
+  await expect(summary).toBeFocused();
   const index: SearchIndex = await (await page.request.get(at('/search-index/zh.json'))).json();
   const entry = index.entries.find(entry => entry.chapterId === g01.id && entry.headingTitle.startsWith('时间'));
   assert.ok(entry);
   await page.goto(at(entry.href));
   const target = page.locator(`[id="${entry.headingId}"]`);
   await expect(target).toBeFocused();
-  await expect(layout).toHaveAttribute('data-sidebar', 'hidden');
-  const geometry = await target.evaluate(element => ({ top: element.getBoundingClientRect().top,
-    header: window.document.querySelector('.site-header')!.getBoundingClientRect().bottom,
-    tools: window.document.querySelector('.reading-tools')!.getBoundingClientRect().bottom }));
-  expect(geometry.top).toBeGreaterThanOrEqual(Math.max(geometry.header, geometry.tools));
-  await page.getByRole('button', { name: '显示章节栏', exact: true }).click();
-  await expect(grip).toHaveAttribute('aria-valuenow', '360');
-  await page.getByRole('button', { name: '重置宽度', exact: true }).click(); await expect(grip).toHaveAttribute('aria-valuenow', '248');
-  await attachGeometry(testInfo, 'restored-sidebar-fragment', geometry);
-  await attachGeometry(testInfo, 'desktop-header-spacing', spacing);
+  const geometry = await target.evaluate(element => ({
+    top: element.getBoundingClientRect().top,
+    tools: window.document.querySelector('.reading-tools')!.getBoundingClientRect().bottom,
+  }));
+  expect(geometry.top).toBeGreaterThanOrEqual(geometry.tools);
+  await attachGeometry(testInfo, 'desktop-reader-fragment', geometry);
 });
 
-test('V2 chapter navigation remains usable with invalid or denied preference storage', async ({ page }) => {
+test('chapter navigation remains usable with invalid legacy or denied storage', async ({ page }) => {
   await page.goto(at(chapterPath(g01)));
-  await page.evaluate(() => window.localStorage.setItem('btf.readerNavigation', '{"mode":"hidden","width":"100vw"}'));
+  const raw = '{"mode":"hidden","width":"100vw"}';
+  await page.evaluate(value => window.localStorage.setItem('btf.readerNavigation', value), raw);
   await page.reload();
-  await expect(page.getByRole('separator', { name: '调整章节栏宽度' })).toHaveAttribute('aria-valuenow', '248');
+  const summary = page.locator('.reader-book-navigation summary');
+  await summary.press('Enter');
+  await expect(page.locator('#reader-book-navigation').getByRole('navigation')).toBeVisible();
+  expect(await page.evaluate(() => window.localStorage.getItem('btf.readerNavigation'))).toBe(raw);
   await page.addInitScript(() => Object.defineProperty(window, 'localStorage', { configurable: true, get() { throw new Error('QA denied'); } }));
   await page.reload();
-  await expect(page.locator('.chapter-layout')).toHaveAttribute('data-sidebar', 'expanded');
-  await page.getByRole('button', { name: '收起章节栏', exact: true }).click();
-  await expect(page.getByRole('button', { name: '展开章节栏', exact: true })).toBeFocused();
-  await page.getByRole('button', { name: '展开章节栏', exact: true }).click();
-  const grip = page.getByRole('separator', { name: '调整章节栏宽度' });
-  await grip.focus(); await grip.press('ArrowRight'); await expect(grip).toHaveAttribute('aria-valuenow', '256');
+  await expect(page.locator('.chapter-layout')).toHaveAttribute('data-enhanced', 'true');
+  await summary.press('Enter');
+  await page.locator('#reader-book-navigation').getByRole('link', { name: browserChapter.title, exact: true }).press('Enter');
+  await expect(page.locator('article h1')).toHaveText(browserChapter.title);
 });
 
 test('V2 nearby navigation closes without scrolling, coordinates overlays and reconciles breakpoint focus', async ({ page }) => {
   for (const width of [768, 390, 320]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto(at(chapterPath(g01)));
-    const book = page.locator('.mobile-book-navigation details'), summary = book.locator('summary');
-    const outline = page.locator('.mobile-outline details'), outlineSummary = outline.locator('summary');
+    const book = page.locator('.reader-book-navigation details'), summary = book.locator('summary');
+    const outline = page.locator('.reader-outline details'), outlineSummary = outline.locator('summary');
     await outlineSummary.click();
     const section = outline.getByRole('link', { name: '时间：先发生什么，用户要等到哪里？', exact: true });
     const id = decodeURIComponent((await section.getAttribute('href'))!.slice(1));
@@ -1101,9 +1070,12 @@ test('V2 nearby navigation closes without scrolling, coordinates overlays and re
     await expect(book).not.toHaveAttribute('open', ''); await page.keyboard.press('Escape');
     await summary.focus(); await summary.press('Enter'); await current.focus();
     await page.setViewportSize({ width: 1440, height: 900 });
-    await expect(book).not.toHaveAttribute('open', ''); await expect(page.locator('#main')).toBeFocused();
-    const grip = page.getByRole('separator', { name: '调整章节栏宽度' }); await grip.focus();
-    await page.setViewportSize({ width, height: 844 }); await expect(summary).toBeFocused();
+    await expect(book).toHaveAttribute('open', '');
+    await expect(current).toBeFocused();
+    await page.setViewportSize({ width, height: 844 });
+    await expect(current).toBeFocused();
+    await current.press('Escape');
+    await expect(summary).toBeFocused();
     // A resize reflows earlier prose and the responsive figure. The current heading must remain readable.
     const heading = page.locator(`[id="${id}"]`);
     await expect(heading).toBeInViewport({ ratio: 1 });
@@ -1148,7 +1120,6 @@ test('V2 real chapter remains readable across appearances, accents, widths and e
       const article = window.document.querySelector('article'), header = window.document.querySelector('.site-header');
       return { width: window.innerWidth, article: article!.getBoundingClientRect().width,
         header: header!.getBoundingClientRect().height, overflow: window.document.documentElement.scrollWidth > window.innerWidth,
-        rail: window.document.querySelector('.book-rail')!.getBoundingClientRect().width,
         firstParagraphTop: article!.querySelector(':scope > p')!.getBoundingClientRect().top };
     });
     expect(geometry.overflow).toBe(false); expect(geometry.article).toBeGreaterThan(0); expect(geometry.article).toBeLessThanOrEqual(geometry.width); measurements.push({ mode, ...geometry });
@@ -1174,8 +1145,8 @@ test('V2 real chapter remains readable across appearances, accents, widths and e
     expect(Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1).toBe(false);
   }
   await page.screenshot({ path: testInfo.outputPath('reader-320-enlarged-entry.png') });
-  await page.locator('.mobile-outline summary').click();
-  const link = page.locator('.mobile-outline a').last(), id = decodeURIComponent((await link.getAttribute('href'))!.slice(1));
+  await page.locator('.reader-outline summary').click();
+  const link = page.locator('.reader-outline a').last(), id = decodeURIComponent((await link.getAttribute('href'))!.slice(1));
   await link.click(); const heading = page.locator(`[id="${id}"]`); await expect(heading).toBeFocused();
   expect(await heading.evaluate(element => element.getBoundingClientRect().top)).toBeGreaterThanOrEqual(await page.locator('.reading-tools').evaluate(element => element.getBoundingClientRect().bottom));
   await page.screenshot({ path: testInfo.outputPath('reader-320-enlarged.png') });
@@ -1187,30 +1158,31 @@ test('V2 static navigation retains real chapters and headings without JavaScript
   const page = await context.newPage();
   try {
     await page.goto(`${at(chapterPath(opening))}`);
-    await page.locator('.mobile-book-navigation summary').click();
-    await page.locator('.mobile-book-navigation').getByRole('link', { name: new RegExp(g01.title) }).click();
+    await page.locator('.reader-book-navigation summary').click();
+    await page.locator('.reader-book-navigation').getByRole('link', { name: new RegExp(g01.title) }).click();
     await expect(page.locator('article h1')).toHaveText(g01.title);
-    await page.locator('.mobile-outline summary').click();
-    const link = page.locator('.mobile-outline a').last(), id = decodeURIComponent((await link.getAttribute('href'))!.slice(1));
+    await page.locator('.reader-outline summary').click();
+    const link = page.locator('.reader-outline a').last(), id = decodeURIComponent((await link.getAttribute('href'))!.slice(1));
     await link.click(); await expect(page.locator(`[id="${id}"]`)).toBeFocused();
     await page.setViewportSize({ width: 1440, height: 900 });
     await expect(page.getByRole('separator', { name: '调整章节栏宽度' })).not.toBeVisible();
-    await page.locator('.book-rail').getByRole('link', { name: new RegExp(browserChapter.title) }).click();
+    await page.locator('.reader-book-navigation summary').click();
+    await page.locator('#reader-book-navigation').getByRole('link', { name: new RegExp(browserChapter.title) }).click();
     await expect(page.locator('article')).toHaveAttribute('data-source-sha256', browserChapter.sha256);
     expect(await page.evaluate(() => window.document.documentElement.scrollWidth)).toBeLessThanOrEqual(1440);
   } finally { await context.close(); }
 });
 
 
-test('V2 breakpoint focus does not override a deliberate click away from the desktop grip', async ({ page }) => {
+test('reader breakpoint focus does not override a deliberate click away from navigation', async ({ page }) => {
   await page.goto(at(chapterPath(g01)));
-  const grip = page.getByRole('separator', { name: '调整章节栏宽度' });
-  await grip.focus(); await expect(grip).toBeFocused();
+  const summary = page.locator('.reader-book-navigation summary');
+  await summary.focus(); await expect(summary).toBeFocused();
   await page.locator('.site-header').click({ position: { x: 490, y: 31 } });
   await expect(page.locator('body')).toBeFocused();
   const position = await page.evaluate(() => window.scrollY);
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.locator('.mobile-book-navigation summary')).not.toBeFocused();
+  await expect(page.locator('.reader-book-navigation summary')).not.toBeFocused();
   await expect(page.locator('body')).toBeFocused();
   expect(await page.evaluate(() => window.scrollY)).toBe(position);
 });
@@ -1542,8 +1514,8 @@ test('V2 directory retains real chapter routes and bilingual 404 without JavaScr
     }
     const response = await page.goto(at('/missing-directory-regression/'));
     expect(response!.status()).toBe(404);
-    await expect(page.locator('h1')).toHaveText('Page not found');
-    await expect(page.locator('body')).toContainText('这一页还没找到');
+    await expect(page.locator('h1')).toHaveText('This page seems to have wandered off');
+    await expect(page.locator('body')).toContainText('这一页好像走丢了');
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
   } finally { await context.close(); }
 });
@@ -1569,8 +1541,8 @@ test('repeating the current native section remeasures enlarged tools without a h
   const observations = [];
   for (const method of ['mouse', 'keyboard']) for (let repetition = 0; repetition < 3; repetition++) {
     await page.setViewportSize({ width: 320, height: 844 }); await page.goto(at(chapterPath(g01)));
-    const summary = page.locator('.mobile-outline summary'); await summary.click();
-    const link = page.locator('.mobile-outline').getByRole('link', { name: '时间：先发生什么，用户要等到哪里？', exact: true });
+    const summary = page.locator('.reader-outline summary'); await summary.click();
+    const link = page.locator('.reader-outline').getByRole('link', { name: '时间：先发生什么，用户要等到哪里？', exact: true });
     const id = decodeURIComponent((await link.getAttribute('href'))!.slice(1)), heading = page.locator(`[id="${id}"]`);
     await link.click(); await expect(heading).toBeFocused();
     await expect.poll(() => page.evaluate(() => window.__sameFragmentHashChanges)).toBe(1);
@@ -1601,7 +1573,7 @@ test('repeating the current native section remeasures enlarged tools without a h
     await heading.evaluate(element => {
       window.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape' }));
       window.scrollTo(0, 0); element.focus({ preventScroll: true }); window.__sameFragmentScrollCalls = 0;
-      const anchor = window.document.querySelector('.mobile-outline a[href="' + window.location.hash + '"]');
+      const anchor = window.document.querySelector('.reader-outline a[href="' + window.location.hash + '"]');
       window.addEventListener('click', event => event.preventDefault(), { once: true });
       anchor!.dispatchEvent(new window.MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
     });

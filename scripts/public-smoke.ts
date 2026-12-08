@@ -148,7 +148,7 @@ export async function smokePublicRelease({ url, commit }: { url?: string | URL; 
     }
   }
   const missing = await get('/__release-smoke-missing__/', 404);
-  assert.ok(missing.includes('Page not found') && missing.includes('这一页还没找到') && /noindex/.test(missing), 'Expected actual bilingual noindex 404');
+  assert.ok(missing.includes('This page seems to have wandered off') && missing.includes('这一页好像走丢了') && /noindex/.test(missing), 'Expected actual bilingual noindex 404');
   return { commit: expected.commit, routes: routes.length, assets: assets.size, requests };
 }
 

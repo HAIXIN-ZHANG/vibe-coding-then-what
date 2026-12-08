@@ -1,20 +1,24 @@
 'use client';
 
-import { englishStatus, hasEnglishEdition } from '../../content/english-edition.ts';
+import { englishStatus, hasEnglishEdition, revisedEnglish } from '../../content/english-edition.ts';
 import { useSyncExternalStore } from 'react';
 import type { Locale } from '../../config/i18n.ts';
 import { alternateLocalePath, getMessages } from '../../config/i18n.ts';
 import { withBasePath } from '../../config/deployment.ts';
 import type { ReadingLocator } from '../../reading-progress/model.ts';
-import { resolveReadingPosition } from '../../reading-progress/model.ts';
+import { parseReadingPosition, resolveReadingPosition } from '../../reading-progress/model.ts';
 import { getEnglishReadingSnapshot, getReadingSnapshot, getServerReadingSnapshot, subscribeEnglishReading, subscribeReadingPosition } from '../../reading-progress/store.ts';
 import { action } from '../../styled-system/recipes/action.js';
 
 type ReadingProps = { locale: Locale; chapters: readonly ReadingLocator[]; english?: readonly ReadingLocator[] };
 
-function useLastPosition(locale: Locale, chapters: readonly ReadingLocator[], english: readonly ReadingLocator[] = []) {
+export function useLastPosition(
+  locale: Locale, chapters: readonly ReadingLocator[], english: readonly ReadingLocator[] = [], trial: readonly ReadingLocator[] = [],
+) {
   const raw = useSyncExternalStore(subscribeReadingPosition, getReadingSnapshot, getServerReadingSnapshot);
-  const result = resolveReadingPosition(raw, chapters);
+  const position = trial.length ? parseReadingPosition(raw) : null;
+  const exactTrial = position && trial.find(chapter => chapter.chapterId === position.chapterId && chapter.sourceHash === position.sourceHash);
+  const result = resolveReadingPosition(raw, exactTrial ? [exactTrial] : chapters);
   const localEnglish = useSyncExternalStore(subscribeEnglishReading, getEnglishReadingSnapshot, getServerReadingSnapshot);
   if (locale === 'zh') return result;
   const savedEnglish = resolveReadingPosition(localEnglish, english);
@@ -23,7 +27,8 @@ function useLastPosition(locale: Locale, chapters: readonly ReadingLocator[], en
   return {
     ...result,
     href: alternateLocalePath(result.chapter.href, 'zh'),
-    chapter: { ...result.chapter, title: getMessages(locale).chapterLabels[result.chapter.chapterId] },
+    chapter: { ...result.chapter, title: revisedEnglish(result.chapter.chapterId)?.title
+      ?? getMessages(locale).chapterLabels[result.chapter.chapterId] ?? result.chapter.title },
     heading: undefined,
   };
 }
@@ -43,9 +48,17 @@ export function HomeReadingAction({ locale, chapters, english, firstLabel }: Rea
   </div>;
 }
 
-export function ContinueReading({ locale, chapters, english }: ReadingProps) {
+export function ContinueReading({ locale, chapters, english, compact = false }: ReadingProps & { compact?: boolean }) {
   const result = useLastPosition(locale, chapters, english), messages = getMessages(locale), m = messages.continueReading;
   if (!result) return null;
+  if (compact) return <section className="reader-bookmarks-continue" aria-label={locale === 'zh' ? '上次读到' : 'Last read'}>
+    <h3>{locale === 'zh' ? '上次读到' : 'Last read'}</h3>
+    <p>{result.heading?.title ?? result.chapter.title}</p>
+    <a href={withBasePath(result.href, process.env.NEXT_PUBLIC_BASE_PATH)} hrefLang={locale}>
+      {result.stale ? m.restart : m.return}
+    </a>
+    <small>{result.stale ? m.fallback : (locale === 'zh' ? '自动保存的阅读位置，独立于书签。' : 'Automatically saved reading position, separate from bookmarks.')}</small>
+  </section>;
   return <section className="continue-reading" aria-labelledby="continue-reading-title">
     <h2 id="continue-reading-title">{m.title}</h2>
     {locale === 'en' ? <p className="continue-language">{englishStatus(result.chapter.chapterId)}</p> : null}

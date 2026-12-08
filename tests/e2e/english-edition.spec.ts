@@ -23,7 +23,7 @@ const aiSection = chapterPath(ai!) + '#' + encodeURIComponent(section);
 test('fresh English reading stays in the edition through every overview and ordered chapter link', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(at('/'));
-  await page.locator('.home-reading-action a').click();
+  await page.locator('.v4-home-primary').click();
   for (const [index, chapter] of englishChapters.entries()) {
     const edition = englishEditions[chapter.id];
     const article = page.locator('main article');
@@ -63,18 +63,15 @@ test('counterpart and stale English resume start at the chapter top while retain
   await page.setViewportSize({ width: 320, height: 690 });
   await page.goto(at(aiSection));
   await setProgress(page, savedPosition);
-  await page.locator('.chapter-header-menu > summary').click();
-  const toEnglish = page.getByRole('link', { name: chinese.switchLabel, exact: true });
-  await expect(toEnglish).toHaveText('英语');
+  await page.getByRole('button', { name: '阅读语言', exact: true }).click();
+  const toEnglish = page.getByRole('dialog', { name: '阅读语言' }).getByRole('link', { name: /英文概览/ });
   await expect(toEnglish).toHaveAttribute('href', at(chapterPath(ai!, 'en')));
   await toEnglish.click();
   await expect(page).toHaveURL(new URL(at(chapterPath(ai!, 'en')), page.url()).href);
   expect(await getProgress(page)).toBe(savedPosition);
-  const menu = page.locator('.chapter-header-menu');
-  await menu.locator('summary').click();
-  expect(await menu.ariaSnapshot()).not.toMatch(/\p{Script=Han}/u);
-  const toChinese = menu.getByRole('link', { name: english.switchLabel, exact: true });
-  await expect(toChinese).toHaveText('Simplified Chinese');
+
+  await page.getByRole('button', { name: 'Reading language', exact: true }).click();
+  const toChinese = page.getByRole('dialog', { name: 'Reading language' }).getByRole('link', { name: /Read the Chinese original/ });
   await expect(toChinese).toHaveAttribute('href', at(chapterPath(ai!)));
   await toChinese.click();
   await expect(page).toHaveURL(new URL(at(chapterPath(ai!)), page.url()).href);
@@ -149,7 +146,7 @@ for (const locale of ['en', 'zh'] as const) for (const width of [320, 390]) {
       await expect(page.locator('.chapter-header-menu')).toHaveAttribute('data-compact', 'true');
       await expect(page.locator('.chapter-header-menu')).not.toHaveAttribute('open', '');
       if (locale === 'zh') {
-        await expect(page.locator('.mobile-book-navigation details')).not.toHaveAttribute('open', '');
+        await expect(page.locator('.reader-book-navigation details')).not.toHaveAttribute('open', '');
         await expect(page.locator(`[id="${section}"]`)).toBeInViewport();
       }
       await expect(books()).toHaveCount(1);

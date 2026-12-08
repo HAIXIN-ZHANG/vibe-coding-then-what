@@ -1,116 +1,80 @@
 'use client';
 
+import type { ReactNode } from 'react';
+import { useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
+import type { Locale } from '../../config/i18n.ts';
 import { getMessages } from '../../config/i18n.ts';
-import { BooksLink } from '../books-link.tsx';
+import { useTheme } from '../../theme/use-theme.ts';
+import { useReaderTone } from '../../theme/use-reader-tone.ts';
 import { takeBookReturn } from './book-return.ts';
-
-import { useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
-import type { CSSProperties, ReactNode } from 'react';
-import { IconButton } from '../ui/icon-button.tsx';
-import { Button } from '../ui/button.tsx';
-import { ReadingTools } from './reading-tools.tsx';
-import { ReadingDisclosure } from './reading-disclosure.tsx';
+import { ReaderChrome, ReaderContentsLinks } from './reader-chrome.tsx';
+import { useReaderContentsPreference } from './reader-contents-preference.ts';
+import { ReaderWideContents } from './reader-wide-contents.tsx';
+import type { ReaderChapter } from './reader-chrome.tsx';
+import '../../styles/reader-chrome.css';
+import '../../styles/reader-sheets.css';
+import '../../styles/reader-wide-contents.css';
+import '../../styles/chapter-edition.css';
+import '../../styles/chapter-opener-end.css';
+import '../../styles/reader-recovery.css';
+import { ReaderFooter } from '../reader-footer.tsx';
+import '../../styles/reader-editions.css';
 import { preserveReadingViewport } from './reading-viewport.ts';
-import { SidebarIcon } from './sidebar-icon.tsx';
-import { effectiveSidebarWidth, readSidebarPreference, sidebarBreakpoint, sidebarDefault,
-  sidebarMin, sidebarStorageKey, sidebarWidthLimit } from './sidebar-preference.ts';
-import type { SidebarMode, SidebarPreference } from './sidebar-preference.ts';
 
 const subscribeReady = () => () => {};
 const clientReady = () => true;
 const serverReady = () => false;
-const viewportSnapshot = () => window.innerWidth;
-const serverViewport = () => 1440;
-function subscribeViewport(listener: () => void) {
-  window.addEventListener('resize', listener);
-  return () => window.removeEventListener('resize', listener);
-}
-function initialPreference(): SidebarPreference {
-  try { return readSidebarPreference(window.localStorage.getItem(sidebarStorageKey)); } catch { return sidebarDefault; }
-}
 
-export function ReaderLayout({ navigation, outline, bookInfo, children }: { navigation: ReactNode; outline: ReactNode; bookInfo: ReactNode; children: ReactNode }) {
+type ReaderLayoutProps = {
+  locale: Locale;
+  chapter: ReaderChapter;
+  continuation: ReactNode;
+  navigation: ReactNode;
+  outline: ReactNode;
+  bookInfo: ReactNode;
+  mapLink?: ReactNode;
+  children: ReactNode;
+};
+
+export function ReaderLayout({ locale, chapter, continuation, navigation, outline, bookInfo, mapLink, children }: ReaderLayoutProps) {
   const root = useRef<HTMLDivElement>(null);
-  const grip = useRef<HTMLDivElement>(null);
-  const lastFocused = useRef<Element | null>(null);
-  const [preference, setPreference] = useState(initialPreference);
-  const preferenceRef = useRef(preference);
-  const drag = useRef<{ pointer: number; x: number; width: number; original: SidebarPreference } | null>(null);
-  const viewport = useSyncExternalStore(subscribeViewport, viewportSnapshot, serverViewport);
   const ready = useSyncExternalStore(subscribeReady, clientReady, serverReady);
-  const applied = ready ? preference : sidebarDefault;
-  const [resizing, setResizing] = useState(false);
-  const width = effectiveSidebarWidth(applied.width, viewport);
-  const limit = sidebarWidthLimit(viewport);
-
-  function apply(next: SidebarPreference, persist = true) {
-    preferenceRef.current = next; setPreference(next);
-    if (persist) try { window.localStorage.setItem(sidebarStorageKey, JSON.stringify(next)); } catch { /* Keep the session choice. */ }
+  const zh = locale === 'zh';
+  const railId = useId();
+  const { wide, pinned, setPinned } = useReaderContentsPreference();
+  const [movedSection, setMovedSection] = useState(false);
+  const [openedChapter, setOpenedChapter] = useState<string | null>(null);
+  const contentsOpen = wide && (pinned || openedChapter === chapter.sourceHash);
+  function closeContents() {
+    setOpenedChapter(null);
+    if (pinned) setPinned(false);
+    root.current?.querySelector<HTMLElement>('[data-wide-contents-trigger]')?.focus({ preventScroll: true });
   }
-  function cancelDrag() {
-    const current = drag.current;
-    if (!current) return;
-    drag.current = null; setResizing(false);
-    preferenceRef.current = current.original; setPreference(current.original);
-    if (grip.current?.hasPointerCapture(current.pointer)) grip.current.releasePointerCapture(current.pointer);
+  function toggleContents() {
+    if (contentsOpen) closeContents();
+    else {
+      setOpenedChapter(chapter.sourceHash);
+      requestAnimationFrame(() => root.current?.querySelector<HTMLElement>('[data-contents-pin]')?.focus({ preventScroll: true }));
+    }
   }
+  const { tone } = useReaderTone();
+  const { accent } = useTheme();
+  const readerAccent = accent === 'graphite' || accent === 'purple' ? accent : 'blue';
   useLayoutEffect(() => {
-    let narrowFrame = 0;
-    const updateViewport = () => {
-      const current = drag.current;
-      if (current) {
-        drag.current = null; setResizing(false);
-        preferenceRef.current = current.original; setPreference(current.original);
-        if (grip.current?.hasPointerCapture(current.pointer)) grip.current.releasePointerCapture(current.pointer);
-      }
-      // CSS may hide/blur a descendant before the browser dispatches resize.
-      const active = document.activeElement === document.body && lastFocused.current?.isConnected ? lastFocused.current : document.activeElement;
-      if (window.innerWidth < sidebarBreakpoint && active?.closest('.book-rail, .desktop-reopen')) {
-        const summary = root.current?.querySelector<HTMLElement>('.mobile-book-navigation summary');
-        summary?.focus({ preventScroll: true });
-        const hash = window.location.hash;
-        window.cancelAnimationFrame(narrowFrame);
-        if (summary && hash) narrowFrame = window.requestAnimationFrame(() => {
-          if (window.innerWidth >= sidebarBreakpoint || document.activeElement !== summary || window.location.hash !== hash) return;
-          let heading: HTMLElement | null;
-          try { heading = document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return; }
-          const tools = root.current?.querySelector('.reading-tools');
-          if (!tools || !heading?.matches('.chapter-prose :is(h1,h2,h3,h4)')) return;
-          const { top, bottom } = heading.getBoundingClientRect();
-          const readableTop = tools.getBoundingClientRect().bottom;
-          if (top < readableTop && bottom > readableTop) {
-            window.scrollBy({ top: Math.floor(top - readableTop) - 2, behavior: 'instant' });
-          }
-        });
-      } else if (window.innerWidth >= sidebarBreakpoint && active?.closest('.mobile-book-navigation') ||
-        window.innerWidth >= 1200 && active?.closest('.mobile-outline')) {
-        document.getElementById('main')?.focus({ preventScroll: true });
-      }
-    };
-    const recordFocus = (event: FocusEvent) => {
-      if (event.target instanceof Element && event.target !== document.body) lastFocused.current = event.target;
-    };
-    const recordPointerIntent = (event: PointerEvent) => {
-      if (event.target instanceof Node && !lastFocused.current?.contains(event.target)) lastFocused.current = null;
-    };
-    document.addEventListener('focusin', recordFocus, true);
-    document.addEventListener('pointerdown', recordPointerIntent, true);
-    window.addEventListener('resize', updateViewport);
-    const header = document.querySelector<HTMLElement>('.site-header');
+    const header = root.current?.querySelector<HTMLElement>('.reader-header');
     const measureHeader = () => root.current?.style.setProperty('--reader-header-height', `${header?.getBoundingClientRect().height ?? 68}px`);
     const observer = new ResizeObserver(measureHeader);
     if (header) observer.observe(header);
     measureHeader();
-    return () => { window.cancelAnimationFrame(narrowFrame); window.removeEventListener('resize', updateViewport); document.removeEventListener('focusin', recordFocus, true); document.removeEventListener('pointerdown', recordPointerIntent, true); observer.disconnect(); };
+    return () => observer.disconnect();
   }, []);
   useLayoutEffect(() => {
     const layout = root.current;
     if (!ready || !layout) return;
     const releaseViewport = preserveReadingViewport(layout);
-    const header = document.querySelector<HTMLElement>('.site-header');
-    const tools = layout.querySelector<HTMLElement>('.reading-tools');
-    const returnTop = takeBookReturn();
-    let pendingHash = returnTop === undefined ? window.location.hash : '';
+    const header = layout.querySelector<HTMLElement>('.reader-header');
+    const returnPlace = takeBookReturn();
+    let pendingHash = returnPlace === undefined ? window.location.hash : '';
     let frame = 0;
     let returnFrame = 0;
     const correctFragment = () => {
@@ -122,6 +86,7 @@ export function ReaderLayout({ navigation, outline, bookInfo, children }: { navi
       if (!target) {
         if (pendingHash.toLowerCase() === '#top' || /^#passage-[a-f0-9]{24}(?:-\d+)?$/.test(pendingHash)) return;
         pendingHash = '';
+        setMovedSection(true);
         const chapterStart = new URL(window.location.href);
         chapterStart.hash = '';
         window.history.replaceState(window.history.state, '', chapterStart);
@@ -129,15 +94,20 @@ export function ReaderLayout({ navigation, outline, bookInfo, children }: { navi
         window.scrollTo({ top: 0, behavior: 'instant' });
         return;
       }
-      if (!layout.contains(target) || document.activeElement !== target) return;
+      if (!layout.contains(target)) return;
+      if (target.matches('.first-edition-fragment:target') && document.activeElement !== target) {
+        target.focus({ preventScroll: true });
+      }
+      if (document.activeElement !== target) return;
       // Native fragment navigation can precede the measurement of the sticky tools.
       layout.style.setProperty('--reader-header-height', `${header?.getBoundingClientRect().height ?? 68}px`);
-      tools?.parentElement?.style.setProperty('--reading-tools-height', `${tools.getBoundingClientRect().height}px`);
       const clearance = Number.parseFloat(getComputedStyle(target).scrollMarginTop);
       if (Math.abs(target.getBoundingClientRect().top - clearance) > 1) target.scrollIntoView({ block: 'start', behavior: 'instant' });
     };
     const schedule = () => { if (!frame && pendingHash) frame = window.requestAnimationFrame(correctFragment); };
-    const navigate = () => { if (!returnFrame) { pendingHash = window.location.hash; schedule(); } };
+    const navigate = () => {
+      if (!returnFrame) { setMovedSection(false); pendingHash = window.location.hash; schedule(); }
+    };
     const repeatFragment = (event: MouseEvent) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !(event.target instanceof Element)) return;
       const link = event.target.closest('a[href]');
@@ -158,17 +128,20 @@ export function ReaderLayout({ navigation, outline, bookInfo, children }: { navi
     // A fragment owns its landing only until the reader deliberately scrolls or interacts again.
     const relinquish = () => { pendingHash = ''; window.cancelAnimationFrame(returnFrame); returnFrame = 0; };
     const observer = new ResizeObserver(schedule);
-    for (const element of [header, tools, layout.querySelector('.reader-body')]) if (element) observer.observe(element);
+    for (const element of [header, layout.querySelector('.reader-body')]) if (element) observer.observe(element);
     window.addEventListener('hashchange', navigate);
     window.addEventListener('click', repeatFragment);
     const intents = ['pointerdown', 'wheel', 'touchstart', 'keydown'] as const;
     for (const type of intents) window.addEventListener(type, relinquish, { capture: true, passive: true });
-    if (returnTop === undefined) schedule();
+    if (returnPlace === undefined) schedule();
     else returnFrame = window.requestAnimationFrame(() => {
       returnFrame = 0;
-      window.scrollTo({ top: returnTop, behavior: 'instant' });
-      const bookLink = window.innerWidth < sidebarBreakpoint ? layout.querySelector<HTMLElement>('.mobile-books .books-link') : document.querySelector<HTMLElement>('.site-header .books-link');
-      bookLink?.focus({ preventScroll: true });
+      window.scrollTo({ top: returnPlace.top, behavior: 'instant' });
+      const selector = returnPlace.focus === 'map'
+        ? '.reader-header .reader-contents .reader-dock-action, .reader-header .reader-progress-pill'
+        : '.reader-header .books-link';
+      Array.from(layout.querySelectorAll<HTMLElement>(selector)).find(control => control.getClientRects().length)
+        ?.focus({ preventScroll: true });
     });
     return () => {
       releaseViewport();
@@ -178,73 +151,38 @@ export function ReaderLayout({ navigation, outline, bookInfo, children }: { navi
     };
   }, [ready]);
 
-  function mode(next: SidebarMode) {
-    cancelDrag(); apply({ ...preferenceRef.current, mode: next });
-    window.requestAnimationFrame(() => root.current?.querySelector<HTMLElement>(
-      next === 'expanded' ? '[data-collapse-sidebar]' : next === 'collapsed' ? '[data-expand-sidebar]' : '[data-reopen-sidebar]',
-    )?.focus({ preventScroll: true }));
-  }
-  function resetWidth() {
-    cancelDrag();
-    apply({ ...preferenceRef.current, width: sidebarDefault.width });
-    // The conditional reset disappears; keep keyboard focus on the stable resizing control.
-    grip.current?.focus({ preventScroll: true });
-  }
-  const style = { '--reader-rail-width': applied.mode === 'hidden' ? '0px' : applied.mode === 'collapsed' ? '64px' : `${width}px` } as CSSProperties;
-  return <div ref={root} className="chapter-layout" data-sidebar={applied.mode} data-enhanced={ready} data-resizing={resizing} style={style}>
-    <aside className="book-rail" aria-label="章节栏">
-      <div className="expanded-book-rail">
-        <div className="sidebar-controls reader-js-controls">
-          <span>本书</span>
-          <IconButton visual="toolbar" label="收起章节栏" title="收起章节栏" data-collapse-sidebar onClick={() => mode('collapsed')}><SidebarIcon kind="collapse" /></IconButton>
-          <IconButton visual="toolbar" label="隐藏章节栏" title="隐藏章节栏" onClick={() => mode('hidden')}><SidebarIcon kind="hide" /></IconButton>
-        </div>
-        <div className="sidebar-content" id="reader-book-navigation">{navigation}</div>
-        {ready && preference.width !== sidebarDefault.width ? <div className="sidebar-width-controls reader-js-controls">
-          <Button visual="toolbar" onClick={resetWidth}>重置宽度</Button>
-        </div> : null}
-        {bookInfo}
-        <div ref={grip} role="separator" tabIndex={ready ? 0 : -1} aria-label="调整章节栏宽度" aria-orientation="vertical"
-          aria-controls="reader-book-navigation" aria-valuemin={sidebarMin} aria-valuemax={limit} aria-valuenow={width}
-          aria-describedby="sidebar-resize-help" className="sidebar-resize reader-js-controls"
-          onKeyDown={event => {
-            const next = event.key === 'ArrowLeft' ? width - 8 : event.key === 'ArrowRight' ? width + 8 :
-              event.key === 'Home' ? sidebarMin : event.key === 'End' ? limit : event.key === 'Enter' ? sidebarDefault.width : null;
-            if (next !== null) { event.preventDefault(); apply({ ...preferenceRef.current, width: Math.max(sidebarMin, Math.min(next, limit)) }); }
-          }}
-          onPointerDown={event => {
-            if (event.button !== 0 || !event.isPrimary) return;
-            event.preventDefault(); event.currentTarget.focus({ preventScroll: true });
-            drag.current = { pointer: event.pointerId, x: event.clientX, width, original: preferenceRef.current };
-            event.currentTarget.setPointerCapture(event.pointerId); setResizing(true);
-          }} onPointerMove={event => {
-            const current = drag.current;
-            if (!current || current.pointer !== event.pointerId) return;
-            apply({ ...preferenceRef.current, width: Math.max(sidebarMin, Math.min(Math.round(current.width + event.clientX - current.x), limit)) }, false);
-          }} onPointerUp={event => {
-            if (drag.current?.pointer !== event.pointerId) return;
-            drag.current = null; setResizing(false); apply(preferenceRef.current);
-            event.currentTarget.releasePointerCapture(event.pointerId);
-          }} onPointerCancel={cancelDrag} onLostPointerCapture={cancelDrag} />
-        <p className="visually-hidden" id="sidebar-resize-help">左右方向键每次调整8像素，Home和End跳到边界，Enter或重置宽度恢复248像素。</p>
-      </div>
-      <div className="collapsed-book-rail reader-js-controls">
-        <IconButton visual="toolbar" label="展开章节栏" title="展开章节栏" data-expand-sidebar onClick={() => mode('expanded')}><SidebarIcon kind="expand" /></IconButton>
-        <IconButton visual="toolbar" label="隐藏章节栏" title="隐藏章节栏" onClick={() => mode('hidden')}><SidebarIcon kind="hide" /></IconButton>
-      </div>
-    </aside>
+
+  useLayoutEffect(() => {
+    if (!movedSection) return;
+    const dismiss = () => { if (window.scrollY > 72) setMovedSection(false); };
+    window.addEventListener('scroll', dismiss, { passive: true });
+    return () => window.removeEventListener('scroll', dismiss);
+  }, [movedSection]);
+
+  return <div ref={root} className="chapter-layout" data-reader-locale={locale} data-enhanced={ready}
+    data-reader-tone={tone} data-reader-accent={readerAccent} data-wide-contents={contentsOpen ? 'open' : undefined}>
+    <ReaderChrome locale={locale} chapter={chapter} layout={root} navigation={navigation}
+      outline={outline} bookInfo={bookInfo} continuation={continuation} mapLink={mapLink}
+      wideContents={wide ? { id: railId, open: contentsOpen, toggle: toggleContents } : undefined} />
+    {wide && <ReaderWideContents id={railId} open={contentsOpen} pinned={pinned} locale={locale} chapterHash={chapter.sourceHash}
+      togglePin={() => {
+        setOpenedChapter(chapter.sourceHash);
+        setPinned(!pinned);
+      }} dismiss={closeContents}>
+      {navigation}
+      {bookInfo}
+      <ReaderContentsLinks locale={locale} />
+      {mapLink}
+    </ReaderWideContents>}
     <div className="reader-body">
       <div className="chapter-column">
-        <ReadingTools>
-          <div className="mobile-books"><BooksLink locale="zh" /></div>
-          <div className="desktop-reopen reader-js-controls"><IconButton visual="toolbar" label="显示章节栏" title="显示章节栏" data-reopen-sidebar onClick={() => mode('expanded')}><SidebarIcon kind="reopen" /></IconButton></div>
-          <div className="mobile-book-navigation"><ReadingDisclosure label="章节导航" compactLabel="章节">{navigation}{bookInfo}</ReadingDisclosure></div>
-          <div className="mobile-outline"><ReadingDisclosure label="本章目录">{outline}</ReadingDisclosure></div>
-        </ReadingTools>
-        <p className="chapter-context">{getMessages('zh').chineseEdition}</p>
+        {zh && <p className="chapter-context visually-hidden">{getMessages(locale).chineseEdition}</p>}
+        {movedSection && <p className="reader-recovery-notice" role="status">{zh
+          ? '你分享的那一节已经换了位置，先帮你打开这一章的开头。'
+          : 'That section has moved. You’re at the start of this chapter.'}</p>}
         {children}
       </div>
-      <aside className="outline-rail">{outline}</aside>
     </div>
+    <ReaderFooter locale={locale} languageHref={chapter.language?.href} mapLink={mapLink} showLanguage={zh} />
   </div>;
 }

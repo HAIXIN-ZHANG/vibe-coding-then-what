@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 418" fill="none" stroke="var(--fig-ink, #222326)" stroke-width="1.3">
+  <g fill="var(--fig-box, #ffffff)">
+    <rect x="7" y="32" width="250" height="69" rx="9"/>
+    <rect x="7" y="115" width="250" height="69" rx="9"/>
+    <rect x="7" y="198" width="250" height="69" rx="9" stroke="var(--fig-accent, #1958cf)" stroke-width="2"/>
+    <rect x="7" y="290" width="250" height="34" rx="9"/>
+    <rect x="7" y="342" width="250" height="69" rx="9"/>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M132 101v12m-3-4 3 4 3-4"/>
+    <path d="M132 184v12m-3-4 3 4 3-4"/>
+    <path d="M132 267v21" stroke-dasharray="2 3"/>
+    <path d="M129 284l3 4 3-4"/>
+    <path d="M132 324v16m-3-4 3 4 3-4"/>
+  </g>
+  <g fill="var(--fig-ink, #222326)" stroke="none" font-size="13" font-family="var(--fig-font, 'Songti SC', 'Noto Serif SC', serif)">
+    <text x="21" y="21" font-weight="700">同一次换场</text>
+
+    <text x="21" y="51" font-weight="700">小林 · 周日还有位子吗？</text>
+    <text x="21" y="71">服务核权，查到一席</text>
+    <text x="21" y="91">两份名单未动</text>
+
+    <text x="21" y="134" font-weight="700">应用 · 显示周六到周日的草案</text>
+    <text x="21" y="154">手机已拿到操作编号</text>
+    <text x="21" y="174">小林确认这份草案</text>
+
+    <text x="21" y="217">服务重查权限、原报名和余位</text>
+    <text x="21" y="237" font-weight="700">数据库 · 同一事务提交</text>
+    <text x="21" y="257">周六腾座、周日占座、保存回执</text>
+
+    <text x="21" y="312" font-weight="700">回复丢失 · 手机待查</text>
+
+    <text x="21" y="361" font-weight="700">出隧道 · 原编号查单</text>
+    <text x="21" y="381">服务重新核权，返回已存回执</text>
+    <text x="21" y="401">原号重发同一确认，不再挪座</text>
+  </g>
+</svg>

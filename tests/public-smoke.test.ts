@@ -55,7 +55,7 @@ async function fixture(change: AlterFixture, run: (url: string) => Promise<void>
     chapterId: chapter.id, chapterTitle: '中文', headingId: 'heading', headingTitle: 'heading',
     locale: 'zh', sourceHash: chapter.sha256, href: `${chapter.route}#heading`, text: '正文',
   })) }), 'application/json');
-  set('/__release-smoke-missing__/', '<meta name="robots" content="noindex"><h1>Page not found</h1><p>这一页还没找到</p>', 'text/html', 404);
+  set('/__release-smoke-missing__/', '<meta name="robots" content="noindex"><h1>This page seems to have wandered off</h1><p>这一页好像走丢了</p>', 'text/html', 404);
   change(documents);
   const server = createServer((request, response) => {
     const item = documents.get(new URL(request.url!, 'http://127.0.0.1').pathname);

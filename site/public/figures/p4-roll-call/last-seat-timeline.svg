@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 394" fill="none" stroke="var(--fig-ink, #222326)" stroke-width="1.3">
+  <g fill="var(--fig-box, #ffffff)">
+    <rect x="7" y="35" width="250" height="32" rx="9"/>
+    <rect x="4" y="105" width="122" height="55" rx="9"/>
+    <rect x="138" y="170" width="122" height="52" rx="9"/>
+    <rect x="4" y="233" width="122" height="48" rx="9"/>
+    <rect x="138" y="298" width="122" height="89" rx="9" stroke="var(--fig-accent, #1958cf)" stroke-width="2"/>
+  </g>
+  <path d="M65 161v71m-4-5 4 5 4-5M199 223v74m-4-5 4 5 4-5"/>
+  <path d="M126 257h28v30h45" stroke-dasharray="4 3"/>
+  <g fill="var(--fig-ink, #222326)" stroke="none" font-size="13" font-family="var(--fig-font, 'Songti SC', 'Noto Serif SC', serif)" text-anchor="middle">
+    <text x="132" y="56">同一场次行 · remaining = 1</text>
+    <text x="65" y="90" font-weight="700">甲</text>
+    <text x="199" y="90" font-weight="700">乙</text>
+    <text x="65" y="125">条件更新一行</text>
+    <text x="65" y="146">余量 0，尚未提交</text>
+    <text x="199" y="190">尝试条件更新</text>
+    <text x="199" y="210">等待甲结束</text>
+    <text x="65" y="252">写入报名</text>
+    <text x="65" y="271">提交事务</text>
+    <text x="199" y="318" font-weight="700">重新检查余量</text>
+    <text x="199" y="337">余量 &gt; 0 不成立</text>
+    <text x="199" y="356">更新 0 行</text>
+    <text x="199" y="373">回滚</text>
+  </g>
+</svg>

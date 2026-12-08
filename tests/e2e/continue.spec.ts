@@ -38,7 +38,8 @@ async function ready(page: Page, href = chapter.href) {
 }
 async function section(page: Page, index: number) {
   const heading = chapter.headings[index];
-  await page.locator('.outline-rail a').filter({ hasText: heading.title }).click();
+  await page.locator('.reader-contents summary').press('Enter');
+  await page.locator('.reader-outline a').filter({ hasText: heading.title }).click();
   await expect(page.locator(`[id="${heading.id}"]`)).toBeFocused();
   await page.evaluate(() => new Promise<number>(resolve => window.requestAnimationFrame(() => window.requestAnimationFrame(resolve))));
   return heading;
@@ -80,10 +81,7 @@ test('Continue starts absent, records a deliberate section and returns only by e
     await expect(page).toHaveURL(destination);
     await expect(target).toBeInViewport({ ratio: 1 });
     await expect.poll(() => target.evaluate(element => {
-      const clearance = Math.max(...['.site-header', '.reading-tools'].map(selector => {
-        const item = document.querySelector(selector);
-        return item && window.getComputedStyle(item).position === 'sticky' ? item.getBoundingClientRect().bottom : 0;
-      }));
+      const clearance = document.querySelector('.reader-header')?.getBoundingClientRect().bottom ?? 0;
       return element.getBoundingClientRect().top >= clearance - 1;
     }), { message: 'reloaded section remains below sticky reader chrome' }).toBe(true);
     expect(await snapshot(page)).toBe(raw(saved(chapter, heading.id)));
@@ -296,8 +294,8 @@ test('Chinese homepage offers the deliberate saved position and restarts a stale
   await page.goto(at(chapter.href));
   await ready(page);
   const heading = chapter.headings[2];
-  await page.locator('.mobile-outline summary').click();
-  await page.locator('.mobile-outline a').filter({ hasText: heading.title }).click();
+  await page.locator('.reader-contents summary').click();
+  await page.locator('.reader-outline a').filter({ hasText: heading.title }).click();
   await expect(page.locator(`[id="${heading.id}"]`)).toBeFocused();
   await expect.poll(() => snapshot(page)).toBe(raw(saved(chapter, heading.id)));
   await page.goto(at('/zh/'));

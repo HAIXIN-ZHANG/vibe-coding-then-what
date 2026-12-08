@@ -1,0 +1,8 @@
+.chapter-edition {
+  display: inline-block;
+  flex-shrink: 0;
+  margin-inline-start: .4em;
+  color: var(--colors-fg-muted);
+  font: 500 .75rem/1.4 system-ui, sans-serif;
+}
+.chapter-edition[data-revision="revised"] { color: var(--colors-fg-link); }

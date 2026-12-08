@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 394" fill="none" stroke="var(--fig-ink, #222326)" stroke-width="1.3">
+  <g fill="var(--fig-box, #ffffff)">
+    <rect x="2" y="35" width="260" height="56" rx="9"/>
+    <rect x="2" y="108" width="260" height="57" rx="9"/>
+    <rect x="2" y="207" width="124" height="99" rx="9"/>
+    <rect x="138" y="207" width="124" height="99" rx="9" stroke="var(--fig-accent, #1958cf)" stroke-width="2"/>
+  </g>
+  <path d="M132 92v13m-4-4 4 4 4-4M132 166v16H64v22m-4-4 4 4 4-4M132 182h68v22m-4-4 4 4 4-4"/>
+  <g fill="var(--fig-ink, #222326)" stroke="none" font-size="13" font-family="var(--fig-font, 'Songti SC', 'Noto Serif SC', serif)">
+    <text x="2" y="19" font-weight="700">同一目录，两种续页</text>
+    <text x="15" y="58" font-weight="700">第一页返回：甲、乙</text>
+    <text x="15" y="78">原顺序：甲　乙　丙　丁</text>
+    <text x="15" y="132" font-weight="700">新发布的戊插到最前</text>
+    <text x="15" y="153">这时顺序：戊　甲　乙　丙　丁</text>
+    <text x="12" y="229" font-weight="700">按位置跳两门</text>
+    <text x="12" y="248">跳过戊、甲</text>
+    <text x="12" y="272">得到乙、丙</text>
+    <text x="148" y="229" font-weight="700">从乙的游标继续</text>
+    <text x="148" y="248">核准的同一学校</text>
+    <text x="148" y="267">同一筛选和排序</text>
+    <text x="148" y="287">得到丙、丁</text>
+    <text x="2" y="329">左边会重复乙，右边不会读到新来的戊</text>
+    <text x="2" y="349">同日按编号排，两页不是固定快照</text>
+    <text x="2" y="373">换学校先核查看资格，再换游标</text>
+  </g>
+</svg>

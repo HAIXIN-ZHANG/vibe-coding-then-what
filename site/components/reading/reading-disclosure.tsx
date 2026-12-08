@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { useLayoutEffect, useRef } from 'react';
 import { withBasePath } from '../../config/deployment.ts';
 
-export function ReadingDisclosure({ label, compactLabel, children }: { label: string; compactLabel?: string; children: ReactNode }) {
+export function ReadingDisclosure({ label, compactLabel, dock = false, children }: { label: string; compactLabel?: string; dock?: boolean; children: ReactNode }) {
   const details = useRef<HTMLDetailsElement>(null);
   const summary = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
@@ -57,7 +57,7 @@ export function ReadingDisclosure({ label, compactLabel, children }: { label: st
         if (sibling !== event.currentTarget) sibling.open = false;
       }
     }}>
-    <summary ref={summary} aria-label={label}>
+    <summary ref={summary} className={dock ? 'reader-dock-action' : undefined} aria-label={label}>
       <span className="reading-disclosure-icon" aria-hidden="true" style={{ maskImage: `url("${withBasePath('/icons/reader/section-list.svg', process.env.NEXT_PUBLIC_BASE_PATH)}")` }} />
       <span className="disclosure-label">{compactLabel ?? label}</span>
     </summary>

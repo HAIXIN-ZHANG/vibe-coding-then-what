@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 279" fill="none" stroke="var(--fig-ink, #222326)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="var(--fig-box, #ffffff)">
+    <rect x="12" y="46" width="240" height="146" rx="9"/>
+    <rect x="12" y="226" width="240" height="49" rx="9" stroke="var(--fig-accent, #1958cf)" stroke-width="2"/>
+  </g>
+  <path d="M13 100h238M13 151h238"/>
+  <path d="M127 48v142M191 48v142" stroke-dasharray="2 4"/>
+  <g fill="var(--fig-ink, #222326)" stroke="none" font-size="13" font-family="var(--fig-font, 'Songti SC', 'Noto Serif SC', serif)">
+    <text x="12" y="35" font-weight="700">虚构试用 · 同一周</text>
+    <g text-anchor="middle">
+      <text x="159" y="65" font-weight="700">旧版</text>
+      <text x="222" y="65" font-weight="700">新版</text>
+    </g>
+    <text x="22" y="87" font-size="12.5">符合条件的学员</text>
+    <g text-anchor="middle">
+      <text x="159" y="87" font-weight="700">100 人</text>
+      <text x="222" y="87" font-weight="700">100 人</text>
+    </g>
+    <text x="22" y="120" font-weight="700">追问学员</text>
+    <text x="22" y="140" font-size="12.5">当天从该入口</text>
+    <g text-anchor="middle">
+      <text x="159" y="130">8 人</text>
+      <text x="222" y="130">16 人</text>
+    </g>
+    <text x="22" y="175" font-weight="700">首次未见首行</text>
+    <g text-anchor="middle">
+      <text x="159" y="175">4 人</text>
+      <text x="222" y="175">6 人</text>
+    </g>
+    <text x="12" y="213" font-size="12.5">同一位学员可能计入两行</text>
+    <text x="22" y="246" font-weight="700">未知</text>
+    <text x="22" y="266" font-size="12.5">走错门又没来问的人数</text>
+  </g>
+</svg>

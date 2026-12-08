@@ -1,7 +1,7 @@
 import { test as base, expect, type Locator, type Page } from '@playwright/test';
 import { withBasePath } from '../../site/config/deployment.ts';
 import { expectVisibleKeyboardFocus } from './support/reading-assertions.ts';
-import { chapterManifest } from '../../site/content/manifest.ts';
+import { localEntries } from '../../site/content/local-edition.ts';
 
 const at=(path: string): string=>withBasePath(path,process.env.NEXT_PUBLIC_BASE_PATH);
 const route='/zh/read/browser-foundations/';
@@ -24,13 +24,13 @@ async function clearance(page: Page,target: Locator,panel?: string | null){
   },panel)).toBe(true);
 }
 
-test('nearby tools separate scrolling status, retain native disclosure focus and disappear when no action is visible',async({page},testInfo)=>{
+test('nearby tools preserve native disclosure focus and stay reachable across widths',async({page},testInfo)=>{
   for(const {width,theme} of [{width:1188,theme:'light'},{width:390,theme:'dark'},{width:320,theme:'light'}] as const){
-    await reader(page,width,theme);const status=page.locator('.chapter-context'),tools=page.locator('.reading-tools'),summary=page.locator('.mobile-outline summary');
+    await reader(page,width,theme);const status=page.locator('.chapter-context'),tools=page.locator('.reading-tools'),summary=page.locator('.reader-outline summary');
     await expect(status).toHaveText('中文 · 完整版');expect(await status.evaluate(e=>e.closest('.reading-tools'))).toBeNull();
     await expect(summary).toHaveText('本章目录');expect((await summary.boundingBox())!.height).toBeGreaterThanOrEqual(44);
     const position=await page.evaluate(()=>window.scrollY),top=await page.locator('article').evaluate(e=>e.getBoundingClientRect().top);
-    await summary.focus();await summary.press('Enter');await expect(page.locator('.mobile-outline details')).toHaveAttribute('open','');
+    await summary.focus();await summary.press('Enter');await expect(page.locator('.reader-outline details')).toHaveAttribute('open','');
     await expectVisibleKeyboardFocus(summary);
     expect(await page.locator('article').evaluate(e=>e.getBoundingClientRect().top)).toBe(top);
     expect(await page.evaluate(()=>window.scrollY)).toBe(position);
@@ -42,12 +42,14 @@ test('nearby tools separate scrolling status, retain native disclosure focus and
     await page.screenshot({path:testInfo.outputPath(`toolbar-${width}-${theme}-scrolled.png`)});
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
   }
-  await reader(page,1261);await expect(page.locator('.reading-tools')).toBeHidden();
-  expect(await page.locator('.reading-tools').boundingBox()).toBeNull();
-  await page.getByRole('button',{name:'隐藏章节栏',exact:true}).filter({visible:true}).click();
-  await expect(page.locator('.reading-tools')).toBeVisible();const reopen=page.getByRole('button',{name:'显示章节栏',exact:true});
-  await expect(reopen).toBeFocused();await reopen.press('Enter');await expect(page.locator('.reading-tools')).toBeHidden();
-  await expect(page.getByRole('button',{name:'收起章节栏',exact:true})).toBeFocused();
+  await reader(page, 1261);
+  const outline = page.locator('.reader-outline details');
+  const summary = outline.locator('summary');
+  await expect(summary).toBeInViewport();
+  await summary.press('Enter');
+  await expect(outline.getByRole('navigation')).toBeVisible();
+  await summary.press('Escape');
+  await expectVisibleKeyboardFocus(summary);
 });
 
 test('real inline links preserve source text and readable focus in both themes',async({page},testInfo)=>{
@@ -64,7 +66,7 @@ test('real inline links preserve source text and readable focus in both themes',
       await page.mouse.move(1,1);await link.focus();await link.press('Shift+Tab');await page.keyboard.press('Tab');await expectVisibleKeyboardFocus(link);
     }
     await page.screenshot({path:testInfo.outputPath(`prose-link-${theme}-focus.png`)});
-    await expect(page.locator('article')).toHaveAttribute('data-source-sha256',chapterManifest[2].sha256);
+    await expect(page.locator('article')).toHaveAttribute('data-source-sha256',localEntries.find(entry => entry.id === 'F01')!.sha256);
   }
 });
 
@@ -92,15 +94,15 @@ for(const javaScriptEnabled of [true,false])test(`direct fragments and open nati
   try{
     for(const width of [1188,390,320]){
       await page.setViewportSize({width,height:900});await page.goto(at(route));
-      const href=await page.locator('.outline-rail a').nth(1).getAttribute('href'),id=decodeURIComponent(href!.slice(1));
+      const href=await page.locator('.reader-outline a').nth(1).getAttribute('href'),id=decodeURIComponent(href!.slice(1));
       await page.goto(`${at(route)}${href}`);const target=page.locator(`[id="${id}"]`);await expect(target).toBeFocused();await clearance(page,target);
       await page.evaluate(()=>{document.documentElement.style.fontSize='200%';});
-      const summary=page.locator('.mobile-outline summary');await summary.focus();await summary.press('Enter');
-      const panel=page.locator('.mobile-outline .reading-disclosure-body');await expect(panel).toBeVisible();
-      const next=page.locator('.mobile-outline a').nth(2),nextId=decodeURIComponent((await next.getAttribute('href'))!.slice(1));
+      const summary=page.locator('.reader-outline summary');await summary.focus();await summary.press('Enter');
+      const panel=page.locator('.reader-outline .reading-disclosure-body');await expect(panel).toBeVisible();
+      const next=page.locator('.reader-outline a').nth(2),nextId=decodeURIComponent((await next.getAttribute('href'))!.slice(1));
       await next.click();const destination=page.locator(`[id="${nextId}"]`);await expect(destination).toBeFocused();
       if(javaScriptEnabled)await expect(panel).toBeHidden();else await expect(panel).toBeVisible();
-      await clearance(page,destination,javaScriptEnabled?null:'.mobile-outline .reading-disclosure-body');
+      await clearance(page,destination,javaScriptEnabled?null:'.reader-outline .reading-disclosure-body');
       expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
       await page.screenshot({path:testInfo.outputPath(`toolbar-fragment-${width}-js-${javaScriptEnabled}.png`)});
     }

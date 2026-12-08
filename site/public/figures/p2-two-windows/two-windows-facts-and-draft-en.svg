@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 323" fill="none" stroke="var(--fig-ink, #222326)" stroke-width="1.3">
+  <g fill="var(--fig-box, #ffffff)">
+    <rect x="2" y="34" width="260" height="53" rx="9"/>
+    <rect x="2" y="108" width="260" height="77" rx="9" stroke="var(--fig-accent, #1958cf)" stroke-width="2"/>
+    <rect x="2" y="230" width="124" height="72" rx="9"/>
+    <rect x="138" y="230" width="124" height="72" rx="9"/>
+  </g>
+  <path d="M132 88v17m-4-4 4 4 4-4M132 186v18H64v23m-4-4 4 4 4-4M132 204h68v23m-4-4 4 4 4-4"/>
+  <g fill="var(--fig-ink, #222326)" stroke="none" font-size="13" font-family="var(--fig-font, 'Songti SC', 'Noto Serif SC', serif)">
+    <text x="2" y="19" font-weight="700">Saturday and Sunday, one student</text>
+    <text x="15" y="57" font-weight="700">Left: Saturday enrolment confirmed</text>
+    <text x="15" y="77">Right: Sunday draft, not submitted</text>
+    <text x="15" y="132" font-weight="700">Right window: check with the service</text>
+    <text x="15" y="153">Check school, course, current student.</text>
+    <text x="15" y="174">Same-session notice: possible change</text>
+    <text x="12" y="254" font-weight="700">Active enrolment</text>
+    <text x="12" y="278">Saturday is active</text>
+    <text x="148" y="254" font-weight="700">Change draft</text>
+    <text x="148" y="275">Keep Sunday</text>
+    <text x="148" y="294">selected.</text>
+  </g>
+</svg>

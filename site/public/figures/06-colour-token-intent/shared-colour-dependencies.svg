@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 313" fill="none" stroke="var(--fig-ink, #222326)" stroke-width="1.3">
+  <g fill="var(--fig-box, #ffffff)">
+    <rect x="2" y="34" width="260" height="87" rx="9"/>
+    <rect x="2" y="148" width="260" height="100" rx="9" stroke="var(--fig-accent, #1958cf)" stroke-width="2"/>
+  </g>
+  <path d="M132 122v23m-4-4 4 4 4-4"/>
+  <g fill="var(--fig-ink, #222326)" stroke="none" font-size="13" font-family="var(--fig-font, 'Songti SC', 'Noto Serif SC', serif)">
+    <text x="2" y="19" font-weight="700">两校都用同一组用途名</text>
+    <text x="15" y="57" font-weight="700">先按用途取色</text>
+    <text x="15" y="79">甲校的主要动作、链接、已选边框取蓝</text>
+    <text x="15" y="101">乙校主要动作取紫，另外两处仍取蓝</text>
+    <text x="15" y="173" font-weight="700">只替换共用的蓝色值</text>
+    <text x="15" y="194">甲校三处都跟着换</text>
+    <text x="15" y="216">乙校的链接和已选边框跟着换</text>
+    <text x="15" y="237">乙校主要动作仍取紫</text>
+    <text x="2" y="277">这里的主要动作包含报名和保存资料</text>
+    <text x="2" y="298">要只改报名，再给它单独的用途名</text>
+  </g>
+</svg>

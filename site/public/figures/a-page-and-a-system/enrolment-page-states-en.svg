@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 388" fill="none" stroke="var(--fig-ink, #222326)" stroke-width="1.3">
+  <g fill="var(--fig-box, #ffffff)">
+    <rect x="10" y="35" width="94" height="54" rx="9"/>
+    <rect x="166" y="35" width="89" height="54" rx="9"/>
+    <rect x="43" y="130" width="212" height="63" rx="9"/>
+    <rect x="43" y="216" width="212" height="60" rx="9"/>
+    <rect x="43" y="300" width="212" height="71" rx="9" stroke="var(--fig-accent, #1958cf)" stroke-width="2"/>
+  </g>
+  <path d="M104 64h59m-4-4 4 4-4 4"/>
+  <path d="M210 89v20H23v227h17m-4-4 4 4-4 4"/>
+  <path d="M23 162h17m-4-4 4 4-4 4M23 246h17m-4-4 4 4-4 4"/>
+  <g fill="var(--fig-ink, #222326)" stroke="none" font-size="13" font-family="var(--fig-font, 'Songti SC', 'Noto Serif SC', serif)">
+    <text x="57" y="57" text-anchor="middle">Before</text>
+    <text x="57" y="77" text-anchor="middle">submission</text>
+    <text x="210" y="57" text-anchor="middle">Await</text>
+    <text x="210" y="77" text-anchor="middle">result</text>
+    <text x="135" y="52" text-anchor="middle">Submit</text>
+    <text x="57" y="153" font-weight="700">Active enrolment confirmed</text>
+    <text x="57" y="176">Show that they’re enrolled</text>
+    <text x="57" y="240" font-weight="700">This request was rejected</text>
+    <text x="57" y="261">Explain why</text>
+    <text x="57" y="324" font-weight="700">Enrolment still unknown</text>
+    <text x="57" y="346">Show “Unconfirmed”</text>
+    <text x="57" y="364">Offer a way to check</text>
+  </g>
+</svg>

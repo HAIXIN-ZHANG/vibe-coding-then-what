@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 435" fill="none" stroke="var(--fig-ink, #222326)" stroke-width="1.3">
+  <g fill="var(--fig-box, #ffffff)">
+    <rect x="12" y="74" width="114" height="55" rx="9" stroke="var(--fig-accent, #1958cf)" stroke-width="2"/>
+    <rect x="12" y="151" width="114" height="65" rx="9"/>
+    <rect x="12" y="238" width="114" height="66" rx="9"/>
+    <rect x="145" y="74" width="109" height="230" rx="9"/>
+    <rect x="12" y="355" width="114" height="70" rx="9"/>
+    <rect x="145" y="355" width="109" height="70" rx="9"/>
+  </g>
+  <path d="M12 59h114m19 0h109"/>
+  <path d="M69 129v19m-4-4 4 4 4-4M69 216v19m-4-4 4 4 4-4"/>
+  <path d="M12 342h242" stroke-dasharray="3 3"/>
+  <path d="M126 383h16m-4-4 4 4-4 4"/>
+  <g fill="var(--fig-ink, #222326)" stroke="none" font-size="13" font-family="var(--fig-font, 'Songti SC', 'Noto Serif SC', serif)">
+    <text x="69" y="51" font-weight="700" text-anchor="middle">Page DOM</text>
+    <text x="200" y="51" font-weight="700" text-anchor="middle">On-screen frame</text>
+    <text x="69" y="97" text-anchor="middle">Write</text>
+    <text x="69" y="117" font-weight="700" text-anchor="middle">“Searching”</text>
+    <text x="69" y="173" text-anchor="middle">Filter</text>
+    <text x="69" y="191" text-anchor="middle">synchronously</text>
+    <text x="69" y="209" text-anchor="middle">Main thread busy</text>
+    <text x="69" y="260" text-anchor="middle">Write results</text>
+    <text x="69" y="279" text-anchor="middle">“Search</text>
+    <text x="69" y="297" font-weight="700" text-anchor="middle">complete”</text>
+    <text x="200" y="159" font-weight="700" text-anchor="middle">Prior frame</text>
+    <text x="200" y="181" text-anchor="middle">No chance to</text>
+    <text x="200" y="201" text-anchor="middle">paint between</text>
+    <text x="200" y="221" text-anchor="middle">the two writes</text>
+    <text x="132" y="329" text-anchor="middle">After the synchronous work</text>
+    <text x="69" y="377" text-anchor="middle">DOM keeps</text>
+    <text x="69" y="399" text-anchor="middle">“Search complete”</text>
+    <text x="200" y="375" text-anchor="middle">When able,</text>
+    <text x="200" y="392" text-anchor="middle">present “Search</text>
+    <text x="200" y="409" text-anchor="middle">complete”</text>
+  </g>
+</svg>

@@ -6,7 +6,7 @@ import { site } from './site.ts';
 
 type ReadingSurface = { kind: 'home' | 'directory' | 'companion' }
   | { kind: 'chapter' | 'overview'; chapterId: string };
-type PageIdentity = ReadingSurface & { route: string; title?: string; description?: string };
+type PageIdentity = ReadingSurface & { route: string; title?: string; description?: string; alternate?: string };
 
 export function seriesMetadataName(locale: Locale): string {
   const author = getMessages(locale).authorName;
@@ -22,7 +22,10 @@ export function readingMetadata(locale: Locale, bookId: BookId, page: PageIdenti
   const cover = { url: url(edition.cover.src), alt: edition.cover.alt, width: 480, height: 640 };
   return {
     title: { absolute: title }, description,
-    alternates: { canonical: url(page.route).href },
+    alternates: { canonical: url(page.route).href,
+      ...(page.alternate ? { languages: { en: url(locale === 'en' ? page.route : page.alternate).href,
+        'zh-CN': url(locale === 'zh' ? page.route : page.alternate).href } } : {}),
+    },
     openGraph: {
       type: page.kind === 'chapter' ? 'article' : 'website',
       siteName: seriesMetadataName(locale), locale: locale === 'zh' ? 'zh_CN' : 'en_AU',

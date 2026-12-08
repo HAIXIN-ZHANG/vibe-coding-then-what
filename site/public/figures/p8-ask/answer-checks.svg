@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 380" fill="none" stroke="var(--fig-ink, #222326)" stroke-width="1.3">
+  <g fill="var(--fig-box, #ffffff)">
+    <rect x="7" y="35" width="250" height="82" rx="9"/>
+    <rect x="7" y="129" width="250" height="65" rx="9"/>
+    <rect x="7" y="206" width="250" height="65" rx="9" stroke="var(--fig-accent, #1958cf)" stroke-width="2"/>
+    <rect x="7" y="283" width="250" height="90" rx="9" stroke="var(--fig-accent, #1958cf)" stroke-width="2"/>
+  </g>
+  <g fill="var(--fig-ink, #222326)" stroke="none" font-size="13" font-family="var(--fig-font, 'Songti SC', 'Noto Serif SC', serif)">
+    <text x="21" y="22" font-weight="700">画课卡前的六道检查</text>
+    <text x="21" y="56">1 调用完成</text>
+    <text x="138" y="56">2 正文可解析</text>
+    <text x="21" y="78">3 字段形状对</text>
+    <text x="138" y="78">4 课号在允许值里</text>
+    <text x="21" y="100">5 本人可见</text>
+    <text x="138" y="100">6 理由有授权依据</text>
+
+    <text x="21" y="154" font-weight="700">第一封 · 可以带手机</text>
+    <text x="21" y="178">1–6 通过，原文支持这句话</text>
+
+    <text x="21" y="231" font-weight="700">第二封 · 多说了每周外拍</text>
+    <text x="21" y="255">1–5 通过 · 6 停下，原文没写</text>
+
+    <text x="21" y="308" font-weight="700">第三封 · 课程 c-99</text>
+    <text x="21" y="332">1–3 通过 · 4 停下，课号不存在</text>
+    <text x="21" y="355">5–6 未尝试</text>
+  </g>
+</svg>

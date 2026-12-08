@@ -12,7 +12,7 @@ export function preserveReadingViewport(layout: HTMLElement): () => void {
   let captureFrame = 0;
   let restoreFrame = 0;
   let passage: Passage | null = null;
-  const chrome = [document.querySelector('.site-header'), layout.querySelector('.reading-tools')];
+  const chrome = [layout.querySelector('.reader-header')];
   const readableTop = () => chrome.reduce((edge, element) =>
     element && getComputedStyle(element).position === 'sticky'
       ? Math.max(edge, element.getBoundingClientRect().bottom)
@@ -53,8 +53,11 @@ export function preserveReadingViewport(layout: HTMLElement): () => void {
     }
     const height = window.innerHeight - top;
     const readingLine = top + height * .43;
-    const blocks = [...article.children].filter((node): node is HTMLElement =>
-      node instanceof HTMLElement && node.matches('h1,h2,h3,h4,h5,h6,p,ul,ol,blockquote,pre,figure,.legacy-heading-target'));
+    const blocks = article.querySelectorAll<HTMLElement>(
+      ':scope > :is(h1,h2,h3,h4,h5,h6,p,ul,ol,blockquote,pre,figure,.legacy-heading-target), ' +
+        ':scope > .chapter-note-pair > p, :scope > .section-heading > :is(h1,h2,h3,h4,h5,h6), ' +
+        ':scope > .chapter-opener :is(h1[id],p[data-passage-section])',
+    );
     let nearest: { element: HTMLElement; rect: DOMRect; distance: number } | undefined;
     for (const element of blocks) {
       const target = element.querySelector('pre') ?? element;

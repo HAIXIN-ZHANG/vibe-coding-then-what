@@ -1,4 +1,4 @@
-import { englishEditions } from '../content/english-edition.ts';
+import { englishChapterForSlug, englishOverviewStatus, originalEnglishPath } from '../content/english-edition.ts';
 import type { AccentPreference } from '../theme/runtime.ts';
 import { bookCatalog } from './books.ts';
 
@@ -59,7 +59,7 @@ const messages = {
   en: {
     lang: 'en',
     title: bookCatalog.work.editions.en.title,
-    titleLines: ['Vibe Coding,', 'Then What?'],
+    titleLines: ['AI Wrote It. ', 'It Runs. Then What?'],
     description: bookCatalog.work.editions.en.description,
     home: 'Home',
     contents: 'Chapters',
@@ -77,8 +77,8 @@ const messages = {
     emptyTitle: 'Chapters are on their way',
     emptyDescription: 'No chapters are available to read yet. They will appear here when ready.',
     suggest: 'Ask a question or suggest a topic',
-    missing: 'Page not found',
-    missingDescription: 'The link may be incorrect, or the page may have moved.',
+    missing: 'This page seems to have wandered off',
+    missingDescription: 'The link may be old, or the chapter may have moved. The book and its contents are still here.',
     back: 'Back to home',
     switchLabel: 'Switch to Simplified Chinese',
     switchText: 'Simplified Chinese',
@@ -92,8 +92,8 @@ const messages = {
     systemAppearanceHint: 'Follow device appearance.',
     explicitAppearanceHint: 'This site uses your selected appearance instead of the device setting.',
     availableNotice: bookCatalog.work.editions.en.availability,
-    englishUnavailable: 'Full English chapters are marked below. Other English entries introduce the Chinese originals.',
-    chapterAvailability: 'English translation pending',
+    englishUnavailable: 'Full entries contain the complete English text. Overviews link to the full chapters in Chinese.',
+    chapterAvailability: englishOverviewStatus,
     readOriginal: 'Read the Chinese original',
     pagination: { label: 'Chapter navigation', previous: 'Previous chapter', next: 'Next chapter', last: 'Last available chapter', directory: 'Browse chapters' },
     chapterLabels: {
@@ -103,7 +103,7 @@ const messages = {
       P810: 'What Do We Do After AI Finishes Writing the Code?',
     },
     startReading: 'Start reading',
-    directory: { title: 'Explore the chapters', available: 'English chapters and overviews', planned: 'Coming in the book', rowAction: 'Overview' },
+    directory: { title: 'Contents', available: 'English chapters and overviews', planned: 'Coming in the book', rowAction: 'Overview' },
     continueReading: {
       title: 'Continue reading', lastRead: 'Last read:', return: 'Return to your chapter',
       resume: 'Continue reading', restart: 'Open chapter start',
@@ -121,7 +121,7 @@ const messages = {
   zh: {
     lang: 'zh-CN',
     title: bookCatalog.work.editions.zh.title,
-    titleLines: ['用 AI 写代码：', '能跑，然后呢？'],
+    titleLines: ['AI 写完了，', '能跑，然后呢？'],
     description: bookCatalog.work.editions.zh.description,
     home: '首页',
     contents: '章节目录',
@@ -139,8 +139,8 @@ const messages = {
     emptyTitle: '章节准备中',
     emptyDescription: '目前还没有可阅读的章节。内容整理完成后，将在这里列出。',
     suggest: '向我们提问或提出建议',
-    missing: '这一页还没找到',
-    missingDescription: '链接可能有误，或者页面已移动。',
+    missing: '这一页好像走丢了',
+    missingDescription: '链接可能是旧的，或者章节换了位置。书还在，目录也在。',
     back: '返回首页',
     switchLabel: '切换至英语',
     switchText: '英语',
@@ -195,9 +195,26 @@ export function languageSwitchTarget(pathname: string, locale: Locale, basePath:
   const path = basePath && (pathname === basePath || pathname.startsWith(`${basePath}/`))
     ? pathname.slice(basePath.length) || '/'
     : pathname;
-  const slug = locale === 'zh' && /^\/zh\/read\/([^/]+)\/?$/.exec(path)?.[1];
-  if (slug && !Object.values(englishEditions).some(entry => entry.slug === slug)) {
-    return { href: '/read/', text: messages.switchText, ariaLabel: messages.switchLabel };
+  if (locale === 'zh' && /^\/zh\/read\/(?:parts\/[1-8]|map)\/?$/.test(path)) {
+    return { href: '/read/', text: '英文目录', ariaLabel: '打开英文目录' };
+  }
+  const match = /^\/(?:zh\/)?read\/([^/]+)\/?$/.exec(path);
+  if (match) {
+    const requested = match[1];
+    const slug = requested.replace(/^original-/, '');
+    const archived = requested !== slug;
+    const edition = englishChapterForSlug(slug);
+    if (locale === 'zh') {
+      if (!edition || (archived && !edition.original)) {
+        return { href: '/read/', text: '英文目录', ariaLabel: '打开英文目录' };
+      }
+      const full = archived ? Boolean(edition.original?.source) : Boolean(edition.revised || edition.original?.source);
+      return { href: archived && edition.revised ? originalEnglishPath(slug) : `/read/${slug}/`,
+        text: 'English', ariaLabel: full ? '打开英文全文' : '打开英文概览' };
+    }
+    if (edition) {
+      return { href: `/zh/read/${archived ? 'original-' : ''}${slug}/`, text: '中文', ariaLabel: '阅读中文' };
+    }
   }
   const href = locale === 'zh' ? path.replace(/^\/zh(?=\/|$)/, '') || '/' : `/zh${path === '/' ? '/' : path}`;
   return { href, text: messages.switchText, ariaLabel: messages.switchLabel };

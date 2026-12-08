@@ -1,39 +1,25 @@
 import { expect, type Page, type Locator } from '@playwright/test';
 
-// A user can hide navigation to gain reading space; it must not shrink the usable expanded article.
-// Compare actual containing boxes, not root clientWidth (classic stable gutters differ on Linux).
-export async function expectReadableHiddenReader(page: Page, expandedArticleWidth: number) {
-  await expect(page.locator('.chapter-layout')).toHaveAttribute('data-sidebar', 'hidden');
-  const reopen = page.getByRole('button', { name: '显示章节栏', exact: true });
-  await expect(reopen).toBeVisible();
+// Compare the article with its actual containing box, including a classic scrollbar gutter.
+export async function expectCenteredReader(page: Page) {
+  const toggles = page.locator('.reading-tools summary');
+  await expect(toggles.first()).toBeVisible();
   const geometry = await page.evaluate(() => {
-    const layout = document.querySelector('.chapter-layout'), main = layout!.parentElement;
-    const body = document.querySelector('.reader-body'), article = document.querySelector('article');
-    const button = document.querySelector('[data-reopen-sidebar]'), style = window.getComputedStyle(main!);
-    const rect = (element: Element) => { const r = element.getBoundingClientRect(); return { left:r.left, right:r.right, width:r.width, height:r.height }; };
-    const bounds = main!.getBoundingClientRect();
-    const left = bounds.left + parseFloat(style.borderLeftWidth) + parseFloat(style.paddingLeft);
-    const right = bounds.right - parseFloat(style.borderRightWidth) - parseFloat(style.paddingRight);
-    const b = button!.getBoundingClientRect(), hit = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2);
-    return { mainContent:{left,right,width:right-left}, layout:rect(layout!), body:rect(body!), article:rect(article!),
-      heading:rect(article!.querySelector('h1')!), reopen:rect(button!), hit:button!.contains(hit),
-      overflow:document.documentElement.scrollWidth > document.documentElement.clientWidth };
+    const layout = document.querySelector('.chapter-layout')!;
+    const article = layout.querySelector('.chapter-prose')!;
+    const rect = (element: Element) => {
+      const { left, right, width, height } = element.getBoundingClientRect();
+      return { left, right, width, height };
+    };
+    return { layout: rect(layout), article: rect(article), heading: rect(article.querySelector('h1')!),
+      overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth };
   });
-  expect(expandedArticleWidth, 'expanded reading baseline must be usable').toBeGreaterThan(0);
-  expect(geometry.layout.width).toBeCloseTo(geometry.mainContent.width, 0);
-  expect(geometry.layout.left).toBeCloseTo(geometry.mainContent.left, 0);
-  expect(geometry.layout.right).toBeCloseTo(geometry.mainContent.right, 0);
-  expect(geometry.body.width, 'hidden reader must fill its available column').toBeCloseTo(geometry.layout.width, 0);
-  expect(geometry.body.left).toBeCloseTo(geometry.layout.left, 0);
-  expect(geometry.body.right).toBeCloseTo(geometry.layout.right, 0);
-  expect(geometry.article.width, 'hiding navigation must not reduce readable prose width').toBeGreaterThanOrEqual(expandedArticleWidth);
-  for (const box of [geometry.article, geometry.heading, geometry.reopen]) {
-    expect(box.width).toBeGreaterThan(0);
-    expect(box.left).toBeGreaterThanOrEqual(geometry.mainContent.left);
-    expect(box.right).toBeLessThanOrEqual(geometry.mainContent.right);
-  }
-  expect(geometry.overflow).toBe(false); expect(geometry.hit).toBe(true);
-  expect(geometry.reopen.height).toBeGreaterThanOrEqual(44);
+  expect(geometry.article.width).toBeGreaterThan(0);
+  expect(geometry.article.width).toBeLessThanOrEqual(640);
+  expect((geometry.article.left + geometry.article.right) / 2).toBeCloseTo((geometry.layout.left + geometry.layout.right) / 2, 0);
+  expect(geometry.heading.left).toBeGreaterThanOrEqual(geometry.layout.left);
+  expect(geometry.heading.right).toBeLessThanOrEqual(geometry.layout.right);
+  expect(geometry.overflow).toBe(false);
   return geometry;
 }
 

@@ -5,6 +5,8 @@ import type { ReadingLocator, ReadingPosition } from '../../reading-progress/mod
 import { englishReadingKey, subscribeExternalReadingChange, writeEnglishReadingPosition, writeReadingPosition } from '../../reading-progress/store.ts';
 import { withBasePath } from '../../config/deployment.ts';
 
+export const contentsHeadingLanded = 'reader-contents-heading-landed';
+
 export function ReadingProgress({ chapter, locale = 'zh' }: { chapter: ReadingLocator; locale?: 'en' | 'zh' }) {
   useEffect(() => {
     const article = document.querySelector<HTMLElement>(`article[data-chapter-id="${CSS.escape(chapter.chapterId)}"]`);
@@ -39,7 +41,7 @@ export function ReadingProgress({ chapter, locale = 'zh' }: { chapter: ReadingLo
     const arm = (event: Event) => {
       if (!event.isTrusted || failed || suspended() || !(event.target instanceof Element)) return;
       if (event.target.closest('input, textarea, select, [contenteditable], button, summary, [role="separator"]')) return;
-      if (!article.contains(event.target) && !event.target.closest('.book-rail, .outline-rail, .reading-disclosure-body') &&
+      if (!article.contains(event.target) && !event.target.closest('.reading-disclosure-body') &&
         event.target !== document.body && event.target !== document.documentElement) return;
       // Compositor scrolling can precede delivery of the trusted wheel event.
       // Compare against the last observed document scroll, not that already-moved offset.
@@ -57,8 +59,8 @@ export function ReadingProgress({ chapter, locale = 'zh' }: { chapter: ReadingLo
       if (Math.abs(y - intent.y) < 1) return;
       const bounds = article.getBoundingClientRect();
       if (bounds.top >= window.innerHeight || bounds.bottom <= 0) return;
-      const header = document.querySelector('.site-header'), tools = document.querySelector('.reading-tools');
-      const stickyBottom = Math.max(...[header, tools].map(element => element && window.getComputedStyle(element).position === 'sticky' ? element.getBoundingClientRect().bottom : 0));
+      const header = article.closest('.chapter-layout')?.querySelector('.reader-header');
+      const stickyBottom = header?.getBoundingClientRect().bottom ?? 0;
       const atEnd = y + window.innerHeight >= document.documentElement.scrollHeight - 1;
       const heading = [...chapter.headings].reverse().find(item => {
         const element = document.getElementById(item.id);
@@ -87,6 +89,15 @@ export function ReadingProgress({ chapter, locale = 'zh' }: { chapter: ReadingLo
         });
       });
     };
+    const contentsLanding = (event: Event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLElement) || document.activeElement !== target || !article.contains(target) ||
+        window.location.pathname !== withBasePath(chapter.href, process.env.NEXT_PUBLIC_BASE_PATH) ||
+        !chapter.headings.some(heading => heading.id === target.id)) return;
+      // A trusted contents selection is recorded once its closing animation has
+      // finished and the target can actually take focus.
+      stage(target.id);
+    };
     const pointer = (event: PointerEvent) => {
       disarm();
       dragging = event.isTrusted && event.button === 0 && event.clientX >= document.documentElement.clientWidth;
@@ -99,6 +110,7 @@ export function ReadingProgress({ chapter, locale = 'zh' }: { chapter: ReadingLo
     listen('pointerdown', pointer, true); listen('pointermove', event => { if (dragging) arm(event); }, true);
     listen('pointerup', () => { dragging = false; });
     listen('scroll', scroll); listen('click', section);
+    article.addEventListener(contentsHeadingLanded, contentsLanding, { signal: controller.signal });
     for (const type of ['resize', 'focusin', 'hashchange', 'popstate'] as const) listen(type, disarm);
     listen('pagehide', cancelPending);
     document.addEventListener('visibilitychange', cancelPending, { signal: controller.signal });

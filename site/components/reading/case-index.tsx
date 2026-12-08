@@ -8,17 +8,23 @@ const cases = [
   { slug: 'p8-good-answer', section: '给错误各找一把椅子', text: '评估 AI：同样答对三题，哪一种错误需要停下来？' },
 ] as const;
 
-export function CaseIndex() {
+const trialSections: Readonly<Record<string, string>> = {
+  'p7-restore': '绿勾旁边能添哪几行',
+  'p8-good-answer': '同样三分先收起哪一份',
+};
+
+export function CaseIndex({ trial = false }: { trial?: boolean }) {
   return <>
     <details className="case-index">
       <summary id="case-index">按问题找案例</summary>
       <ul>{cases.map(item =>
         <li key={item.slug}><a href={withBasePath(
-          '/zh/read/' + item.slug + '/#' + encodeURIComponent(item.section), process.env.NEXT_PUBLIC_BASE_PATH,
+          `/zh/read/${trial ? '' : 'original-'}${item.slug}/#${encodeURIComponent(trial ? trialSections[item.slug] ?? item.section : item.section)}`,
+          process.env.NEXT_PUBLIC_BASE_PATH,
         )}>{item.text}</a></li>)}
         <li><a href={'#' + browserShortReadingAnchor}>短读：我就想搜一门课</a></li>
       </ul>
     </details>
-    <BrowserShortReading />
+    <BrowserShortReading trial={trial} />
   </>;
 }

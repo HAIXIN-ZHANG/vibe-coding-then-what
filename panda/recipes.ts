@@ -80,22 +80,40 @@ export const callout = defineSlotRecipe({
 export const codeBlock = defineSlotRecipe({
   className: 'reading-code', slots: ['root', 'header', 'language', 'pre', 'status', 'fallback'],
   base: {
-    root: { minWidth: 0, marginInline: 0, marginBlock: 'token(spacing.prose.blockGap)', borderRadius: 'token(radii.shape.card)', borderWidth: 'token(borderWidths.stroke.subtle)', borderStyle: 'solid', borderColor: 'token(colors.border.default)', backgroundColor: 'token(colors.bg.subtle)', overflow: 'hidden' },
-    header: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 'token(spacing.control.gap)', padding: 'token(spacing.control.paddingInline)', borderBottomWidth: 'token(borderWidths.stroke.subtle)', borderBottomStyle: 'solid', borderColor: 'token(colors.border.default)' },
-    language: { textStyle: 'small', color: 'token(colors.fg.muted)' },
-    pre: { margin: 0, padding: 'token(spacing.card.padding)', maxWidth: '100%', overflowX: 'auto', textStyle: 'mono', whiteSpace: 'pre', overflowWrap: 'normal', '& code': { font: 'inherit' } },
-    status: { margin: 0, paddingInline: 'token(spacing.control.paddingInline)', textStyle: 'small', color: 'token(colors.fg.muted)' },
-    fallback: { display: 'block', margin: 'token(spacing.control.paddingInline)', '& textarea': { display: 'block', width: '100%', minHeight: '6rem', marginTop: 'token(spacing.control.gap)', padding: 'token(spacing.control.gap)', color: 'token(colors.fg.default)', backgroundColor: 'token(colors.bg.surface)', borderColor: 'token(colors.border.control)', textStyle: 'mono' } },
+    root: { minWidth: 0, maxWidth: '100%', marginInline: 0, marginBlock: 'token(spacing.prose.blockGap)' },
+    header: {
+      display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto', alignItems: 'center',
+      gap: 'token(spacing.control.gap)', paddingInline: 'token(spacing.control.gap)',
+    },
+    language: { minWidth: 0, textStyle: 'small', color: 'token(colors.fg.muted)' },
+    pre: {
+      margin: 0, minWidth: 0, maxWidth: '100%', padding: 'token(spacing.card.padding)',
+      backgroundColor: 'token(colors.bg.subtle)', borderRadius: '12px',
+      overflowX: 'auto', overscrollBehaviorX: 'contain',
+      textStyle: 'mono', whiteSpace: 'pre', overflowWrap: 'normal',
+      '& code': { font: 'inherit' },
+    },
+    status: { margin: 0, paddingInline: 'token(spacing.control.gap)', textStyle: 'small', color: 'token(colors.fg.muted)' },
+    fallback: {
+      display: 'block', marginBlockStart: 'token(spacing.control.gap)',
+      '& textarea': {
+        display: 'block', width: '100%', maxWidth: '100%', minHeight: '6rem',
+        marginTop: 'token(spacing.control.gap)', padding: 'token(spacing.control.gap)',
+        color: 'token(colors.fg.default)', backgroundColor: 'token(colors.bg.surface)',
+        borderColor: 'token(colors.border.control)', textStyle: 'mono',
+      },
+    },
   },
 });
 
 export const comparison = defineSlotRecipe({
-  className: 'reading-comparison', slots: ['region', 'table', 'caption', 'header', 'cell'],
+  className: 'reading-comparison', slots: ['root', 'region', 'table', 'caption', 'header', 'cell'],
   base: {
-    region: { minWidth: 0, maxWidth: '100%', overflowX: 'auto', marginBlock: 'token(spacing.prose.blockGap)' },
+    root: { minWidth: 0, maxWidth: '100%', marginInline: 0, marginBlock: 'token(spacing.prose.blockGap)' },
+    region: { minWidth: 0, maxWidth: '100%', overflowX: 'auto', overscrollBehaviorX: 'contain' },
     table: { borderCollapse: 'collapse', width: '100%', textStyle: 'ui', color: 'token(colors.fg.default)', '& th, & td': { minWidth: '12ch', overflowWrap: 'normal', wordBreak: 'normal' } },
-    caption: { textAlign: 'start', color: 'token(colors.fg.muted)', textStyle: 'small', marginBottom: 'token(spacing.control.gap)' },
-    header: { paddingInline: 'token(spacing.table.cellInline)', paddingBlock: 'token(spacing.table.cellBlock)', textAlign: 'start', backgroundColor: 'token(colors.bg.selected)', borderBottomWidth: 'token(borderWidths.stroke.subtle)', borderBottomStyle: 'solid', borderColor: 'token(colors.border.default)', verticalAlign: 'top' },
+    caption: { textAlign: 'start', color: 'token(colors.fg.muted)', textStyle: 'small', marginBlockStart: 'token(spacing.control.gap)' },
+    header: { paddingInline: 'token(spacing.table.cellInline)', paddingBlock: 'token(spacing.table.cellBlock)', textAlign: 'start', borderBottomWidth: 'token(borderWidths.stroke.subtle)', borderBottomStyle: 'solid', borderColor: 'token(colors.border.default)', verticalAlign: 'top' },
     cell: { paddingInline: 'token(spacing.table.cellInline)', paddingBlock: 'token(spacing.table.cellBlock)', textAlign: 'start', borderBottomWidth: 'token(borderWidths.stroke.subtle)', borderBottomStyle: 'solid', borderColor: 'token(colors.border.default)', verticalAlign: 'top', '& code': { whiteSpace: 'nowrap' } },
   },
 });

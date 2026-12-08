@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 449" fill="none" stroke="var(--fig-ink, #222326)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="var(--fig-box, #ffffff)">
+    <rect x="12" y="46" width="74" height="47" rx="9"/>
+    <rect x="95" y="46" width="74" height="47" rx="9"/>
+    <rect x="178" y="46" width="74" height="47" rx="9"/>
+    <rect x="12" y="134" width="161" height="44" rx="9" stroke="var(--fig-accent, #1958cf)" stroke-width="2"/>
+    <rect x="12" y="196" width="108" height="27" rx="9"/>
+    <rect x="144" y="196" width="108" height="27" rx="9"/>
+    <rect x="12" y="240" width="240" height="44" rx="9"/>
+    <rect x="12" y="298" width="240" height="44" rx="9"/>
+    <rect x="12" y="356" width="240" height="27" rx="9"/>
+    <rect x="12" y="402" width="240" height="43" rx="9" stroke-width="2"/>
+  </g>
+  <path d="M86 69h8m-4-4 4 4-4 4M169 69h8m-4-4 4 4-4 4"/>
+  <path d="M215 93v13H92.5v25m-4-4 4 4 4-4M73 119h19.5"/>
+  <path d="M173 156h17" stroke-dasharray="2 3"/>
+  <path d="M190 151v10" stroke-width="2"/>
+  <path d="M92.5 178v7H66v9m-4-4 4 4 4-4M92.5 185H198v9m-4-4 4 4 4-4"/>
+  <path d="M66 223v7h66v8m-4-4 4 4 4-4M198 223v7h-66"/>
+  <path d="M132 284v12m-4-4 4 4 4-4M132 342v12m-4-4 4 4 4-4M132 383v17m-4-4 4 4 4-4"/>
+  <g fill="var(--fig-ink, #222326)" stroke="none" font-size="13" font-family="var(--fig-font, 'Songti SC', 'Noto Serif SC', serif)">
+    <text x="12" y="36" font-weight="700">资料入库</text>
+    <g text-anchor="middle">
+      <text x="49" y="65" font-weight="700">上传登记</text>
+      <text x="49" y="85" font-size="12.5">学校、权限</text>
+      <text x="132" y="65" font-weight="700">分块</text>
+      <text x="132" y="85" font-size="12.5">条件留同段</text>
+      <text x="215" y="65" font-weight="700">建索引</text>
+      <text x="215" y="85" font-size="12.5">学校、版本</text>
+    </g>
+    <text x="12" y="123" font-weight="700">学员提问</text>
+    <g text-anchor="middle">
+      <text x="92.5" y="150" font-weight="700">先限本校与当前权限</text>
+      <text x="92.5" y="170" font-size="12.5">① 越权：混入别校资料</text>
+      <text x="222" y="150" font-size="12.5">别校资料</text>
+      <text x="222" y="170" font-size="12.5" font-weight="700">挡下</text>
+      <text x="66" y="214" font-size="12.5">关键词检索</text>
+      <text x="198" y="214" font-size="12.5">向量语义检索</text>
+      <text x="132" y="256" font-weight="700">合并候选，重排选段</text>
+      <text x="132" y="276" font-size="12.5">② 取错：候选缺少雨天条件</text>
+      <text x="132" y="314" font-weight="700">核对版本及权限，再交模型</text>
+      <text x="132" y="334" font-size="12.5">③ 读错：材料完整，读错雨天条件</text>
+      <text x="132" y="374" font-weight="700">带出处的回答</text>
+    </g>
+    <text x="18" y="396" font-size="12.5">读者打开引用</text>
+    <g text-anchor="middle">
+      <text x="132" y="418" font-weight="700">重新核对当前权限</text>
+      <text x="132" y="438" font-size="12.5">获准才打开原文位置</text>
+    </g>
+  </g>
+</svg>

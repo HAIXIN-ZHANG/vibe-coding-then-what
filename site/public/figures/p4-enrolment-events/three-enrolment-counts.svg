@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 336" fill="none" stroke="var(--fig-ink, #222326)" stroke-width="1.3">
+  <g fill="var(--fig-box, #ffffff)">
+    <rect x="2" y="35" width="260" height="55" rx="9"/>
+    <rect x="2" y="102" width="260" height="55" rx="9"/>
+    <rect x="2" y="169" width="260" height="55" rx="9" stroke="var(--fig-accent, #1958cf)" stroke-width="2"/>
+    <rect x="2" y="253" width="260" height="64" rx="9"/>
+  </g>
+  <path d="M2 239h260"/>
+  <g fill="var(--fig-ink, #222326)" stroke="none" font-size="13" font-family="var(--fig-font, 'Songti SC', 'Noto Serif SC', serif)">
+    <text x="2" y="19" font-weight="700">星期五，同一场课</text>
+    <text x="15" y="58" font-weight="700">3 次点击确认报名</text>
+    <text x="15" y="79">小林点两次，另一位学员点一次</text>
+    <text x="15" y="125" font-weight="700">2 条已创建的报名</text>
+    <text x="15" y="146">两人各有一条成功提交的记录</text>
+    <text x="15" y="192" font-weight="700">1 次界面显示成功</text>
+    <text x="15" y="213">只有另一位学员的手机当场显示</text>
+    <text x="15" y="276" font-weight="700">另一位学员晚上取消</text>
+    <text x="15" y="299">明早有效名单 1 人，历史创建仍是 2 条</text>
+  </g>
+</svg>

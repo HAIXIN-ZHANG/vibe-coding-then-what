@@ -1,4 +1,4 @@
-import { test as base, expect, type Locator, type Page } from '@playwright/test';
+import { test as base, expect, type Page } from '@playwright/test';
 import { withBasePath } from '../../site/config/deployment.ts';
 import { expectVisibleKeyboardFocus } from './support/reading-assertions.ts';
 
@@ -21,7 +21,7 @@ async function measurePassage(page: Page) {
     const readableTop = Math.max(0, ...[...document.querySelectorAll('.site-header, .reading-tools')]
       .filter(element => window.getComputedStyle(element).position === 'sticky')
       .map(element => element.getBoundingClientRect().bottom));
-    const visible = [...document.querySelectorAll('.chapter-prose > p')].flatMap((paragraph, index) => {
+    const visible = [...document.querySelectorAll('.chapter-prose > p, .chapter-note-pair > p')].flatMap((paragraph, index) => {
       const bounds = paragraph.getBoundingClientRect();
       if (bounds.bottom <= readableTop || bounds.top >= window.innerHeight) return [];
       const range = document.createRange();
@@ -37,75 +37,48 @@ async function measurePassage(page: Page) {
   });
 }
 
-test('quiet reset retains the reading passage and keyboard focus across saved and clamped widths', async ({ page }, testInfo) => {
-  await page.setViewportSize({ width: 1440, height: 900 }); await chapter(page);
-  const grip = page.getByRole('separator', { name: '调整章节栏宽度' });
-  const reset = page.getByRole('button', { name: '重置宽度', exact: true });
-  const persistedWidth = () => page.evaluate(() => JSON.parse(window.localStorage.getItem('btf.readerNavigation')!).width);
-  async function checkReset(label: string, trigger = reset) {
+test('keyboard disclosure retains the same reading passage and visible return focus', async ({ page }, testInfo) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await chapter(page);
     await page.evaluate(() => window.scrollTo(0, 600));
+    const trigger = page.locator('.reader-book-navigation summary');
     await trigger.focus();
     const before = await measurePassage(page);
     const passage = before.visible[0];
-    expect(passage, 'a prose paragraph must be readable before reset').toBeDefined();
+    expect(passage).toBeDefined();
     await trigger.press('Enter');
-    await expect(reset).toHaveCount(0);
-    await expect(grip).toHaveAttribute('aria-valuenow', '248');
+    await expect(page.locator('#reader-book-navigation')).toBeVisible();
+    await trigger.press('Escape');
     const after = await measurePassage(page);
-    await testInfo.attach(label, { body: JSON.stringify({ before, after }), contentType: 'application/json' });
-    await expectVisibleKeyboardFocus(grip);
+    await expectVisibleKeyboardFocus(trigger);
     const same = after.visible.find(paragraph => paragraph.index === passage.index);
-    expect(same, 'the same prose paragraph must remain readable after reset').toBeDefined();
-    // Rewrapping can move a line at the reading edge.
-    expect(Math.abs(same!.offset - passage.offset), 'the passage must stay within one line of its previous viewport position')
-      .toBeLessThanOrEqual(Math.max(same!.lineHeight, passage.lineHeight) + 1);
-    expect(await persistedWidth()).toBe(248);
+    expect(same).toBeDefined();
+    expect(Math.abs(same!.offset - passage.offset)).toBeLessThanOrEqual(passage.lineHeight + 1);
+    await testInfo.attach(`reader-disclosure-${width}`, { body: JSON.stringify({ before, after }), contentType: 'application/json' });
   }
-  await expect(reset).toHaveCount(0);
-  await expect(page.locator('.sidebar-width-controls')).toHaveCount(0);
-  await grip.focus(); await grip.press('End'); await expect(grip).toHaveAttribute('aria-valuenow', '360');
-  await expect(reset).toBeVisible();
-  await page.setViewportSize({ width: 900, height: 900 });
-  await expect(grip).toHaveAttribute('aria-valuenow', '300'); await expect(reset).toBeVisible();
-  expect(await persistedWidth()).toBe(360);
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await expect(grip).toHaveAttribute('aria-valuenow', '360');
-  await checkReset('wide rail to default');
-  await grip.press('Home'); await expect(grip).toHaveAttribute('aria-valuenow', '224');
-  await checkReset('narrow rail to default');
-  await grip.press('End');
-  await page.setViewportSize({ width: 900, height: 900 });
-  await expect(grip).toHaveAttribute('aria-valuenow', '300');
-  expect(await persistedWidth()).toBe(360);
-  await checkReset('clamped rail to default');
-  await grip.press('ArrowRight'); await expect(reset).toBeVisible();
-  await checkReset('keyboard reset on the separator', grip);
 });
 
-test('sidebar actions remain recognizable in 44px controls across collapse, hide and restore', async ({ page }) => {
-  await page.setViewportSize({ width: 1261, height: 900 }); await chapter(page);
-  async function icon(button: Locator, kind: string) {
-    const image = button.locator(`[data-sidebar-icon="${kind}"]`);
+test('reader disclosure icon and full-sized keyboard targets remain recognizable', async ({ page }) => {
+  await page.setViewportSize({ width: 1261, height: 900 });
+  await chapter(page);
+  for (const summary of await page.locator('.reading-tools summary').all()) {
+    const image = summary.locator('.reading-disclosure-icon');
     await expect(image).toBeVisible();
-    const geometry = await image.evaluate(element => {
-      const box = element.getBoundingClientRect(), button = element.closest('button')!.getBoundingClientRect(), style = window.getComputedStyle(element);
-      return { width: box.width, height: box.height, target: [button.width, button.height], mask: style.maskImage, color: style.color, paint: style.backgroundColor };
+    const appearance = await image.evaluate(element => {
+      const icon = element.getBoundingClientRect(), control = element.closest('summary')!.getBoundingClientRect();
+      const style = window.getComputedStyle(element);
+      return { width: icon.width, height: icon.height, target: control.height, mask: style.maskImage, color: style.color, paint: style.backgroundColor };
     });
-    expect(geometry.width).toBeGreaterThan(0); expect(geometry.height).toBeGreaterThan(0);
-    expect(geometry.target.every(value => value >= 44)).toBe(true);
-    expect(geometry.mask).toContain(`${at(`/icons/reader/${kind}.svg`)}`);
-    expect(geometry.paint).toBe(geometry.color);
-    const response = await page.request.get(at(`/icons/reader/${kind}.svg`)); expect(response.status()).toBe(200);
-    expect(await response.text()).toContain('<svg');
+    expect(appearance.width).toBeGreaterThan(0);
+    expect(appearance.height).toBeGreaterThan(0);
+    expect(appearance.target).toBeGreaterThanOrEqual(44);
+    expect(appearance.mask).toContain(at('/icons/reader/section-list.svg'));
+    expect(appearance.paint).toBe(appearance.color);
   }
-  const collapse = page.getByRole('button', { name: '收起章节栏', exact: true }); await icon(collapse,'collapse');
-  await collapse.focus(); await collapse.press('Enter');
-  const expand = page.getByRole('button', { name: '展开章节栏', exact: true }); await expect(expand).toBeFocused(); await icon(expand,'expand');
-  const hide = page.getByRole('button', { name: '隐藏章节栏', exact: true }).filter({ visible: true });
-  await icon(hide,'hide'); await hide.press('Enter');
-  const reopen = page.getByRole('button', { name: '显示章节栏', exact: true }); await expect(reopen).toBeFocused(); await icon(reopen,'reopen');
-  await reopen.press('Enter'); await expect(collapse).toBeFocused();
-  await expect(page.locator('.chapter-layout')).toHaveAttribute('data-sidebar','expanded');
+  const response = await page.request.get(at('/icons/reader/section-list.svg'));
+  expect(response.status()).toBe(200);
+  expect(await response.text()).toContain('<svg');
 });
 
 test('reading text and headings enlarge without clipping or page overflow', async ({ page }, testInfo) => {
@@ -135,16 +108,19 @@ test('reading actions retain forced-color focus and usable visible icons', async
   await page.getByRole('radio', { name: '深色', exact: true }).check();
   await page.keyboard.press('Escape'); await expect(trigger).toBeFocused();
   await page.emulateMedia({ forcedColors: 'active' });
-  for (const control of [trigger,search,page.getByRole('button',{name:'收起章节栏',exact:true})]) {
+  const outline = page.locator('.reader-outline summary');
+  for (const control of [trigger, search, outline]) {
     await control.focus(); await control.press('Shift+Tab'); await page.keyboard.press('Tab');
     await expectVisibleKeyboardFocus(control);
   }
-  const image = page.locator('[data-sidebar-icon="collapse"]');
+  const image = outline.locator('.reading-disclosure-icon');
   const forced = await image.evaluate(e => ({ paint:window.getComputedStyle(e).backgroundColor,color:window.getComputedStyle(e).color,adjust:window.getComputedStyle(e).forcedColorAdjust }));
   expect(forced.paint).not.toBe('rgba(0, 0, 0, 0)');
   await page.screenshot({ path:testInfo.outputPath('reader-forced-colors.png') });
-  await page.getByRole('button',{name:'收起章节栏',exact:true}).press('Enter');
-  await expect(page.getByRole('button',{name:'展开章节栏',exact:true})).toBeFocused();
+  await outline.press('Enter');
+  await expect(page.locator('.reader-outline nav')).toBeVisible();
+  await outline.press('Escape');
+  await expectVisibleKeyboardFocus(outline);
   await search.click(); await expect(page.getByRole('dialog')).toBeVisible(); await page.keyboard.press('Escape'); await expect(search).toBeFocused();
   await expect(page.getByText('Reading size',{exact:true})).toHaveCount(0);
 });

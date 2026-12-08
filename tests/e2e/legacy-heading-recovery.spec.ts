@@ -60,7 +60,7 @@ test('same-page missing and malformed headings recover at the chapter start and 
     await expect.poll(() => page.evaluate(({ id, beforeY }) => {
       if (Math.abs(window.scrollY - beforeY) <= 1) return true;
       const target = document.getElementById(id)!.getBoundingClientRect();
-      const tools = document.querySelector('.reading-tools')!.getBoundingClientRect();
+      const tools = document.querySelector('.reader-header')!.getBoundingClientRect();
       return target.top >= tools.bottom && target.bottom <= window.innerHeight;
     }, { id: alias!.headingId, beforeY })).toBe(true);
     expect(await records(page)).toEqual(before);

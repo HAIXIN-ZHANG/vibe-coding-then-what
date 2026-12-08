@@ -4,10 +4,10 @@ import { alternateLocalePath, defaultLocale, getMessages } from '../site/config/
 import { chapterManifest } from '../site/content/manifest.ts';
 
 test('localized book identity and English catalog labels preserve the separate edition identities', () => {
-  assert.equal(getMessages('en').description, 'Understanding the Systems We Build, and Learning to Live with What We Can’t Fully Control');
-  assert.equal(getMessages('zh').description, '看懂我们构建的系统，也学着与无法完全掌控的事相处。');
-  assert.equal(getMessages('en').title, 'Vibe Coding, Then What?');
-  assert.equal(getMessages('zh').title, '用 AI 写代码：能跑，然后呢？');
+  assert.equal(getMessages('en').description, "Stories from the system behind the code you didn't write");
+  assert.equal(getMessages('zh').description, 'AI 写的代码背后，那套系统的故事');
+  assert.equal(getMessages('en').title, 'AI Wrote It. It Runs. Then What?');
+  assert.equal(getMessages('zh').title, 'AI 写完了，能跑，然后呢？');
   assert.deepEqual(Object.keys(getMessages('en').chapterLabels), ['opening', 'G01', 'F01', 'P810']);
   for (const chapter of chapterManifest) {
     assert.equal(chapter.locale, 'zh');

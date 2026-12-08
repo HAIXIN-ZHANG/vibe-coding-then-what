@@ -1,4 +1,6 @@
-import type { Nodes, Root } from 'mdast';
+import type { Image, Nodes, Root } from 'mdast';
+import { localFigurePaths } from './local-edition.ts';
+import { figureFilename } from './markdown-figure-path.ts';
 import { markPassages } from './passage-anchors.ts';
 import { fromMarkdown } from 'mdast-util-from-markdown';
 import { gfmTableFromMarkdown } from 'mdast-util-gfm-table';
@@ -29,8 +31,23 @@ const supportedNodes = new Set([
   'list', 'listItem', 'blockquote', 'code', 'link', 'table', 'tableRow', 'tableCell', 'thematicBreak',
 ]);
 
-export function parseMarkdown(source: string): ParsedMarkdown {
+export function parseMarkdown(
+  source: string, figureSlug?: string, local = false,
+  approvedFigurePath?: (url: string) => string,
+): ParsedMarkdown {
   const tree = fromMarkdown(source, { extensions: [gfmTable()], mdastExtensions: [gfmTableFromMarkdown()] });
+  const standaloneImages = new Set<Image>();
+  if (figureSlug) {
+    for (const block of tree.children) {
+      const image = block.type === 'paragraph' && block.children.length === 1 ? block.children[0] : undefined;
+      if (image?.type === 'image') {
+        if (local && Object.hasOwn(localFigurePaths, image.url)) image.url = localFigurePaths[image.url];
+        if (approvedFigurePath) image.url = approvedFigurePath(image.url);
+        figureFilename(image, figureSlug);
+        standaloneImages.add(image);
+      }
+    }
+  }
   const headings: HeadingLink[] = [];
   const usedIds = new Set(['main']);
   const headingIds: string[] = [];
@@ -38,6 +55,7 @@ export function parseMarkdown(source: string): ParsedMarkdown {
   let h1Count = 0;
   let sectionTitle = '';
   walkMarkdown(tree, node => {
+    if (node.type === 'image' && standaloneImages.has(node)) return;
     if (!supportedNodes.has(node.type)) throw new Error(`Unsupported or unsafe Markdown node: ${node.type}`);
     if (node.type === 'heading') {
       const text = nodeText(node);

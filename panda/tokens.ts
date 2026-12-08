@@ -349,6 +349,12 @@ export const tokens = defineTokens({
     "chinese": {
       "value": "{fonts.body}"
     },
+    "readingChinese": {
+      "value": "\"Songti SC\", \"Noto Serif SC\", \"Noto Serif CJK SC\", \"Source Han Serif SC\", serif"
+    },
+    "readingEnglish": {
+      "value": "Spectral, \"Iowan Old Style\", Georgia, serif"
+    },
     "mono": {
       "value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace"
     }
@@ -916,6 +922,9 @@ export const semanticTokens = defineSemanticTokens({
     "size": {
       "actionMin": {
         "value": "{sizes.44}"
+      },
+      "readerMeasure": {
+        "value": "640px"
       },
       "proseMax": {
         "value": "{sizes.704}"

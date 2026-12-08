@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 373" fill="none" stroke="var(--fig-ink, #222326)" stroke-width="1.3">
+  <g fill="var(--fig-box, #ffffff)">
+    <rect x="2" y="35" width="260" height="255" rx="9"/>
+    <rect x="16" y="99" width="232" height="111" rx="9" stroke="var(--fig-accent, #1958cf)" stroke-width="2"/>
+    <rect x="28" y="152" width="208" height="43" rx="9"/>
+  </g>
+  <path d="M15 226h234"/>
+  <g fill="var(--fig-ink, #222326)" stroke="none" font-size="13" font-family="var(--fig-font, 'Songti SC', 'Noto Serif SC', serif)">
+    <text x="2" y="19" font-weight="700">沿同一个请求号 Q51 对照</text>
+    <text x="15" y="60" font-weight="700">浏览器：发出到收全 400 毫秒</text>
+    <text x="15" y="81">用请求号关联服务端记录</text>
+    <text x="29" y="124" font-weight="700">应用处理到送出约 180 毫秒</text>
+    <text x="29" y="145">追踪里的查询算在这段内</text>
+    <text x="40" y="179" font-weight="700">查询约 70 毫秒</text>
+    <text x="15" y="249">余下约 220 毫秒，具体去向待查</text>
+    <text x="15" y="272">可含传输、网关等待或未量到的工作</text>
+    <text x="2" y="315">按下到发出另有 1.8 秒</text>
+    <text x="2" y="337">收全到卡片可打开另有 0.2 秒</text>
+    <text x="2" y="359">方框表示包含关系，时钟未对齐</text>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 288" fill="none" stroke="var(--fig-ink, #222326)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="24" y="34" width="216" height="48" rx="9" fill="var(--fig-box, #ffffff)"/>
+  <path d="M45 82v50m-4-4 4 4 4-4M219 135V85m-4 4 4-4 4 4"/>
+  <rect x="24" y="135" width="216" height="48" rx="9" fill="var(--fig-box, #ffffff)" stroke="var(--fig-accent, #1958cf)" stroke-width="2"/>
+  <path d="M45 183v50m-4-4 4 4 4-4M219 236v-50m-4 4 4-4 4 4"/>
+  <rect x="24" y="236" width="216" height="48" rx="9" fill="var(--fig-box, #ffffff)"/>
+  <g fill="var(--fig-ink, #222326)" stroke="none" font-size="13" font-family="var(--fig-font, 'Songti SC', 'Noto Serif SC', serif)">
+    <g text-anchor="middle">
+      <text x="132" y="54" font-weight="700">浏览器中的页面</text>
+      <text x="132" y="74" font-size="12.5">收集选择，显示反馈</text>
+    </g>
+    <text x="56" y="113" font-size="12.5">HTTP 请求</text>
+    <text x="208" y="113" font-size="12.5" text-anchor="end">返回结果</text>
+    <g text-anchor="middle">
+      <text x="132" y="155" font-weight="700">应用服务</text>
+      <text x="132" y="175" font-size="12.5">判断权限，执行报名规则</text>
+    </g>
+    <text x="56" y="214" font-size="12.5">数据库操作</text>
+    <text x="208" y="214" font-size="12.5" text-anchor="end">返回结果</text>
+    <g text-anchor="middle">
+      <text x="132" y="256" font-weight="700">业务数据库</text>
+      <text x="132" y="276" font-size="12.5">保存和读取报名记录</text>
+    </g>
+  </g>
+</svg>

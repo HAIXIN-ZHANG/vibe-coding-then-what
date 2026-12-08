@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 310" fill="none" stroke="var(--fig-ink, #222326)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M55 59h194m-4-4 4 4-4 4"/>
+  <g fill="var(--fig-box, #ffffff)">
+    <rect x="55" y="75" width="197" height="52" rx="9"/>
+    <rect x="55" y="143" width="197" height="64" rx="9" stroke="var(--fig-accent, #1958cf)" stroke-width="2"/>
+    <rect x="55" y="223" width="197" height="79" rx="9"/>
+  </g>
+  <path d="M120 82v38m66-38v38M120 150v50m66-50v50" stroke-dasharray="2 4"/>
+  <path d="M68 281h102" stroke-dasharray="3 3"/>
+  <path d="M170 281h17m-4-4 4 4-4 4"/>
+  <g fill="var(--fig-ink, #222326)" stroke="none" font-size="13" font-family="var(--fig-font, 'Songti SC', 'Noto Serif SC', serif)">
+    <text x="12" y="41" font-weight="700">一种可能的顺序</text>
+    <text x="12" y="64" font-size="12.5">先后</text>
+    <text x="12" y="105" font-weight="700">资源</text>
+    <g text-anchor="middle" font-size="12.5">
+      <text x="87" y="105">发出请求</text>
+      <text x="153" y="105">等待结果</text>
+      <text x="219" y="105">结果返回</text>
+    </g>
+    <text x="12" y="178" font-weight="700">执行</text>
+    <g text-anchor="middle" font-size="12.5">
+      <text x="87" y="169">当前函数</text>
+      <text x="87" y="190">暂停等待</text>
+      <text x="153" y="169">可做</text>
+      <text x="153" y="190">其他工作</text>
+      <text x="219" y="169">后续处理</text>
+      <text x="219" y="190" font-weight="700">修改 DOM</text>
+    </g>
+    <text x="12" y="265" font-weight="700">屏幕</text>
+    <text x="69" y="264" font-size="12.5">旧画面持续</text>
+    <g text-anchor="middle" font-size="12.5">
+      <text x="219" y="258">能呈现时</text>
+      <text x="219" y="279" font-weight="700">更新画面</text>
+    </g>
+  </g>
+</svg>

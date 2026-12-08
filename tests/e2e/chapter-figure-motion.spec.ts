@@ -1,0 +1,142 @@
+import { expect, test, type Locator, type Page } from '@playwright/test';
+import { withBasePath } from '../../site/config/deployment.ts';
+
+test.use({ viewport: { width: 390, height: 844 } });
+
+async function figureAtReadingPosition(page: Page) {
+  await page.goto(withBasePath('/zh/read/browser-foundations/', process.env.NEXT_PUBLIC_BASE_PATH));
+  const figure = page.locator('#chapter-figure-2-1');
+  const trigger = figure.getByRole('link', { name: '查看图 2-1 大图' });
+  await figure.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await trigger.focus();
+  const scroll = await page.evaluate(() => scrollY);
+  const inline = figure.locator('.chapter-figure-content svg');
+  const origin = (await inline.boundingBox())!;
+  const modal = figure.locator('dialog');
+  const image = modal.locator('.chapter-figure-dialog-scroll svg');
+  const passage = page.locator('#chapter-figure-2-1 + p[data-passage-section], #chapter-figure-2-1 + .chapter-figure-original + p[data-passage-section]');
+  return { figure, trigger, scroll, origin, modal, image, passage };
+}
+
+async function flightFrames(modal: Locator) {
+  return modal.evaluate(element => new Promise<number[]>(resolve => {
+    const flight = element.querySelector('.chapter-figure-flight')!;
+    const positions: number[] = [];
+    function sample() {
+      if (!element.hasAttribute('data-figure-motion')) {
+        resolve(positions);
+        return;
+      }
+      positions.push(flight.getBoundingClientRect().y);
+      requestAnimationFrame(sample);
+    }
+    sample();
+  }));
+}
+
+test('figure 2-1 springs between its real placements and remains reversible and scrollable', async ({ page }, info) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const { figure, trigger, scroll, origin, modal, image, passage } = await figureAtReadingPosition(page);
+  await trigger.press('Enter');
+  await expect(modal).toHaveAttribute('data-figure-motion', 'opening');
+  const opening = await flightFrames(modal);
+  const destination = (await image.boundingBox())!;
+  expect(opening.length).toBeGreaterThan(3);
+  expect(Math.abs(opening[0] - origin.y)).toBeLessThan(12);
+  expect(Math.abs(opening.at(-1)! - destination.y)).toBeLessThan(2);
+  expect(Math.abs(origin.y - destination.y)).toBeGreaterThan(15);
+
+  const zoom = modal.getByRole('button', { name: '放大', exact: true });
+  await zoom.press('Enter');
+  expect((await image.boundingBox())!.width).toBeGreaterThan(destination.width * 1.45);
+  const zoomViewport = modal.getByRole('region', { name: '图像滚动区' });
+  await zoomViewport.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(() => zoomViewport.evaluate(element => element.scrollLeft)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth])).toEqual([390, 390]);
+  await modal.getByRole('button', { name: '还原大小' }).press('Enter');
+
+  const strip = (await modal.locator('.chapter-figure-dialog-actions').boundingBox())!;
+  const x = strip.x + 12;
+  const y = strip.y + 22;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x, y - 40);
+  await expect(modal).toHaveAttribute('data-figure-motion', 'dragging');
+  const up = (await modal.locator('.chapter-figure-flight').boundingBox())!.y;
+  expect(up - destination.y).toBeCloseTo(-14, 0);
+  await page.mouse.move(x, y + 56);
+  const down = (await modal.locator('.chapter-figure-flight').boundingBox())!.y;
+  expect(down - destination.y).toBeCloseTo(56, 0);
+  // Let pointer velocity decay while it is held, isolating the distance check.
+  await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 100)));
+  await page.mouse.up();
+  await expect(modal).not.toHaveAttribute('data-figure-motion', /./);
+  await expect(modal).toBeVisible();
+
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x, y + 105, { steps: 4 });
+  await page.mouse.up();
+  await expect(modal).toHaveAttribute('data-figure-motion', 'closing');
+  const closing = await flightFrames(modal);
+  expect(closing.length).toBeGreaterThan(3);
+  expect(Math.abs(closing.at(-1)! - origin.y)).toBeLessThan(2);
+  await expect(modal).toBeHidden();
+  await expect(trigger).toBeFocused();
+  expect(await page.evaluate(() => scrollY)).toBe(scroll);
+  await expect(figure).toHaveAttribute('data-figure-returned', 'true');
+  expect(await passage.evaluate(element => getComputedStyle(element).backgroundColor)).not.toBe('rgba(0, 0, 0, 0)');
+  await page.screenshot({ path: info.outputPath('return-390.png') });
+
+  // Reverse a new opening before it settles, using the same keyboard close path.
+  await trigger.press('Enter');
+  await expect(modal).toHaveAttribute('data-figure-motion', 'opening');
+  const flight = modal.locator('.chapter-figure-flight');
+  await expect.poll(async () => Math.abs((await flight.boundingBox())!.y - origin.y)).toBeGreaterThan(9);
+  const turning = (await flight.boundingBox())!.y;
+  await page.keyboard.press('Escape');
+  await expect(modal).toHaveAttribute('data-figure-motion', 'closing');
+  const afterEscape = (await flight.boundingBox())!.y;
+  expect(Math.abs(afterEscape - turning)).toBeLessThan(22);
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x, y - 25);
+  await expect(modal).toHaveAttribute('data-figure-motion', 'dragging');
+  await page.mouse.up();
+  await expect(modal).not.toHaveAttribute('data-figure-motion', /./);
+  await expect(modal).toBeVisible();
+  await modal.getByRole('button', { name: '关闭大图' }).press('Enter');
+  await expect(modal).toBeHidden();
+  await expect(trigger).toBeFocused();
+  expect(await page.evaluate(() => scrollY)).toBe(scroll);
+  console.log(JSON.stringify({ originY: origin.y, destinationY: destination.y, openFrames: opening.length,
+    closeFrames: closing.length, upward: up - destination.y, downward: down - destination.y,
+    projectedDismissDistance: 105, turning, afterEscape, reopenedWhileClosing: true, scroll }));
+});
+
+test('the same figure opens and closes immediately with reduced motion and returns to the passage', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const { figure, trigger, scroll, modal, image, passage } = await figureAtReadingPosition(page);
+  const raw = withBasePath('/figures/browser-foundations/title-to-screen.svg', process.env.NEXT_PUBLIC_BASE_PATH);
+  await expect(trigger).toHaveAttribute('href', raw);
+  const response = await page.request.get(raw);
+  expect(response.ok()).toBeTruthy();
+  expect(response.headers()['content-type']).toMatch(/^image\/svg\+xml/);
+
+  await trigger.press('Enter');
+  expect(await modal.evaluate(element => (element as HTMLDialogElement).open)).toBe(true);
+  await expect(modal).not.toHaveAttribute('data-figure-motion', /./);
+  await expect(modal.locator('.chapter-figure-flight svg')).toHaveCount(0);
+  await expect(image).toBeVisible();
+  await expect(modal.getByRole('button', { name: '关闭大图' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  expect(await modal.evaluate(element => (element as HTMLDialogElement).open)).toBe(false);
+  await expect(trigger).toBeFocused();
+  await expect(figure).toHaveAttribute('data-figure-returned', 'true');
+  expect(await passage.evaluate(element => getComputedStyle(element).backgroundColor)).not.toBe('rgba(0, 0, 0, 0)');
+  expect(await page.evaluate(() => scrollY)).toBe(scroll);
+  await expect(figure).not.toHaveAttribute('data-figure-returned', 'true');
+  expect(await passage.evaluate(element => getComputedStyle(element).backgroundColor)).toBe('rgba(0, 0, 0, 0)');
+  console.log(JSON.stringify({ reducedMotion: 'immediate', scroll, originalSvg: raw, staticTint: true }));
+});
