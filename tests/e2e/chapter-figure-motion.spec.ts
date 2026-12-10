@@ -53,7 +53,18 @@ test('figure 2-1 springs between its real placements and remains reversible and 
   await zoomViewport.focus();
   await page.keyboard.press('ArrowRight');
   await expect.poll(() => zoomViewport.evaluate(element => element.scrollLeft)).toBeGreaterThan(0);
-  expect(await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth])).toEqual([390, 390]);
+  const documentWidths = await page.evaluate(() => ({
+    viewport: innerWidth,
+    client: document.documentElement.clientWidth,
+    content: document.documentElement.scrollWidth,
+    offset: document.documentElement.scrollLeft,
+  }));
+  expect(documentWidths.viewport).toBe(390);
+  // A classic vertical scrollbar can consume part of the viewport.
+  expect(documentWidths.client).toBeGreaterThan(0);
+  expect(documentWidths.client).toBeLessThanOrEqual(documentWidths.viewport);
+  expect(documentWidths.content).toBe(documentWidths.client);
+  expect(documentWidths.offset).toBe(0);
   await modal.getByRole('button', { name: '还原大小' }).press('Enter');
 
   const strip = (await modal.locator('.chapter-figure-dialog-actions').boundingBox())!;

@@ -1757,9 +1757,16 @@ test('Closing sections, chapter cross-links, the supplemental figure and old sha
   await expect(page.locator('article')).toHaveAttribute('data-source-sha256', handout.sha256);
   await page.goto(at('/zh/read/original-a-page-and-a-system/'));
   const figure = page.locator('.enrolment-figure');
-  await expect(figure.getByRole('img')).toHaveAccessibleName(homeContent.zh.illustrationAlt);
+  const image = figure.getByRole('img');
+  await expect(image).toHaveAccessibleName(homeContent.zh.illustrationAlt);
   await expect(figure.locator('figcaption')).toHaveText(homeContent.zh.exampleCaption);
-  const svg = await figure.getByRole('img').evaluate(async (image: HTMLImageElement) => { await image.decode(); return new URL(image.currentSrc).pathname; });
+  // This original-edition figure uses native lazy loading.
+  await image.scrollIntoViewIfNeeded();
+  await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
+  const svg = await image.evaluate(async (element: HTMLImageElement) => {
+    await element.decode();
+    return new URL(element.currentSrc).pathname;
+  });
   expect(svg).toBe(at('/illustrations/home-systems-mobile.svg'));
 });
 
