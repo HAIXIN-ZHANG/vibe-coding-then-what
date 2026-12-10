@@ -45,7 +45,8 @@ export async function ReadingIndex({ locale, mapLink, localChapters }: {
           {mapLink}
         </div>}
         <p className="availability-note">{messages.availableNotice(chapters.length)}</p>
-        {locale === 'en' ? <p>Available in English: the preface and Chapters 1–{availability.full}. Overviews link to the full chapters in Chinese.</p> : <p><VolumeOneDownload /></p>}
+        {locale === 'en' && <p>Available in English: the preface and Chapters 1–{availability.full}. Overviews link to the full chapters in Chinese.</p>}
+        <p><VolumeOneDownload locale={locale} /></p>
         <ContinueReading locale={locale} english={english} chapters={chapters.map(readingLocator)} />
         <p><BrowserShortReadingLink locale={locale} trial /></p>
         <section className="directory-chapters home-chapters" aria-labelledby="directory-available">

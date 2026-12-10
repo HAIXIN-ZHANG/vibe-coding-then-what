@@ -31,7 +31,7 @@ export async function ChineseReaderHome({ revisedChapters }: {
       <ChineseHomeHero title={work.title} description={work.description} chapters={reading}
         actions={<div className="v4-home-secondary">
           <Link href={work.entry}>目录 · {reading.length} 篇</Link>
-          <VolumeOneDownload shortLabel />
+          <VolumeOneDownload />
         </div>} />
       <nav className="v4-home-shelf" id="books" aria-labelledby="v4-books-title">
         <BookChoiceAnchor />

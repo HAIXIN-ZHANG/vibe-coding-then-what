@@ -4,7 +4,9 @@ import type { SearchIndex } from '../../site/content/search.ts';
 import { accentOptions } from '../../site/theme/runtime.ts';
 import { getRevisedBook } from '../../site/content/book.ts';
 import assert from 'node:assert/strict';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { volumeOneDownloadLinks, revisedVolumeOnePdf } from '../../site/content/downloads.ts';
 import { localEnglishPairs } from '../../site/content/local-english-pairs.ts';
 import { localEntries } from '../../site/content/local-edition.ts';
 import { chapterManifest, chapterPath, legacyHeadingAliases, type ChapterEntry } from '../../site/content/manifest.ts';
@@ -1797,15 +1799,27 @@ test('the paper prototype opens its authored states and returns, and the approve
   await page.keyboard.press('Escape'); await expect(illustration).toBeFocused();
 
   await page.goto(at('/zh/read/'));
-  const links = page.locator('main').getByRole('link', { name: '下载初版 A5 PDF（209 页，与网页修订版不同）', exact: true });
-  await expect(links).toHaveCount(2);
-  for (const link of await links.all()) {
-    await expect(link).toHaveAttribute('href', at('/downloads/volume-one-zh-a5.pdf'));
-    await expect(link).toHaveAttribute('download', '');
+  const entries = volumeOneDownloadLinks('zh');
+  const groups = page.locator('main .volume-one-downloads');
+  await expect(groups).toHaveCount(2);
+  for (const group of await groups.all()) {
+    const links = group.getByRole('link');
+    await expect(links).toHaveText(entries.map(entry => entry.label));
+    for (const [index, entry] of entries.entries()) {
+      await expect(links.nth(index)).toHaveAttribute('href', at(entry.path));
+      await expect(links.nth(index)).toHaveAttribute('download', '');
+    }
   }
-  const download = page.waitForEvent('download');
-  await links.first().click();
-  const pdf = await download;
-  expect(pdf.suggestedFilename()).toBe('volume-one-zh-a5.pdf');
-  expect(await pdf.failure()).toBeNull();
+  for (const entry of entries) {
+    const download = page.waitForEvent('download');
+    await groups.first().getByRole('link', { name: entry.label, exact: true }).click();
+    const pdf = await download;
+    expect(pdf.suggestedFilename()).toBe(entry.path.split('/').at(-1));
+    expect(await pdf.failure()).toBeNull();
+    if (entry.edition === 'revised') {
+      const bytes = await readFile(await pdf.path());
+      expect(bytes.length).toBe(revisedVolumeOnePdf.bytes);
+      expect(createHash('sha256').update(bytes).digest('hex')).toBe(revisedVolumeOnePdf.sha256);
+    }
+  }
 });

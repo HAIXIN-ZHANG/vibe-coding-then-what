@@ -111,7 +111,7 @@ try {
   await session('pdf-link', async page => {
     await page.goto(zh); await settled(page);
     const file = page.waitForEvent('download');
-    await page.locator('a[download][href$="volume-one-zh-a5.pdf"]').click();
+    await page.locator('.v4-home-secondary a[download][data-pdf-edition="revised"]').click();
     await file;
   });
   await session('denied', async page => {

@@ -116,7 +116,9 @@ body:has(.v4-zh-home, .v4-en-home) > main { width: 100%; max-width: none; margin
   padding-inline: 12px;
   justify-content: center;
 }
-.v4-zh-home .v4-home-secondary a:first-child { color: var(--colors-fg-link); }
+.v4-zh-home .v4-home-secondary > a:first-child,
+.v4-home-secondary a[data-pdf-edition="revised"] { color: var(--colors-fg-link); }
+.v4-home-secondary .volume-one-downloads { justify-content: center; }
 .v4-zh-home .v4-home-utilities > a {
   display: inline-flex;
   align-items: center;

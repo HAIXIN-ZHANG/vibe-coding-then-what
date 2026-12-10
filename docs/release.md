@@ -102,6 +102,9 @@ the current texts. Version notes link to archived first editions and preserve
 links to their original sections. English includes the preface and Chapters
 1–21 in full, with Chapter 48 available as an overview.
 
-The 209-page A5 download remains the first edition. After the author reads and
-finalises the revised text, regenerate and independently check the revised A5.
+The 295-page revised Chinese A5 at `/downloads/volume-one-zh-revised-a5.pdf` corresponds
+to the 51 Chinese pieces in `56b314450b678b45fe577c48a066837b4c663918`.
+The 209-page first edition stays at `/downloads/volume-one-zh-a5.pdf`.
+The existing first-edition builder and checksum still apply to the first edition.
+The revised PDF has its own independently reviewed print file and checksum.
 RC1 is identified by its full Git commit and the verified root and Pages export manifests. The publication date and author approval remain pending.

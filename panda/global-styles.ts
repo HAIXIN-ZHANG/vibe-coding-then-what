@@ -496,6 +496,11 @@ export const globalCss = defineGlobalStyles({
     backgroundColor: 'token(colors.accent.surface)', color: 'token(colors.fg.onAccent)', border: 'token(borderWidths.stroke.subtle) solid token(colors.border.control)', textDecoration: 'none', textStyle: 'ui',
   },
   '.button:hover': { backgroundColor: 'token(colors.accent.surfaceHover)', color: 'token(colors.fg.onAccent)' },
+  '.volume-one-downloads': { display: 'inline-flex', flexWrap: 'wrap', alignItems: 'center', gap: '4px 14px',
+    minWidth: 0, maxWidth: '100%',
+    '& > a': { display: 'inline-flex', alignItems: 'center', minHeight: '44px', maxWidth: '100%' },
+    '& > [data-pdf-edition="revised"]': { color: 'token(colors.fg.link)', fontWeight: 650 },
+  },
   '.text-link': { textStyle: 'ui' },
   '.empty-state': {
     marginTop: 'token(spacing.prose.sectionGap)', padding: 'token(spacing.card.padding)', backgroundColor: 'token(colors.bg.subtle)',

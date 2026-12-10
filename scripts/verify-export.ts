@@ -18,7 +18,7 @@ import firstEditionFragments from '../site/content/first-edition-fragments.json'
 import { loadReadingFigures, type ReadingFigure } from '../site/content/reading-figures.ts';
 import { hasEnglishClosingNavigation } from '../site/components/reading/english-closing-navigation.ts';
 import printEdition from '../book/print/volume-one/edition.json' with { type: 'json' };
-import { volumeOnePdf } from '../site/content/downloads.ts';
+import { volumeOnePdf, revisedVolumeOnePdf, volumeOneDownloadLinks } from '../site/content/downloads.ts';
 import { readingParts } from '../site/content/reading-parts.ts';
 import { walkMarkdown } from '../site/content/markdown.ts';
 import { buildSearchIndex } from '../site/content/build-search-index.ts';
@@ -80,9 +80,15 @@ for (const chapter of english) {
   }
 }
 
-const pdf = await readFile(path.join(output, volumeOnePdf.path.slice(1)));
-assert.equal(pdf.subarray(0, 5).toString(), '%PDF-', 'Download must be a real PDF');
-assert.equal(createHash('sha256').update(pdf).digest('hex'), printEdition.approvedPdfSha256, 'Download differs from the approved A5');
+for (const edition of [
+  { ...volumeOnePdf, sha256: printEdition.approvedPdfSha256, bytes: undefined },
+  revisedVolumeOnePdf,
+]) {
+  const pdf = await readFile(path.join(output, edition.path.slice(1)));
+  assert.equal(pdf.subarray(0, 5).toString(), '%PDF-', `${edition.path}: download must be a real PDF`);
+  assert.equal(createHash('sha256').update(pdf).digest('hex'), edition.sha256, `${edition.path}: differs from the approved A5`);
+  if (edition.bytes !== undefined) assert.equal(pdf.length, edition.bytes, `${edition.path}: incorrect file size`);
+}
 for (const chapter of [...chapters, ...originals]) {
   const { entry } = chapter;
   const archived = entry.archived === true;
@@ -323,12 +329,20 @@ for (const [page, language, title, alternatePath] of pages) {
 
   const alternateLanguage = language === 'en' ? 'zh' : 'en';
   const links = [...html.matchAll(/<a\b[^>]*>/g)].map(([tag]) => attributes(tag));
-  if (page === 'index.html' || page === 'zh/index.html' || page === 'zh/read/index.html') {
-    const label = language === 'zh-CN' ? '下载初版 A5 PDF（209 页，与网页修订版不同）' : 'A5 PDF · Chinese first edition (209 pages)';
-    assert.ok([...html.matchAll(/<a\b([^>]*)>([^<]*)<\/a>/g)].some(([, tag, text]) => {
-      const link = attributes(tag);
-      return link.href === basePath + volumeOnePdf.path && Object.hasOwn(link, 'download') && text === label;
-    }), `${page}: missing prefixed first-edition A5 download and label`);
+  if (['index.html', 'zh/index.html', 'read/index.html', 'zh/read/index.html'].includes(page)) {
+    const mainDownloads = [...html.matchAll(/<a\b([^>]*)>([^<]*)<\/a>/g)]
+      .map(([, tag, text]) => ({ attrs: attributes(tag), label: text }))
+      .filter(({ attrs }) => attrs['data-pdf-edition']);
+    const expected = volumeOneDownloadLinks(language === 'en' ? 'en' : 'zh');
+    assert.ok(mainDownloads.length >= expected.length && mainDownloads.length % expected.length === 0,
+      `${page}: missing a complete pair of A5 downloads`);
+    for (const [index, { attrs, label }] of mainDownloads.entries()) {
+      const edition = expected[index % expected.length];
+      assert.equal(attrs['data-pdf-edition'], edition.edition, `${page}: the revised PDF must come first`);
+      assert.equal(attrs.href, basePath + edition.path, `${page}: incorrect edition path`);
+      assert.equal(label, escapeHtml(edition.label), `${page}: incorrect localized edition label`);
+      assert.ok(Object.hasOwn(attrs, 'download'), `${page}: PDF link lost download behavior`);
+    }
   }
   if (!companion) assert.ok(links.some(link => link.href === 'https://github.com/HAIXIN-ZHANG/vibe-coding-then-what'),
     `${page}: incorrect repository link`);
