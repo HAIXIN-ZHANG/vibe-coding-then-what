@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated 29 November 2026 (Australia/Perth). This page sets the order of work and the conditions for changing it. Decisions live in the [decision records](decisions/README.md); individual tasks live in the [task queue](tasks/README.md). The roadmap used until 27 November, including Delivery Milestones 1–6, is [archived unchanged](archive/roadmap-2026-11-27.md).
+Updated 30 November 2026 (Australia/Perth). This page sets the order of work and the conditions for changing it. Decisions live in the [decision records](decisions/README.md); individual tasks live in the [task queue](tasks/README.md). The roadmap used until 27 November, including Delivery Milestones 1–6, is [archived unchanged](archive/roadmap-2026-11-27.md).
 
 ## Why the project exists
 
@@ -47,8 +47,8 @@ The author, 28 November 2026: the product comes first, and its packaging, includ
 - **Tidy the documents as the work goes on:** [T-015](tasks/T-015-consolidate-history.md) tidies one group of old documents after each milestone and includes the remaining T-004 work. T-002 settles the old branches and worktrees.
 - **Rename** to the new titles (T-006).
 - **Admit** the revised preface, the trimmed Part 8 chapter, the retitled closing, the part openers and the whole-book map (T-007).
-- **Revise the five flagship pieces** (T-011). The Writer's standard-sample r1 drafts are the starting point for the Part 2 and Part 4 pieces.
-- **Deepen Part 8**, the thinnest part and the one closest to the title.
+- **Revise the five flagship pieces** (T-011). The Writer's standard-sample r1 drafts are the starting point for the Part 2 and Part 4 pieces. The Part 4 piece also gains a short same-database transfer example ([classic cases](../book/planning/volume-one-revision-plan.md#classic-cases--added-30-november)).
+- **Deepen Part 8**, the thinnest part and the one closest to the title. Handling personal information (PII) comes first among the added cases, in its opening piece.
 - **Run the Part 4 PostgreSQL example** where the facilities allow it.
 - **Build the V4 reader** (T-010):
   - typography, the single-column skeleton, and chapter openers and ends;
@@ -112,7 +112,7 @@ The author asked for these on 1 December, and changed how they are checked on 2 
 
 - **The guide,** in three stages (T-008 moves its material first). Stage 3 waits until the roles-and-modes workflow has run on real tasks.
 - **The Volume II serial**, published on this site in the same reader. The home page is the landing for all three works: a shelf of three covers, each leading to its own book home. The routes already exist, for example `/books/everyday-life/`.
-- **The remaining Volume I revision batches** as ongoing maintenance: Parts 6 and 7, then Part 3's permission chapter, then Parts 2, 4 and 5 ([revision plan](../book/planning/volume-one-revision-plan.md#revision-order-after-the-flagship-pieces)).
+- **The remaining Volume I revision batches** as ongoing maintenance: Parts 6 and 7, then Part 3's permission chapter, then Parts 2, 4 and 5 ([revision plan](../book/planning/volume-one-revision-plan.md#revision-order-after-the-flagship-pieces)). Part 5 includes the transfer that reports failure although the money arrived.
 - **A new A5 edition** once the revisions are stable. The 209-page edition stays available until then.
 
 ## Phase 3 · Promotion and expansion
