@@ -37,6 +37,7 @@ async function flightFrames(modal: Locator) {
 test('figure 2-1 springs between its real placements and remains reversible and scrollable', async ({ page }, info) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   const { figure, trigger, scroll, origin, modal, image, passage } = await figureAtReadingPosition(page);
+  const readingWidth = await page.evaluate(() => document.documentElement.offsetWidth);
   await trigger.press('Enter');
   await expect(modal).toHaveAttribute('data-figure-motion', 'opening');
   const opening = await flightFrames(modal);
@@ -47,24 +48,41 @@ test('figure 2-1 springs between its real placements and remains reversible and 
   expect(Math.abs(origin.y - destination.y)).toBeGreaterThan(15);
 
   const zoom = modal.getByRole('button', { name: '放大', exact: true });
-  await zoom.press('Enter');
-  expect((await image.boundingBox())!.width).toBeGreaterThan(destination.width * 1.45);
   const zoomViewport = modal.getByRole('region', { name: '图像滚动区' });
+  await zoom.press('Enter');
+  const zoomedWidth = (await image.boundingBox())!.width;
+  const zoomGeometry = await zoomViewport.evaluate(viewport => {
+    const art = viewport.querySelector('.chapter-figure-art')!;
+    const contentWidth = (box: Element) => {
+      const { paddingLeft, paddingRight } = getComputedStyle(box);
+      return box.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight);
+    };
+    return { viewport: contentWidth(viewport), art: art.getBoundingClientRect().width, artContent: contentWidth(art) };
+  });
+  expect(zoomGeometry.viewport).toBeGreaterThan(0);
+  // The padded art wrapper is 150% of the zoomed scrollport's content box.
+  // Allow a single CSS pixel for clientWidth rounding.
+  expect(Math.abs(zoomGeometry.art - zoomGeometry.viewport * 1.5)).toBeLessThanOrEqual(1);
+  expect(Math.abs(zoomedWidth - zoomGeometry.artContent)).toBeLessThanOrEqual(1);
+  expect(zoomedWidth).toBeGreaterThan(destination.width);
   await zoomViewport.focus();
   await page.keyboard.press('ArrowRight');
   await expect.poll(() => zoomViewport.evaluate(element => element.scrollLeft)).toBeGreaterThan(0);
   const documentWidths = await page.evaluate(() => ({
     viewport: innerWidth,
-    client: document.documentElement.clientWidth,
+    layout: document.documentElement.offsetWidth,
     content: document.documentElement.scrollWidth,
     offset: document.documentElement.scrollLeft,
+    windowOffset: scrollX,
   }));
   expect(documentWidths.viewport).toBe(390);
-  // A classic vertical scrollbar can consume part of the viewport.
-  expect(documentWidths.client).toBeGreaterThan(0);
-  expect(documentWidths.client).toBeLessThanOrEqual(documentWidths.viewport);
-  expect(documentWidths.content).toBe(documentWidths.client);
+  expect(documentWidths.layout).toBeGreaterThan(0);
+  expect(documentWidths.layout).toBeLessThanOrEqual(documentWidths.viewport);
+  // While the modal locks scroll, clientWidth can include the reserved scrollbar gutter.
+  expect(documentWidths.layout).toBe(readingWidth);
+  expect(documentWidths.content).toBe(documentWidths.layout);
   expect(documentWidths.offset).toBe(0);
+  expect(documentWidths.windowOffset).toBe(0);
   await modal.getByRole('button', { name: '还原大小' }).press('Enter');
 
   const strip = (await modal.locator('.chapter-figure-dialog-actions').boundingBox())!;
