@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { BookChoiceAnchor } from './book-choice-anchor.tsx';
-import Image from 'next/image';
-import { withBasePath } from '../config/deployment.ts';
+import { ReaderBookCover } from './reader-book-cover.tsx';
 import { getMessages, type Locale } from '../config/i18n.ts';
 import { bookCatalog, type BookId } from '../config/books.ts';
 
@@ -44,7 +43,7 @@ export function VolumeSwitch({ locale, current, availableChapters }: { locale: L
     return <nav className="volume-switch book-choices" id="books" aria-label={copy.switchLabel}>
       <BookChoiceAnchor />
       <Link href={work.home} aria-current="page" className="selected-volume">
-        <Image unoptimized alt="" src={withBasePath(work.cover.src, process.env.NEXT_PUBLIC_BASE_PATH)} width={39} height={52} />
+        <ReaderBookCover book="work" locale={locale} />
         <span>{work.title}</span>
         <small>{messages.availableNotice(availableChapters)}</small>
       </Link>
@@ -71,8 +70,7 @@ export function CompanionBook({ locale }: { locale: Locale }) {
         <p className="intro">{copy.description}</p>
       </div>
       <div className="book-cover companion-cover">
-        <Image unoptimized src={withBasePath(copy.cover.src, process.env.NEXT_PUBLIC_BASE_PATH)}
-          width={480} height={640} alt={copy.cover.alt} />
+        <ReaderBookCover book="life" locale={locale} alt={copy.title} eager />
       </div>
     </header>
     <section className="companion-themes" aria-labelledby="companion-themes">

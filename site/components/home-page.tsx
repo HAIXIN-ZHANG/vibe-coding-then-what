@@ -8,6 +8,7 @@ import { EnglishHomeHero } from './reading/english-home-hero.tsx';
 import { ReaderLandingHeader } from './reader-landing-header.tsx';
 import { VolumeOneDownload } from './volume-one-download.tsx';
 import { ReaderFooter } from './reader-footer.tsx';
+import { ReaderBookCover } from './reader-book-cover.tsx';
 import '../styles/chinese-reader-home.css';
 import '../styles/reader-editions.css';
 
@@ -29,16 +30,16 @@ export async function HomePage() {
         <h2 id="v4-books-title">Three books</h2>
         <ul>
           <li><Link href={work.home} aria-current="page">
-            <span className="v4-shelf-cover" data-book="work" aria-hidden="true" />
+            <ReaderBookCover book="work" locale="en" className="v4-shelf-cover" />
             <span><strong>{work.title}</strong>
               <small>{chinese.length} pieces in Chinese · {englishFullLabel(availability)} in full in English · {englishOverviewLabel(availability.overview)}</small></span>
           </Link></li>
           <li><Link href={life.entry}>
-            <span className="v4-shelf-cover" data-book="life" aria-hidden="true" />
+            <ReaderBookCover book="life" locale="en" className="v4-shelf-cover" />
             <span><strong>{life.title}</strong><small>In development</small></span>
           </Link></li>
           <li><div className="v4-shelf-unavailable">
-            <span className="v4-shelf-cover" data-book="guide" aria-hidden="true" />
+            <ReaderBookCover book="guide" locale="en" className="v4-shelf-cover" />
             <span><strong>Leave It to the Agents. I’m Going Fishing.</strong><small>In development</small></span>
           </div></li>
         </ul>

@@ -42,3 +42,10 @@ export const bookCatalog = {
 } as const;
 
 export type BookId = keyof typeof bookCatalog;
+
+// On-page artwork is separate from the established social sharing images.
+export const readerCovers = {
+  work: { en: '/covers/volume-one-en.webp', zh: '/covers/volume-one-zh.webp' },
+  life: { en: '/covers/volume-two-en.webp', zh: '/covers/volume-two-zh.webp' },
+  guide: { en: '/covers/production-guide-en.webp', zh: '/covers/production-guide-zh.webp' },
+} as const;

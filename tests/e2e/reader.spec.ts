@@ -10,6 +10,7 @@ import { localEntries } from '../../site/content/local-edition.ts';
 import { chapterManifest, chapterPath, legacyHeadingAliases, type ChapterEntry } from '../../site/content/manifest.ts';
 import { withBasePath } from '../../site/config/deployment.ts';
 import { getMessages, type Locale } from '../../site/config/i18n.ts';
+import { readerCovers, bookCatalog } from '../../site/config/books.ts';
 import { readingParts } from '../../site/content/reading-parts.ts';
 import { homeContent } from '../../site/components/home-content.ts';
 
@@ -1188,17 +1189,20 @@ test('V4 home uses the local cover and real localized reading links across viewp
     const cover = hero.locator('.v4-cover');
     await expect(cover).toBeVisible();
     await expect(cover).toHaveAttribute('aria-hidden', 'true');
-    await expect(cover.locator('strong')).toHaveText(locale === 'en' ? m.title.replaceAll('. ', '.') : m.title);
-    await expect(cover.locator('em')).toHaveText(getMessages(locale === 'en' ? 'zh' : 'en').title);
-    const geometry = await cover.evaluate(element => {
+    await expect(cover).toHaveAttribute('src', at(readerCovers.work[locale]));
+    await expect(cover).toHaveAttribute('alt', '');
+    const geometry = await cover.evaluate(async (element: HTMLImageElement) => {
+      await element.decode();
       const bounds = element.getBoundingClientRect();
       const introduction = window.document.querySelector('.v4-home-introduction')!.getBoundingClientRect();
-      return { background: window.getComputedStyle(element).backgroundImage,
+      return { sourceWidth: element.naturalWidth, sourceHeight: element.naturalHeight,
+        aspectRatio: element.offsetWidth / element.offsetHeight,
         width: bounds.width, height: bounds.height, left: bounds.left, right: bounds.right,
         bottom: bounds.bottom, introductionTop: introduction.top, introductionLeft: introduction.left,
         overflow: window.document.documentElement.scrollWidth > window.innerWidth };
     });
-    expect(geometry.background).toMatch(/^linear-gradient\(/);
+    expect([geometry.sourceWidth, geometry.sourceHeight]).toEqual([740, 1050]);
+    expect(geometry.aspectRatio).toBeCloseTo(740 / 1050, 2);
     expect(geometry.width).toBeGreaterThan(0);
     expect(geometry.height).toBeGreaterThan(geometry.width);
     expect(geometry.left).toBeGreaterThanOrEqual(0);
@@ -1206,8 +1210,41 @@ test('V4 home uses the local cover and real localized reading links across viewp
     expect(geometry.overflow).toBe(false);
     if (width < 900) expect(geometry.bottom).toBeLessThan(geometry.introductionTop);
     else expect(geometry.right).toBeLessThan(geometry.introductionLeft);
+    await expect(shelf.locator('.v4-shelf-cover')).toHaveCount(3);
+    for (const [book, artwork] of Object.entries(readerCovers)) {
+      const thumbnail = shelf.locator(`img[data-book="${book}"]`);
+      await expect(thumbnail).toHaveAttribute('src', at(artwork[locale]));
+      await thumbnail.scrollIntoViewIfNeeded();
+      const image = await thumbnail.evaluate(async (element: HTMLImageElement) => {
+        await element.decode();
+        const bounds = element.getBoundingClientRect();
+        const title = element.nextElementSibling!.getBoundingClientRect();
+        return { width: bounds.width, height: bounds.height, right: bounds.right, titleLeft: title.left };
+      });
+      expect(image.width / image.height).toBeCloseTo(740 / 1050, 2);
+      expect(image.right).toBeLessThan(image.titleLeft);
+    }
     observations.push({ locale, mode, viewport: width, ...geometry });
+    await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: testInfo.outputPath('home-' + locale + '-' + width + '-' + mode + '.png'), fullPage: true });
+
+    await page.goto(at(bookCatalog.life.editions[locale].home));
+    const companionCover = page.locator('.companion-cover img');
+    await expect(companionCover).toHaveAttribute('src', at(readerCovers.life[locale]));
+    await expect(companionCover).toHaveAttribute('alt', bookCatalog.life.editions[locale].title);
+    const companionGeometry = await companionCover.evaluate(async (element: HTMLImageElement) => {
+      await element.decode();
+      const image = element.getBoundingClientRect();
+      const hero = element.closest('header')!.getBoundingClientRect();
+      return { ratio: image.width / image.height, left: image.left, right: image.right, bottom: image.bottom,
+        heroLeft: hero.left, heroRight: hero.right, heroBottom: hero.bottom };
+    });
+    expect(companionGeometry.ratio).toBeCloseTo(740 / 1050, 2);
+    expect(companionGeometry.left).toBeGreaterThanOrEqual(companionGeometry.heroLeft);
+    expect(companionGeometry.right).toBeLessThanOrEqual(companionGeometry.heroRight);
+    expect(companionGeometry.bottom).toBeLessThanOrEqual(companionGeometry.heroBottom);
+    observations.push({ locale, mode, viewport: width, companion: companionGeometry });
+    await page.screenshot({ path: testInfo.outputPath('companion-' + locale + '-' + width + '-' + mode + '.png') });
   }
   await attachGeometry(testInfo, 'home-assets-geometry', observations);
 });
@@ -1298,7 +1335,10 @@ test('V4 homepage keeps local cover, chapter links and native desktop disclosure
       await expect(page.locator('html')).toHaveAttribute('lang', getMessages(locale).lang);
       await page.goBack();
       await expect(shelf).toBeAttached();
-      await expect(page.locator('.v4-home-hero .v4-cover')).toBeVisible();
+      const cover = page.locator('.v4-home-hero img.v4-cover');
+      await expect(cover).toBeVisible();
+      await expect(cover).toHaveAttribute('src', at(readerCovers.work[locale]));
+      expect(await cover.evaluate(async (element: HTMLImageElement) => { await element.decode(); return element.naturalWidth; })).toBe(740);
       await expect(page.locator('.v4-home-bar').getByRole('link', { name: getMessages(locale).switchLabel, exact: true })).toBeVisible();
       expect(await page.evaluate(() => window.document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
       await page.setViewportSize({ width: 1440, height: 900 });

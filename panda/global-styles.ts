@@ -84,6 +84,7 @@ export const globalCss = defineGlobalStyles({
   '.companion-heading': { position: 'relative', zIndex: 1 },
   '.companion-cover': {
     justifySelf: 'center', alignSelf: 'center', width: 'clamp(132px, 18vw, 224px)',
+    '& img': { display: 'block', width: '100%', height: 'auto' },
     '@media (max-width: 680px)': { width: 'clamp(96px, 28vw, 144px)' },
   },
   '.companion-themes': { display: 'grid', gridTemplateColumns: 'minmax(12rem, .8fr) minmax(0, 1.55fr)', gap: 'clamp(18px, 4vw, 68px)', alignItems: 'start',
@@ -103,7 +104,7 @@ export const globalCss = defineGlobalStyles({
   },
   '.mobile-books': { display: 'none', '@media (max-width: 899px)': { display: 'block' } },
   'body:has(.chapter-layout) .site-header nav .books-link': { '@media (max-width: 899px)': { display: 'none' } },
-  '.book-choices .selected-volume': { position: 'relative', paddingInlineStart: '60px', '& img': { position: 'absolute', insetInlineStart: '12px', top: '50%', transform: 'translateY(-50%)', objectFit: 'contain' } },
+  '.book-choices .selected-volume': { position: 'relative', paddingInlineStart: '60px', '& img': { position: 'absolute', insetInlineStart: '12px', top: '50%', transform: 'translateY(-50%)', width: '37px', height: 'auto' } },
   '.site-header': {
     display: 'grid', gridTemplateColumns: 'auto minmax(0, 1fr) auto', alignItems: 'center',
     gap: 'token(spacing.header.gap)', minHeight: 'token(sizes.size.headerWide)', paddingBlock: 'token(spacing.header.paddingBlockWide)',

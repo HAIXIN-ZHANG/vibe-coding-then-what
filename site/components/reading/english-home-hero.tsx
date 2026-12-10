@@ -7,7 +7,7 @@ import { withBasePath } from '../../config/deployment.ts';
 import { getMessages } from '../../config/i18n.ts';
 import type { ReadingLocator } from '../../reading-progress/model.ts';
 import { englishOverviewLabel, type englishEditionCounts } from '../../content/english-edition.ts';
-import { TypographicCover } from '../typographic-cover.tsx';
+import { ReaderBookCover } from '../reader-book-cover.tsx';
 import { useLastPosition } from './continue-reading.tsx';
 
 export function EnglishHomeHero({ chinese, english, availability, actions }: {
@@ -18,8 +18,7 @@ export function EnglishHomeHero({ chinese, english, availability, actions }: {
   const copy = getMessages('en');
   const first = english[0]?.href ?? published.en.entry;
   return <section className="v4-home-hero" data-returning={Boolean(saved)} aria-labelledby="book-title">
-    <TypographicCover locale="en" title={published.en.title} alternateTitle={published.zh.title}
-      author="Jar & Prince" compact={Boolean(saved)} />
+    <ReaderBookCover book="work" locale="en" className={saved ? 'v4-cover v4-cover-compact' : 'v4-cover'} eager />
     <div className="v4-home-introduction">
       <h1 id="book-title">{published.en.title.split(/(?<=\.)\s+/).map(line => <span key={line}>{line}{' '}</span>)}</h1>
       <p>{published.en.description}</p>

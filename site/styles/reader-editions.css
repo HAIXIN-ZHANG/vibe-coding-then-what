@@ -3,7 +3,7 @@
 }
 .v4-en-home .v4-home-introduction h1 { font-size: clamp(1.625rem, 7.2vw, 1.8rem); font-weight: 550; }
 .v4-en-home .v4-home-introduction > p:not(.v4-english-availability) { font-style: italic; }
-.v4-en-home .v4-home-hero[data-returning="false"] .v4-cover { width: min(176px, 100%); height: 262px; }
+.v4-en-home .v4-home-hero[data-returning="false"] .v4-cover { width: min(176px, 100%); }
 .v4-en-home .v4-home-introduction .v4-english-availability {
   margin-block-start: 20px;
   padding: 8px 12px;
@@ -14,7 +14,6 @@
 .v4-en-home .v4-home-primary, .v4-en-home .v4-home-primary:is(:hover, :visited) {
   color: var(--colors-bg-canvas);
 }
-.v4-en-home .v4-cover-compact .v4-cover-title strong { line-height: 1.3; }
 .v4-reader-footer {
   position: static;
   border-block-start: 1px solid var(--colors-border-default);
@@ -33,7 +32,7 @@
 .v4-reader-footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
 body:has(.v4-reader-footer) > .site-footer { display: none; }
 @media (min-width: 900px) {
-  .v4-en-home .v4-home-hero[data-returning="false"] .v4-cover { width: 100%; height: 504px; }
+  .v4-en-home .v4-home-hero[data-returning="false"] .v4-cover { width: 100%; }
   .v4-en-home .v4-home-introduction h1 { font-size: clamp(1.95rem, 3.25vw, 2.875rem); }
   .v4-en-home .v4-home-introduction h1 span { display: block; }
   .v4-en-home .v4-home-introduction .v4-english-availability { margin-block-start: 24px; }

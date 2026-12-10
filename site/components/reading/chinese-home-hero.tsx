@@ -5,13 +5,11 @@ import Link from 'next/link';
 import { withBasePath } from '../../config/deployment.ts';
 import { getMessages } from '../../config/i18n.ts';
 import type { ReadingLocator } from '../../reading-progress/model.ts';
-import { TypographicCover } from '../typographic-cover.tsx';
+import { ReaderBookCover } from '../reader-book-cover.tsx';
 import { useLastPosition } from './continue-reading.tsx';
 
-export function ChineseHomeHero({ title, englishTitle, author, description, chapters, actions }: {
+export function ChineseHomeHero({ title, description, chapters, actions }: {
   title: string;
-  englishTitle: string;
-  author: string;
   description: string;
   chapters: readonly ReadingLocator[];
   actions: ReactNode;
@@ -22,7 +20,7 @@ export function ChineseHomeHero({ title, englishTitle, author, description, chap
   const action = saved?.stale ? m.restart : saved ? '继续阅读' : '开始阅读';
   const labels = saved?.stale ? 'v4-last-chapter v4-last-fallback' : saved ? 'v4-last-chapter v4-last-section' : undefined;
   return <section className="v4-home-hero" data-returning={Boolean(saved)} aria-labelledby="book-title">
-    <TypographicCover title={title} alternateTitle={englishTitle} author={author} compact={Boolean(saved)} />
+    <ReaderBookCover book="work" locale="zh" className={saved ? 'v4-cover v4-cover-compact' : 'v4-cover'} eager />
     <div className="v4-home-introduction">
       <h1 id="book-title">{title.split(/(?<=，)/).map(line => <span key={line}>{line}</span>)}</h1>
       <p>{description}</p>
