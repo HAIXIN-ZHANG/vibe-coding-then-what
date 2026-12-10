@@ -117,11 +117,11 @@ The earlier reader was strong on behaviour, edge cases, accessibility and tests.
 
 The local implementation reopens the short reading from both localized directories, preserves the Contents focus through hydration and a viewport change, keeps native fragment links below the header, and keeps the complete script-free phone contents inside the viewport. Search dismisses a reader panel before opening and tracks focus only for the selected destination. The V4 reader footer exposes the existing feedback link on both homepages and the Chinese directory. The English directory has the same 44 px target.
 
-Browser assertions now use the reviewed V4 title, Contents and focus surfaces, the real locale and edition destinations, and the current search identities. They still exercise keyboard and script-free navigation, cancellation, storage refusal and stale values, color contrast, narrow geometry, feedback, the first-edition paper prototype and the actual A5 download. The revision of Chapter 5 is checked through its published table and figure; the archived chapter retains the interactive paper prototype. No cases or CI requirements were removed.
+Browser assertions now use the reviewed V4 title, Contents and focus surfaces, the real locale and edition destinations, and the current search identities. They still exercise keyboard and script-free navigation, cancellation, storage refusal and stale values, color contrast, narrow geometry, feedback, the first-edition paper prototype and the actual A5 download. The revision of Chapter 5 is checked through its revised table and figure; the archived chapter retains the interactive paper prototype. No cases or CI requirements were removed.
 
 The release verifier reads the same approved chapter and English pairing metadata as the website, checks both search indexes and their targets, and checks the original and current chapter routes. Content inputs remain the existing 51 Chinese pieces, English preface and Chapters 1–21, and a separate Chapter 48 overview. Chinese Chapter 22 retains the approved input already in the parent commit. The existing 18 Beta files, A5 PDF, dependencies and workflows are unchanged.
 
-The Tech Lead owns independent review and any release decision. Local artifacts record the Git identity, export digests, command results and superseded failing runs. Hosted CI, Safari, Firefox and physical-device verification remain separate.
+The Tech Lead reviews the candidate independently. Only the author may approve publication. Local artifacts record the Git identity, export digests, command results and superseded failing runs. Hosted CI, Safari, Firefox and physical-device verification remain separate.
 
 ## Panel
 
