@@ -34,6 +34,39 @@ async function flightFrames(modal: Locator) {
   }));
 }
 
+async function timedMouseSwipe(page: Page, modal: Locator, x: number, y: number, destinationY: number, intervalMs: number) {
+  const input = await page.context().newCDPSession(page);
+  const start = Date.now() / 1000;
+  const distance = 105;
+  const send = (type: 'mouseMoved' | 'mousePressed' | 'mouseReleased',
+    offset: number, elapsedMs: number, held: boolean) => input.send('Input.dispatchMouseEvent', {
+    type,
+    x,
+    y: y + offset,
+    timestamp: start + elapsedMs / 1000,
+    button: type === 'mouseMoved' && !held ? 'none' : 'left',
+    buttons: held ? 1 : 0,
+    force: held ? 0.5 : 0,
+    clickCount: type === 'mouseMoved' ? 0 : 1,
+  });
+
+  try {
+    // Use browser-generated pointer events with fixed sample and release times.
+    // Hover first so Chromium starts the drag at the intended hit target.
+    await send('mouseMoved', 0, 0, false);
+    await send('mousePressed', 0, 1, true);
+    for (let step = 1; step <= 4; step++) {
+      await send('mouseMoved', Math.round(distance * step / 4), intervalMs * step, true);
+    }
+    await expect(modal).toHaveAttribute('data-figure-motion', 'dragging');
+    const flight = (await modal.locator('.chapter-figure-flight').boundingBox())!;
+    expect(flight.y - destinationY).toBeCloseTo(distance, 0);
+    await send('mouseReleased', distance, intervalMs * 4 + 12, false);
+  } finally {
+    await input.detach();
+  }
+}
+
 test('figure 2-1 springs between its real placements and remains reversible and scrollable', async ({ page }, info) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   const { figure, trigger, scroll, origin, modal, image, passage } = await figureAtReadingPosition(page);
@@ -86,8 +119,8 @@ test('figure 2-1 springs between its real placements and remains reversible and 
   await modal.getByRole('button', { name: '还原大小' }).press('Enter');
 
   const strip = (await modal.locator('.chapter-figure-dialog-actions').boundingBox())!;
-  const x = strip.x + 12;
-  const y = strip.y + 22;
+  const x = Math.round(strip.x + 12);
+  const y = Math.round(strip.y + 22);
   await page.mouse.move(x, y);
   await page.mouse.down();
   await page.mouse.move(x, y - 40);
@@ -102,11 +135,15 @@ test('figure 2-1 springs between its real placements and remains reversible and 
   await page.mouse.up();
   await expect(modal).not.toHaveAttribute('data-figure-motion', /./);
   await expect(modal).toBeVisible();
+  expect(await page.evaluate(() => document.getSelection()?.isCollapsed)).toBe(true);
 
-  await page.mouse.move(x, y);
-  await page.mouse.down();
-  await page.mouse.move(x, y + 105, { steps: 4 });
-  await page.mouse.up();
+  // The same 105 px pull rebounds at low velocity and dismisses at high velocity.
+  await timedMouseSwipe(page, modal, x, y, destination.y, 250);
+  await expect(modal).toHaveAttribute('data-figure-motion', 'opening');
+  await expect(modal).not.toHaveAttribute('data-figure-motion', /./);
+  await expect(modal).toBeVisible();
+
+  await timedMouseSwipe(page, modal, x, y, destination.y, 12);
   await expect(modal).toHaveAttribute('data-figure-motion', 'closing');
   const closing = await flightFrames(modal);
   expect(closing.length).toBeGreaterThan(3);
@@ -139,9 +176,25 @@ test('figure 2-1 springs between its real placements and remains reversible and 
   await expect(modal).toBeHidden();
   await expect(trigger).toBeFocused();
   expect(await page.evaluate(() => scrollY)).toBe(scroll);
+  await trigger.press('Enter');
+  await expect(modal).not.toHaveAttribute('data-figure-motion', /./);
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x, y + 150);
+  await expect(modal).toHaveAttribute('data-figure-motion', 'dragging');
+  const longDrag = (await flight.boundingBox())!.y - destination.y;
+  expect(longDrag).toBeCloseTo(150, 0);
+  // Hold the real mouse still so closing exercises distance alone.
+  await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 100)));
+  await page.mouse.up();
+  await expect(modal).toHaveAttribute('data-figure-motion', 'closing');
+  await expect(modal).toBeHidden();
+  await expect(trigger).toBeFocused();
+  expect(await page.evaluate(() => scrollY)).toBe(scroll);
+
   console.log(JSON.stringify({ originY: origin.y, destinationY: destination.y, openFrames: opening.length,
     closeFrames: closing.length, upward: up - destination.y, downward: down - destination.y,
-    projectedDismissDistance: 105, turning, afterEscape, reopenedWhileClosing: true, scroll }));
+    projectedDismissDistance: 105, longDrag, turning, afterEscape, reopenedWhileClosing: true, scroll }));
 });
 
 test('the same figure opens and closes immediately with reduced motion and returns to the passage', async ({ page }) => {

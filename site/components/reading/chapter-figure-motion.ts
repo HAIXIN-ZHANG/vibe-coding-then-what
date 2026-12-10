@@ -180,6 +180,8 @@ export function chapterFigureMotion(
       const catching = bounds && event.clientX >= bounds.left && event.clientX <= bounds.right &&
         event.clientY >= bounds.top && event.clientY <= bounds.bottom;
       if (!actions && !artwork && !catching) return;
+      // Once the figure owns the drag, do not start browser text selection or drag and drop.
+      event.preventDefault();
       stopFrame();
       drag = { id: event.pointerId, startX: event.clientX, startY: event.clientY,
         offsetX: x.value, offsetY: y.value, lastX: event.clientX, lastY: event.clientY,
