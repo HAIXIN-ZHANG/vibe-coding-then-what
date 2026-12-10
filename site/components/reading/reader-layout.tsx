@@ -45,7 +45,9 @@ export function ReaderLayout({ locale, chapter, continuation, navigation, outlin
   const [movedSection, setMovedSection] = useState(false);
   const [openedChapter, setOpenedChapter] = useState<string | null>(null);
   const contentsOpen = wide && (pinned || openedChapter === chapter.sourceHash);
+  const focusContentsOnOpen = useRef(false);
   function closeContents() {
+    focusContentsOnOpen.current = false;
     setOpenedChapter(null);
     if (pinned) setPinned(false);
     root.current?.querySelector<HTMLElement>('[data-wide-contents-trigger]')?.focus({ preventScroll: true });
@@ -53,10 +55,15 @@ export function ReaderLayout({ locale, chapter, continuation, navigation, outlin
   function toggleContents() {
     if (contentsOpen) closeContents();
     else {
+      focusContentsOnOpen.current = true;
       setOpenedChapter(chapter.sourceHash);
-      requestAnimationFrame(() => root.current?.querySelector<HTMLElement>('[data-contents-pin]')?.focus({ preventScroll: true }));
     }
   }
+  useLayoutEffect(() => {
+    if (!contentsOpen || !focusContentsOnOpen.current) return;
+    focusContentsOnOpen.current = false;
+    root.current?.querySelector<HTMLElement>('[data-contents-pin]')?.focus({ preventScroll: true });
+  }, [contentsOpen]);
   const { tone } = useReaderTone();
   const { accent } = useTheme();
   const readerAccent = accent === 'graphite' || accent === 'purple' ? accent : 'blue';

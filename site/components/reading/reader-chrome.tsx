@@ -192,7 +192,12 @@ export function ReaderChrome({ locale, layout, chapter, navigation, outline, boo
             }
           }}>
           {wideContents ? <button type="button" data-wide-contents-trigger className="reader-dock-action"
-            aria-expanded={wideContents.open} aria-controls={wideContents.id} onClick={wideContents.toggle}>
+            aria-expanded={wideContents.open} aria-controls={wideContents.id} onClick={wideContents.toggle}
+            onKeyDown={event => {
+              if (event.key !== 'Escape' || !wideContents.open) return;
+              event.preventDefault();
+              wideContents.toggle();
+            }}>
             {contentsIcon}<span>{contentsLabel}</span>
           </button> : contentsMode === 'sheet' ? <ReaderSheet kind="contents" triggerLabel={contentsLabel} title={contentsLabel} done={done}
             icon={contentsIcon} actions={mapLink}>{contents}</ReaderSheet> :
