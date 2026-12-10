@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 221" fill="none" stroke="var(--fig-ink, #222326)" stroke-width="1.3">
+  <g fill="var(--fig-box, #ffffff)">
+    <rect x="9" y="35" width="246" height="64" rx="9"/>
+    <rect x="9" y="147" width="246" height="68" rx="9" stroke="var(--fig-accent, #1958cf)" stroke-width="2"/>
+  </g>
+  <path d="M31 99v47m-4-5 4 5 4-5"/>
+  <g fill="var(--fig-ink, #222326)" stroke="none" font-size="13" font-family="var(--fig-font, 'Songti SC', 'Noto Serif SC', serif)">
+    <text x="22" y="55" font-weight="700">enrolments · 报名记录</text>
+    <text x="22" y="74">(school_id, session_id)</text>
+    <text x="22" y="91">同一场次可有零笔或多笔报名</text>
+    <text x="45" y="120">外键引用</text>
+    <text x="45" y="138">每笔报名指向一个场次</text>
+    <text x="22" y="167" font-weight="700">sessions · 被引用的场次</text>
+    <text x="22" y="187">(school_id, session_id) 联合主键</text>
+    <text x="22" y="205">capacity / remaining</text>
+  </g>
+</svg>

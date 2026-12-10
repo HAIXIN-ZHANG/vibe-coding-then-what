@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 198" fill="none" stroke="var(--fig-ink, #222326)" stroke-width="1.3">
+  <g fill="var(--fig-box, #ffffff)">
+    <rect x="3" y="36" width="123" height="157" rx="9"/>
+    <rect x="138" y="36" width="123" height="157" rx="9"/>
+    <rect x="14" y="69" width="101" height="25" rx="9"/>
+    <rect x="149" y="69" width="101" height="25" rx="9"/>
+    <rect x="14" y="135" width="101" height="25" rx="9"/>
+    <rect x="149" y="135" width="101" height="25" rx="9"/>
+  </g>
+  <path d="M14 105h101m34 0h101"/>
+  <g fill="var(--fig-ink, #222326)" stroke="none" font-size="13" font-family="var(--fig-font, 'Songti SC', 'Noto Serif SC', serif)" text-anchor="middle">
+    <text x="64.5" y="58" font-weight="700">甲版列表</text>
+    <text x="199.5" y="58" font-weight="700">乙版列表</text>
+    <text x="64.5" y="86">筛选 · 周六</text>
+    <text x="199.5" y="86">筛选 · 周六</text>
+    <text x="64.5" y="125">周末摄影</text>
+    <text x="199.5" y="125">周末摄影</text>
+    <text x="64.5" y="152">报名</text>
+    <text x="199.5" y="152">查看场次</text>
+    <text x="64.5" y="181">先退回去</text>
+    <text x="199.5" y="181">先退回去</text>
+  </g>
+</svg>

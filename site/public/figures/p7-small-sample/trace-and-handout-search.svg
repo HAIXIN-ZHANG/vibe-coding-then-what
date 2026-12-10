@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 418" fill="none" stroke="var(--fig-ink, #222326)" stroke-width="1.3">
+  <g fill="var(--fig-box, #ffffff)">
+    <rect x="2" y="35" width="260" height="128" rx="9"/>
+    <rect x="2" y="177" width="260" height="229" rx="9" stroke="var(--fig-accent, #1958cf)" stroke-width="2"/>
+    <rect x="14" y="254" width="112" height="57" rx="9"/>
+    <rect x="138" y="254" width="112" height="57" rx="9"/>
+  </g>
+  <path d="M132 225v13H70v13m-4-4 4 4 4-4M132 238h62v13m-4-4 4 4 4-4"/>
+  <path d="M194 313v18m-4-4 4 4 4-4"/>
+  <g fill="var(--fig-ink, #222326)" stroke="none" font-size="13" font-family="var(--fig-font, 'Songti SC', 'Noto Serif SC', serif)">
+    <text x="2" y="20" font-weight="700">同一次报告，两条查证线</text>
+
+    <text x="15" y="58" font-weight="700">等得久 · 认准小林这次请求</text>
+    <text x="15" y="80" font-weight="700">甲校 Q51 · 对上这次搜索</text>
+    <text x="15" y="101">乙校 Q83 · 另一笔，存储等了两秒</text>
+    <text x="15" y="122">甲校周报 · 另一种工作</text>
+    <text x="15" y="144">缺 Q51 追踪时，内部耗时仍待查</text>
+
+    <text x="15" y="199" font-weight="700">搜不到 · 用同权学员核对 H2</text>
+    <text x="15" y="220">同一身份，分别走两个入口</text>
+    <text x="24" y="277" font-weight="700">班级资料页</text>
+    <text x="24" y="298">H2 可以打开</text>
+    <text x="148" y="277" font-weight="700">搜索讲义</text>
+    <text x="148" y="298">成功，结果为空</text>
+    <text x="15" y="351">H2 已收录，搜索仍带着周六班</text>
+    <text x="15" y="377" font-weight="700">只刷新班级为周日 → 搜到 H2</text>
+  </g>
+</svg>

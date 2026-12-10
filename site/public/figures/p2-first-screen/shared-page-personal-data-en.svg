@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 407" fill="none" stroke="var(--fig-ink, #222326)" stroke-width="1.3">
+  <g fill="var(--fig-box, #ffffff)">
+    <rect x="2" y="34" width="260" height="61" rx="9"/>
+    <rect x="22" y="121" width="240" height="69" rx="9"/>
+    <rect x="22" y="217" width="240" height="128" rx="9" stroke="var(--fig-accent, #1958cf)" stroke-width="2"/>
+    <rect x="32" y="257" width="105" height="69" rx="9"/>
+    <rect x="145" y="257" width="106" height="69" rx="9"/>
+  </g>
+  <path d="M12 96v146h7m-4-4 4 4-4 4M12 147h7m-4-4 4 4-4 4"/>
+  <g fill="var(--fig-ink, #222326)" stroke="none" font-size="13" font-family="var(--fig-font, 'Songti SC', 'Noto Serif SC', serif)">
+    <text x="2" y="19" font-weight="700">Public page, personal enrolment</text>
+    <text x="15" y="58" font-weight="700">Same course URL, two students</text>
+    <text x="15" y="80">Lin is enrolled; the other is looking.</text>
+    <text x="35" y="147" font-weight="700">Public description</text>
+    <text x="35" y="172">Shared HTML made ahead of time.</text>
+    <text x="35" y="234" font-weight="700">Enrolment: check identity first</text>
+    <text x="35" y="252">Read only the student’s own record.</text>
+    <text x="42" y="279" font-weight="700">Server first</text>
+    <text x="42" y="298">Read enrolment</text>
+    <text x="42" y="316">Build HTML</text>
+    <text x="155" y="279" font-weight="700">Browser later</text>
+    <text x="155" y="298">HTML + script</text>
+    <text x="155" y="316">Request record</text>
+    <text x="2" y="373">Check the heading, usable details</text>
+    <text x="2" y="391">and enrolment separately.</text>
+  </g>
+</svg>

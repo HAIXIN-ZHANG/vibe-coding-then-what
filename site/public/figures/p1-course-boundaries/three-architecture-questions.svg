@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 366" fill="none" stroke="var(--fig-ink, #222326)" stroke-width="1.3">
+  <g fill="var(--fig-box, #ffffff)">
+    <rect x="2" y="34" width="260" height="78" rx="9"/>
+    <rect x="2" y="126" width="260" height="78" rx="9"/>
+    <rect x="2" y="218" width="260" height="78" rx="9" stroke="var(--fig-accent, #1958cf)" stroke-width="2"/>
+  </g>
+  <path d="M2 310h260"/>
+  <g fill="var(--fig-ink, #222326)" stroke="none" font-size="13" font-family="var(--fig-font, 'Songti SC', 'Noto Serif SC', serif)">
+    <text x="2" y="19" font-weight="700">课程网站的三个观察角度</text>
+    <text x="15" y="57" font-weight="700">页面何时生成</text>
+    <text x="15" y="80">课程介绍预先生成 HTML</text>
+    <text x="15" y="101">查看我的报名时再查本人记录</text>
+    <text x="15" y="149" font-weight="700">业务规则分给谁</text>
+    <text x="15" y="172">课程、报名、资料各有模块</text>
+    <text x="15" y="193">代码可以打成同一份程序发布</text>
+    <text x="15" y="241" font-weight="700">活在什么时候交接</text>
+    <text x="15" y="264">原件已存，预览任务可靠登记</text>
+    <text x="15" y="285">页面拿任务号，后台工人接手</text>
+    <text x="2" y="333">后台进程可以跟网站住同一台机器</text>
+    <text x="2" y="354">部署几台，另看实际负载</text>
+  </g>
+</svg>

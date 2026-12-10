@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 340" fill="none" stroke="var(--fig-ink, #222326)" stroke-width="1.3">
+  <g fill="var(--fig-box, #ffffff)">
+    <rect x="2" y="34" width="124" height="72" rx="9"/>
+    <rect x="138" y="34" width="124" height="72" rx="9"/>
+    <rect x="2" y="150" width="260" height="52" rx="9"/>
+    <rect x="2" y="214" width="260" height="52" rx="9" stroke="var(--fig-accent, #1958cf)" stroke-width="2"/>
+    <rect x="2" y="278" width="260" height="52" rx="9"/>
+  </g>
+  <path d="M19 106v21h14m-4-4 4 4-4 4"/>
+  <g fill="var(--fig-ink, #222326)" stroke="none" font-size="13" font-family="var(--fig-font, 'Songti SC', 'Noto Serif SC', serif)">
+    <text x="2" y="19" font-weight="700">Same title, different schools</text>
+
+    <text x="14" y="54" font-weight="700">School A</text>
+    <text x="14" y="74">Lesson One · p. 1</text>
+    <text x="14" y="94">Camera strap</text>
+
+    <text x="150" y="54" font-weight="700">School B</text>
+    <text x="150" y="74">Lesson One · p. 1</text>
+    <text x="150" y="94">Nine-square grid</text>
+
+    <text x="42" y="131" font-weight="700">School A’s Ms Wang after handover</text>
+
+    <text x="15" y="171" font-weight="700">See the course</text>
+    <text x="15" y="191">Saturday Photography still on timetable.</text>
+
+    <text x="15" y="235" font-weight="700">Download again from the course page</text>
+    <text x="15" y="255">Download refused. Ask the course office.</text>
+
+    <text x="15" y="299" font-weight="700">Open the saved copy on the tablet</text>
+    <text x="15" y="319">Files still opens the handout offline.</text>
+  </g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 364" fill="none" stroke="var(--fig-ink, #222326)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M22 57h109m27 0h93" stroke-width="2"/>
+  <g fill="var(--fig-box, #ffffff)">
+    <rect x="22" y="71" width="109" height="50" rx="9" stroke="var(--fig-accent, #1958cf)" stroke-width="2"/>
+    <rect x="22" y="143" width="109" height="50" rx="9"/>
+    <rect x="22" y="215" width="109" height="50" rx="9"/>
+    <rect x="158" y="71" width="93" height="194" rx="9"/>
+    <rect x="22" y="305" width="109" height="52" rx="9"/>
+    <rect x="158" y="305" width="93" height="52" rx="9"/>
+  </g>
+  <path d="M76.5 121v19m-4-4 4 4 4-4M76.5 193v19m-4-4 4 4 4-4"/>
+  <path d="M22 293h229" stroke-dasharray="3 4"/>
+  <path d="M131 331h24m-4-4 4 4-4 4"/>
+  <g fill="var(--fig-ink, #222326)" stroke="none" font-size="13" font-family="var(--fig-font, 'Songti SC', 'Noto Serif SC', serif)" text-anchor="middle">
+    <text x="76.5" y="48" font-weight="700">页面 DOM</text>
+    <text x="204.5" y="48" font-weight="700">屏幕上的帧</text>
+    <text x="76.5" y="92" font-size="12.5">先写入</text>
+    <text x="76.5" y="112" font-weight="700">正在搜索</text>
+    <text x="76.5" y="164" font-weight="700">同步筛选</text>
+    <text x="76.5" y="184" font-size="12.5">主线程仍忙</text>
+    <text x="76.5" y="236" font-size="12.5">写入筛选结果</text>
+    <text x="76.5" y="256" font-weight="700">提示：搜索完成</text>
+    <text x="204.5" y="150" font-weight="700">旧画面</text>
+    <text x="204.5" y="172" font-size="12.5">两次写入之间</text>
+    <text x="204.5" y="192" font-size="12.5">没有绘制机会</text>
+    <text x="136.5" y="284" font-size="12.5">这次同步处理结束后</text>
+    <text x="76.5" y="327" font-size="12.5">DOM 保留</text>
+    <text x="76.5" y="347" font-weight="700">搜索完成</text>
+    <text x="204.5" y="327" font-size="12.5">能呈现时</text>
+    <text x="204.5" y="347" font-weight="700">搜索完成</text>
+  </g>
+</svg>

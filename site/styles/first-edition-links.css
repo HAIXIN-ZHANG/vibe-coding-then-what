@@ -1,0 +1,15 @@
+.first-edition-fragment { display: none; }
+.first-edition-fragment:target { display: block; }
+.first-edition-fragment,
+.chapter-edition-reference > details {
+  scroll-margin-block-start: calc(var(--reader-header-height, 68px) + 12px);
+}
+.chapter-edition-reference { margin-block: 1rem; }
+.chapter-edition-reference summary {
+  cursor: pointer;
+  color: var(--colors-fg-muted);
+  font: .875rem/1.5 system-ui, sans-serif;
+}
+
+.english-chinese-destinations { padding-inline-start: 1rem; }
+.english-chinese-destinations a { display: inline-flex; align-items: center; min-block-size: 44px; }

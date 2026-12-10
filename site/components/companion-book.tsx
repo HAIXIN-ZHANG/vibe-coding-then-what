@@ -1,14 +1,13 @@
 import Link from 'next/link';
 import { BookChoiceAnchor } from './book-choice-anchor.tsx';
-import Image from 'next/image';
-import { withBasePath } from '../config/deployment.ts';
+import { ReaderBookCover } from './reader-book-cover.tsx';
 import { getMessages, type Locale } from '../config/i18n.ts';
 import { bookCatalog, type BookId } from '../config/books.ts';
 
 export const companionCopy = {
   en: {
     ...bookCatalog.life.editions.en,
-    switchLabel: 'Choose a volume', work: 'Volume I · Work', life: 'Volume II · Life', first: 'Volume I',
+    switchLabel: 'Choose a book', work: 'Volume I · Work', life: 'Volume II · Life', first: 'Volume I',
     more: 'About Volume II', heading: 'Inside the book',
     topics: ['A little help with everyday tasks', 'When the other side uses AI too', 'Deciding what to keep for yourself'],
     previews: [
@@ -20,8 +19,8 @@ export const companionCopy = {
   },
   zh: {
     ...bookCatalog.life.editions.zh,
-    switchLabel: '选择分册', work: '上册 · 工作', life: '下册 · 生活', first: '上册',
-    more: '了解下册', heading: '这本书想聊什么',
+    switchLabel: '选择图书', work: '第一册 · 工作', life: '第二册 · 生活', first: '第一册',
+    more: '了解第二册', heading: '这本书想聊什么',
     topics: ['先让它帮个小忙', '当对面也用上了 AI', '接下来，我怎么选'],
     previews: [
       '截图有了，日期也记得，申诉邮件却迟迟没有开头。如果 AI 能帮一个原本打算放弃的人把话说清楚，会有什么不同？',
@@ -44,7 +43,7 @@ export function VolumeSwitch({ locale, current, availableChapters }: { locale: L
     return <nav className="volume-switch book-choices" id="books" aria-label={copy.switchLabel}>
       <BookChoiceAnchor />
       <Link href={work.home} aria-current="page" className="selected-volume">
-        <Image unoptimized alt="" src={withBasePath(work.cover.src, process.env.NEXT_PUBLIC_BASE_PATH)} width={39} height={52} />
+        <ReaderBookCover book="work" locale={locale} />
         <span>{work.title}</span>
         <small>{messages.availableNotice(availableChapters)}</small>
       </Link>
@@ -71,8 +70,7 @@ export function CompanionBook({ locale }: { locale: Locale }) {
         <p className="intro">{copy.description}</p>
       </div>
       <div className="book-cover companion-cover">
-        <Image unoptimized src={withBasePath(copy.cover.src, process.env.NEXT_PUBLIC_BASE_PATH)}
-          width={480} height={640} alt={copy.cover.alt} />
+        <ReaderBookCover book="life" locale={locale} alt={copy.title} eager />
       </div>
     </header>
     <section className="companion-themes" aria-labelledby="companion-themes">

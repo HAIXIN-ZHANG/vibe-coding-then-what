@@ -93,3 +93,18 @@ Verified against the official GitHub release/tag API and commit-specific `action
 | deploy-pages | [v5.0.1](https://github.com/actions/deploy-pages/releases/tag/v5.0.1) | `368f82528645a54fb793d4d04e342629a3f51346` |
 
 The uploader is composite and pins its nested upload-artifact to `bbbca2ddaa5d8feaa63e36b76fdaad77386f024f` (v7.0.0); deploy-pages runs Node24. Existing checkout/setup-node/diagnostic uploader pins remain those documented in the developer guide. This workflow follows [GitHub's separate Pages build/deploy requirements](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages); it does not invoke configure-pages or mutate settings. Official top-level pins do not freeze hosted runner images or the runtime patch. Dependency maintenance remains a separate disposition; this pipeline does not resolve or silently accept advisory findings.
+
+## 10 December 2026 · Volume I release candidate RC1
+
+The local candidate includes 49 revised Chinese chapters, the preface, the closing,
+eight part introductions and the book map. The existing Chinese addresses open
+the current texts. Version notes link to archived first editions and preserve
+links to their original sections. English includes the preface and Chapters
+1–21 in full, with Chapter 48 available as an overview.
+
+The 295-page revised Chinese A5 at `/downloads/volume-one-zh-revised-a5.pdf` corresponds
+to the 51 Chinese pieces in `56b314450b678b45fe577c48a066837b4c663918`.
+The 209-page first edition stays at `/downloads/volume-one-zh-a5.pdf`.
+The existing first-edition builder and checksum still apply to the first edition.
+The revised PDF has its own independently reviewed print file and checksum.
+RC1 is identified by its full Git commit and the verified root and Pages export manifests. The publication date and author approval remain pending.

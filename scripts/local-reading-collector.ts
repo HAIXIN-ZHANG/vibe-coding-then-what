@@ -4,7 +4,7 @@ export type PreviewRoute =
   | ReadingChapter
   | { surface: 'home' | 'contents' | 'other'; companion?: true; chapterId?: undefined };
 
-export function installLocalReadingCollector(window: Window & typeof globalThis, routes: Record<string, PreviewRoute>, pdfPath: string) {
+export function installLocalReadingCollector(window: Window & typeof globalThis, routes: Record<string, PreviewRoute>, pdfPaths: readonly string[]) {
   const document = window.document;
   const allowed = Object.values(routes).filter((route): route is ReadingChapter => !!route.chapterId);
   const getStorage = () => window.sessionStorage;
@@ -34,7 +34,7 @@ export function installLocalReadingCollector(window: Window & typeof globalThis,
         return article?.getAttribute(attribute) === route.chapterId &&
           document.documentElement.lang === (route.locale === 'zh' ? 'zh-CN' : 'en');
       }
-      return !!document.querySelector(route.surface === 'home' ? '.home-layout'
+      return !!document.querySelector(route.surface === 'home' ? '.v4-en-home, .v4-zh-home, .home-layout'
         : route.surface === 'contents' ? '.reading-index' : '.companion-overview');
     }
 
@@ -69,7 +69,7 @@ export function installLocalReadingCollector(window: Window & typeof globalThis,
 
     document.addEventListener('click', event => {
       const anchor = event.target instanceof window.Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
-      if (!event.isTrusted || !anchor || anchor.origin !== window.location.origin || anchor.pathname !== pdfPath) return;
+      if (!event.isTrusted || !anchor || anchor.origin !== window.location.origin || !pdfPaths.includes(anchor.pathname)) return;
       const route = routes[window.location.pathname];
       if (route && visit) observeReading(getStorage, { surface: route.surface, pdfClick: true }, allowed);
     }, true);

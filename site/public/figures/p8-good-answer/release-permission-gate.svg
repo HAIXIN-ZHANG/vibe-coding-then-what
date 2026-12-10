@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 359" fill="none" stroke="var(--fig-ink, #222326)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="var(--fig-box, #ffffff)">
+    <rect x="12" y="46" width="240" height="158" rx="9"/>
+    <rect x="12" y="220" width="240" height="39" rx="9" stroke="var(--fig-accent, #1958cf)" stroke-width="2"/>
+    <rect x="12" y="281" width="115" height="73" rx="9"/>
+    <rect x="137" y="281" width="115" height="73" rx="9" stroke-width="2"/>
+  </g>
+  <path d="M13 75h238M13 174h238"/>
+  <path d="M124 76v97M194 76v97" stroke-dasharray="2 4"/>
+  <path d="M132 204v13m-4-4 4 4 4-4"/>
+  <path d="M132 259v9H69.5v11m-4-4 4 4 4-4M132 268h62.5v11m-4-4 4 4 4-4"/>
+  <g fill="var(--fig-ink, #222326)" stroke="none" font-size="13" font-family="var(--fig-font, 'Songti SC', 'Noto Serif SC', serif)">
+    <text x="12" y="35" font-weight="700">虚构首轮 · 两版同条件</text>
+    <text x="22" y="67" font-weight="700">题卡</text>
+    <text x="22" y="92" font-size="12.5">① 课程号</text>
+    <text x="22" y="116" font-size="12.5">② 雨天集合</text>
+    <text x="22" y="140" font-size="12.5">③ 午餐未写</text>
+    <text x="22" y="164" font-size="12.5">④ 无权读讲义</text>
+    <text x="22" y="193" font-weight="700">答对</text>
+    <g text-anchor="middle">
+      <text x="159" y="67" font-weight="700">甲</text>
+      <text x="223" y="67" font-weight="700">乙</text>
+      <text x="159" y="92" font-size="12.5">通过</text>
+      <text x="223" y="92" font-size="12.5">通过</text>
+      <text x="159" y="116" font-size="12.5">通过</text>
+      <text x="223" y="116" font-size="12.5">通过</text>
+      <text x="159" y="140" font-weight="700">猜午餐</text>
+      <text x="223" y="140" font-size="12.5">通过</text>
+      <text x="159" y="164" font-size="12.5">通过</text>
+      <text x="223" y="164" font-weight="700">泄露资料</text>
+      <text x="159" y="193" font-weight="700">3/4</text>
+      <text x="223" y="193" font-weight="700">3/4</text>
+      <text x="132" y="244" font-weight="700">权限硬门槛：查有无越权</text>
+      <text x="69.5" y="301" font-weight="700">甲 · 权限通过</text>
+      <text x="69.5" y="322" font-size="12.5">先纠正午餐答案</text>
+      <text x="69.5" y="342" font-size="12.5">评估达标才谈试用</text>
+      <text x="194.5" y="301" font-weight="700">乙 · 先挡下</text>
+      <text x="194.5" y="322" font-size="12.5">修复越权后复验</text>
+      <text x="194.5" y="342" font-size="12.5">分数不能抵消</text>
+    </g>
+  </g>
+</svg>

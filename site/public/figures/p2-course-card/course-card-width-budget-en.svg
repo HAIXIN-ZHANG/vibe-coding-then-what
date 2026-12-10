@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 266" fill="none" stroke="var(--fig-ink, #222326)" stroke-width="1.3">
+  <g fill="var(--fig-box, #ffffff)">
+    <rect x="4" y="51" width="256" height="58" rx="9"/>
+    <rect x="4" y="147" width="256" height="58" rx="9" stroke="var(--fig-accent, #1958cf)" stroke-width="2"/>
+  </g>
+  <path d="M17 52v56m77-56v56m13-56v56m140-56v56"/>
+  <path d="M17 148v56m230-56v56"/>
+  <g fill="var(--fig-ink, #222326)" stroke="none" font-size="13" font-family="var(--fig-font, 'Songti SC', 'Noto Serif SC', serif)">
+    <text x="4" y="19" font-weight="700">320 CSS px card, excluding borders</text>
+    <text x="4" y="40">16 px padding per side · 288 px inside</text>
+    <text x="29" y="74">Image</text>
+    <text x="31" y="95">96 px</text>
+    <text x="128" y="74">Title and link</text>
+    <text x="128" y="95">176 px</text>
+    <text x="4" y="130">Image-to-text gap: 16 px</text>
+    <text x="28" y="171" font-weight="700">No image: 288 px for both</text>
+    <text x="28" y="192">Title wraps; the link follows.</text>
+    <text x="4" y="232">Remove image and gap to free 112 px.</text>
+    <text x="4" y="253">Card grows to fit the full title.</text>
+  </g>
+</svg>

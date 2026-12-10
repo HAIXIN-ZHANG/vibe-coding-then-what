@@ -28,6 +28,10 @@ const labels = {
   ],
 } satisfies Record<Locale, string[]>;
 
+export function readingPartTitle(part: number, locale: Locale) {
+  return labels[locale][part];
+}
+
 export function readingParts(entries: readonly ChapterEntry[], locale: Locale) {
   return labels[locale].map((title, part) => ({
     id: `part-${part}`, title, entries: entries.filter(chapter => chapter.part === part),

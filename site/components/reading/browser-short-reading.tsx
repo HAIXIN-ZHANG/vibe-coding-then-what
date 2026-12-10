@@ -7,11 +7,13 @@ export const browserShortReadingSection = '同样是慢等的可能不是一件�
 const opening = chapterManifest.find(entry => entry.bookId === 'work' && entry.id === 'opening');
 const browser = chapterManifest.find(entry => entry.bookId === 'work' && entry.id === 'F01');
 if (!opening || !browser) throw new Error('The short reading needs its reviewed chapters');
-const samplePath = `${chapterPath(opening)}#${browserShortReadingAnchor}`;
-const browserPath = `${chapterPath(browser)}#${encodeURIComponent(browserShortReadingSection)}`;
+const samplePath = (trial: boolean) =>
+  `${chapterPath({ ...opening, archived: trial ? undefined : true })}#${browserShortReadingAnchor}`;
+const browserPath = (trial: boolean) =>
+  `${chapterPath({ ...browser, archived: trial ? undefined : true })}#${encodeURIComponent(browserShortReadingSection)}`;
 
-export function BrowserShortReadingLink({ locale, returning = false }: { locale: Locale; returning?: boolean }) {
-  return <a className="text-link" href={withBasePath(samplePath, process.env.NEXT_PUBLIC_BASE_PATH)} hrefLang="zh">
+export function BrowserShortReadingLink({ locale, returning = false, trial = false }: { locale: Locale; returning?: boolean; trial?: boolean }) {
+  return <a className="text-link" href={withBasePath(samplePath(trial), process.env.NEXT_PUBLIC_BASE_PATH)} hrefLang="zh">
     {locale === 'en' ? 'Read the browser sample in Chinese' : returning ? '回到短读《我就想搜一门课》' : '短读：我就想搜一门课'}
   </a>;
 }
@@ -32,7 +34,7 @@ const waits = [
   },
 ];
 
-export function BrowserShortReading() {
+export function BrowserShortReading({ trial = false }: { trial?: boolean }) {
   return <section className="browser-short-reading" aria-labelledby={browserShortReadingAnchor}>
     <h2 id={browserShortReadingAnchor} tabIndex={-1}>短读：我就想搜一门课</h2>
     <p>你打开课程列表，想找《浏览器基础》。朋友问：“慢在哪儿？”你指指屏幕，连个标题都还没露面。等“找到下一门课程”出来，你把“浏览器”三个字打进框里，旁边的搜索按钮却还不能按。按钮终于能用了。你点了一下，《网页排版》还好端端地待在列表里。手指刚要再点，它才从屏幕上消失，只剩你要找的那门课。朋友问：“刚才那一下，卡在哪儿了？”这回，光指着屏幕可说不准。</p>
@@ -40,6 +42,6 @@ export function BrowserShortReading() {
       <strong>{wait.title}</strong>
       <p>{wait.observation}</p>
     </li>)}</ol>
-    <a className="text-link" href={withBasePath(browserPath, process.env.NEXT_PUBLIC_BASE_PATH)}>读正文：同样是“慢”，等的可能不是一件事</a>
+    <a className="text-link" href={withBasePath(browserPath(trial), process.env.NEXT_PUBLIC_BASE_PATH)}>读正文：同样是“慢”，等的可能不是一件事</a>
   </section>;
 }

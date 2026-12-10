@@ -7,6 +7,7 @@ import ts from 'typescript';
 import { bookCatalog } from '../site/config/books.ts';
 import { parseBasePath } from '../site/config/deployment.ts';
 import { englishEditions } from '../site/content/english-edition.ts';
+import { volumeOneDownloadLinks } from '../site/content/downloads.ts';
 import { chapterManifest, chapterPath } from '../site/content/manifest.ts';
 import { createStaticPreview, listeningPort } from './static-preview.ts';
 import type { PreviewRoute } from './local-reading-collector.ts';
@@ -41,13 +42,14 @@ export async function createLocalReadingPreview({ directory, basePath, port = 43
     <p>Reports from the automated validation command use synthetic sessions. Unknown sources stay unknown.</p>
     <p><a href="${prefix}/">English home</a> · <a href="${prefix}/zh/">中文首页</a></p>
     <pre id="local-reading-report" aria-live="polite">Loading local report…</pre>${scriptTag}</html>`;
+  const pdfPaths = volumeOneDownloadLinks('zh').map(({ path }) => prefix + path);
   const js = 'text/javascript; charset=utf-8';
   const assets = new Map([
-    [mount + '/routes.mjs', { body: Buffer.from(`export const routes = ${JSON.stringify(routes)}; export const pdfPath = ${JSON.stringify(prefix + "/downloads/volume-one-zh-a5.pdf")};\n`), contentType: js }],
+    [mount + '/routes.mjs', { body: Buffer.from(`export const routes = ${JSON.stringify(routes)}; export const pdfPaths = ${JSON.stringify(pdfPaths)};\n`), contentType: js }],
     [mount + '/collector.mjs', { body: Buffer.from(
       "import { installLocalReadingCollector } from './local-reading-collector.js';\n" +
-      "import { routes, pdfPath } from './routes.mjs';\n" +
-      'installLocalReadingCollector(window, routes, pdfPath);\n',
+      "import { routes, pdfPaths } from './routes.mjs';\n" +
+      'installLocalReadingCollector(window, routes, pdfPaths);\n',
     ), contentType: js }],
     [reportPath, { body: Buffer.from(report), contentType: 'text/html; charset=utf-8' }],
   ]);

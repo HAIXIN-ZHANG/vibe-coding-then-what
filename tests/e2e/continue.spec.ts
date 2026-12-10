@@ -1,14 +1,16 @@
-import { englishEditions } from '../../site/content/english-edition.ts';
+import { hasEnglishEdition, revisedEnglish } from '../../site/content/english-edition.ts';
 import { test as base, expect, type Page } from '@playwright/test';
-import { loadBook } from '../../site/content/load-book.ts';
+import { getRevisedBook } from '../../site/content/book.ts';
 import { readingLocator } from '../../site/content/reading-locator.ts';
-import { legacyHeadingAliases } from '../../site/content/manifest.ts';
+import { chapterManifest, legacyHeadingAliases } from '../../site/content/manifest.ts';
 import { readingStorageKey } from '../../site/reading-progress/model.ts';
 import { withBasePath } from '../../site/config/deployment.ts';
 import { getMessages } from '../../site/config/i18n.ts';
 
-const chapters = (await loadBook()).map(readingLocator);
+const chapters = (await getRevisedBook()).map(readingLocator);
 const [opening, chapter] = chapters;
+const chapterEnglish = revisedEnglish(chapter.chapterId)!;
+const englishCount = chapterManifest.filter(entry => hasEnglishEdition(entry.id)).length;
 declare global { interface Window { progressAttempts: number } }
 
 const at = (path: string) => withBasePath(path, process.env.NEXT_PUBLIC_BASE_PATH);
@@ -38,8 +40,13 @@ async function ready(page: Page, href = chapter.href) {
 }
 async function section(page: Page, index: number) {
   const heading = chapter.headings[index];
-  await page.locator('.outline-rail a').filter({ hasText: heading.title }).click();
-  await expect(page.locator(`[id="${heading.id}"]`)).toBeFocused();
+  const trigger = page.locator('.reader-dock-controls').getByRole('button', { name: '目录', exact: true });
+  const panelId = await trigger.getAttribute('aria-controls');
+  expect(panelId).toBeTruthy();
+  if (await trigger.getAttribute('aria-expanded') !== 'true') await trigger.press('Enter');
+  const contents = page.locator('[id="' + panelId + '"]');
+  await contents.getByRole('link', { name: heading.title, exact: true }).click();
+  await expect(page.locator('[id="' + heading.id + '"]')).toBeFocused();
   await page.evaluate(() => new Promise<number>(resolve => window.requestAnimationFrame(() => window.requestAnimationFrame(resolve))));
   return heading;
 }
@@ -80,10 +87,7 @@ test('Continue starts absent, records a deliberate section and returns only by e
     await expect(page).toHaveURL(destination);
     await expect(target).toBeInViewport({ ratio: 1 });
     await expect.poll(() => target.evaluate(element => {
-      const clearance = Math.max(...['.site-header', '.reading-tools'].map(selector => {
-        const item = document.querySelector(selector);
-        return item && window.getComputedStyle(item).position === 'sticky' ? item.getBoundingClientRect().bottom : 0;
-      }));
+      const clearance = document.querySelector('.reader-header')?.getBoundingClientRect().bottom ?? 0;
       return element.getBoundingClientRect().top >= clearance - 1;
     }), { message: 'reloaded section remains below sticky reader chrome' }).toBe(true);
     expect(await snapshot(page)).toBe(raw(saved(chapter, heading.id)));
@@ -134,7 +138,7 @@ test('shared and legacy entry, passive movement, overlays and resize never repla
   await search.focus(); await search.press('Enter');
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.keyboard.press('Escape'); await expect(search).toBeFocused();
-  const appearance = page.locator('.appearance-trigger');
+  const appearance = page.locator('.reader-dock-controls').getByRole('button', { name: '阅读设置', exact: true });
   await appearance.click(); await page.getByRole('radio', { name: '深色', exact: true }).check();
   await page.keyboard.press('Escape');
   await page.setViewportSize({ width: 390, height: 844 });
@@ -184,12 +188,14 @@ test('blocked writes latch for the mounted recorder and denied storage never inv
 
 test('pending progress is canceled by hidden-page, pagehide, overlay and another-tab changes', async ({ page, context }) => {
   for (const reason of ['hidden', 'pagehide', 'overlay', 'external', 'external-clear']) {
-    await ready(page); await section(page, 1);
-    const confirmed = await snapshot(page);
+    await ready(page);
+    const first = await section(page, 1);
+    const confirmed = raw(saved(chapter, first.id));
+    await expect.poll(() => snapshot(page)).toBe(confirmed);
     await section(page, 2);
     // The second section is staged within the bounded write interval.
     expect(await snapshot(page)).toBe(confirmed);
-    let expected = confirmed;
+    let expected: string | null = confirmed;
     if (reason === 'hidden') await page.evaluate(() => {
       Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' });
       document.dispatchEvent(new window.Event('visibilitychange'));
@@ -211,16 +217,16 @@ test('Continue responds to real local-storage changes while ignoring unrelated s
   await page.goto(at('/read/'));
   const other = await context.newPage(); await other.goto(at('/zh/read/'));
   await seed(other, raw(saved()));
-  await expect(panel(page)).toContainText(getMessages('en').chapterLabels[chapter.chapterId]);
+  await expect(panel(page)).toContainText(chapterEnglish.title);
   // Same-origin iframe sessionStorage events must not be confused with localStorage.
   await page.evaluate(({ key, next }) => {
     window.localStorage.setItem(key, next);
     window.dispatchEvent(new window.StorageEvent('storage', { key, storageArea: window.sessionStorage, newValue: next }));
     window.dispatchEvent(new window.StorageEvent('storage', { key: 'btf.theme', storageArea: window.localStorage, newValue: 'dark' }));
   }, { key: readingStorageKey, next: raw(saved(opening)) });
-  await expect(panel(page)).toContainText(getMessages('en').chapterLabels[chapter.chapterId]);
+  await expect(panel(page)).toContainText(chapterEnglish.title);
   await seed(other, null); await expect(panel(page)).toHaveCount(0);
-  await seed(other, raw(saved())); await expect(panel(page)).toContainText(getMessages('en').chapterLabels[chapter.chapterId]);
+  await seed(other, raw(saved())); await expect(panel(page)).toContainText(chapterEnglish.title);
   await other.evaluate(() => window.localStorage.clear()); await expect(panel(page)).toHaveCount(0);
   await other.close();
 });
@@ -261,9 +267,14 @@ test('no-JS directory and shared chapter links remain static without a Continue 
   for (const locale of ['en', 'zh'] as const) {
     await page.goto(at(locale === 'zh' ? '/zh/read/' : '/read/'));
     await expect(panel(page)).toHaveCount(0);
-    await expect(page.locator('.available-chapters a')).toHaveCount(locale === 'zh' ? chapters.length : Object.keys(englishEditions).length);
-    await page.locator('.directory-chapters a').nth(1).click();
-    await expect(page.locator('article')).toHaveAttribute(locale === 'en' ? 'data-chapter-overview' : 'data-chapter-id', chapter.chapterId);
+    await expect(page.locator('.available-chapters a')).toHaveCount(locale === 'zh' ? chapters.length : englishCount);
+    const firstChapter = page.locator('.available-chapters a').nth(1);
+    const href = at(locale === 'en' ? chapter.href.replace('/zh/', '/') : chapter.href);
+    await expect(firstChapter).toHaveAttribute('href', href);
+    await firstChapter.click();
+    await expect(page).toHaveURL(new URL(href, page.url()).href);
+    await expect(page.locator('article')).toHaveAttribute('data-chapter-id', chapter.chapterId);
+    await expect(page.locator('article h1')).toHaveText(locale === 'en' ? chapterEnglish.title : chapter.title);
   }
   const id = chapter.headings[2].id;
   await page.goto(at(`${chapter.href}#${encodeURIComponent(id)}`));
@@ -290,19 +301,16 @@ test('a saved public pre-R2 heading resumes at the chapter start and the old sha
 test('Chinese homepage offers the deliberate saved position and restarts a stale chapter', { tag: '@smoke' }, async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(at('/zh/'));
-  const link = page.locator('.home-reading-action a');
+  const link = page.locator('.v4-home-primary');
   await expect(link).toHaveAccessibleName('开始阅读');
   await expect(link).toHaveAttribute('href', at(opening.href));
   await page.goto(at(chapter.href));
   await ready(page);
-  const heading = chapter.headings[2];
-  await page.locator('.mobile-outline summary').click();
-  await page.locator('.mobile-outline a').filter({ hasText: heading.title }).click();
-  await expect(page.locator(`[id="${heading.id}"]`)).toBeFocused();
+  const heading = await section(page, 2);
   await expect.poll(() => snapshot(page)).toBe(raw(saved(chapter, heading.id)));
   await page.goto(at('/zh/'));
-  await expect(link).toHaveAccessibleName('继续上次阅读');
-  await expect(link).toHaveAccessibleDescription(heading.title);
+  await expect(link).toHaveAccessibleName('继续阅读');
+  await expect(link).toHaveAccessibleDescription(chapter.title + ' ' + heading.title);
   await link.press('Enter');
   await expect(page.locator(`[id="${heading.id}"]`)).toBeFocused();
   await page.goto(at('/zh/'));
@@ -312,5 +320,5 @@ test('Chinese homepage offers the deliberate saved position and restarts a stale
   await expect(link).toHaveAttribute('href', at(chapter.href));
   await expect(link).toHaveAccessibleDescription(/从章节开头/);
   await page.goto(at('/'));
-  await expect(page.locator('.home-reading-action a')).toHaveAttribute('href', at(chapter.href.replace('/zh/', '/')));
+  await expect(page.locator('.v4-home-primary')).toHaveAttribute('href', at(chapter.href.replace('/zh/', '/')));
 });

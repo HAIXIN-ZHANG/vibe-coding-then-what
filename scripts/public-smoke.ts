@@ -3,8 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pagesBasePath, createReleaseMetadata, verifyReleaseMetadata } from './release-metadata.ts';
 import { readSearchIndex } from '../site/content/search.ts';
-import { alternateLocalePath, bookSelectionPath, getMessages, localePath, type Locale } from '../site/config/i18n.ts';
-import { englishEditions } from '../site/content/english-edition.ts';
+import { bookSelectionPath, getMessages, localePath, type Locale } from '../site/config/i18n.ts';
 import { bookCatalog } from '../site/config/books.ts';
 import { site } from '../site/config/site.ts';
 
@@ -15,7 +14,7 @@ const companions = (['en', 'zh'] as const).map(locale => {
 
 function attributes(tag: string): Record<string, string> {
   return Object.fromEntries([...tag.matchAll(/\s([\w-]+)(?:="([^"]*)")?/g)]
-    .map(([, name, value]) => [name, value ?? '']));
+    .map(([, name, value]) => [name.toLowerCase(), value ?? '']));
 }
 
 function isAvailable(attrs: Record<string, string>) {
@@ -50,7 +49,7 @@ function verifyCompanion(html: string, landing: string | undefined, { locale, ro
   `${route}: missing usable same-edition Books link to ${choicesPath}`);
 
   assert.ok(landing, `${choicesPath}: missing landing page`);
-  const choices = navigationWithClass(landing, 'book-choices');
+  const choices = navigationWithClass(landing, 'v4-home-shelf');
   assert.ok(choices?.attrs.id === 'books' && isAvailable(choices.attrs), `${choicesPath}: missing usable book selection anchor`);
   const destinations = linksIn(choices.body).filter(({ attrs }) => isAvailable(attrs)).map(({ attrs }) => attrs.href);
   assert.deepEqual(destinations, [pagesBasePath + localePath(locale), pagesBasePath + route],
@@ -88,39 +87,56 @@ export async function smokePublicRelease({ url, commit }: { url?: string | URL; 
   }
   verifyReleaseMetadata(JSON.parse(await get('/release.json', 200, /application\/json/)), commit);
   const assets = new Set<string>();
-  const overviews = new Map(expected.chapters.filter(entry => englishEditions[entry.id]).map(chapter => [alternateLocalePath(chapter.route, 'zh'), chapter]));
+  const translations = new Map(expected.english.map(edition => [edition.route, edition]));
   const routes = ['/', '/read/', '/zh/', '/zh/read/', ...expected.chapters.map(chapter => chapter.route),
-    ...overviews.keys(), ...companions.map(book => book.route)];
+    ...translations.keys(), ...companions.map(book => book.route)];
   const landings = new Map<Locale, string>();
+  const searchTargets = new Map<string, Set<string>>();
   for (const route of routes) {
     const html = await get(route);
     const document = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>|<!--[\s\S]*?-->/g, '');
-    const overview = overviews.get(route);
+    const translation = translations.get(route);
     const companion = companions.find(book => book.route === route);
     const locale = route.startsWith('/zh/') ? 'zh' : 'en';
     const root = document.match(/<html\b[^>]*>/)?.[0] ?? '';
     assert.equal(attributes(root).lang, getMessages(locale).lang, `${route}: wrong document language`);
-    if (route === '/' || route === '/zh/') landings.set(locale, document);
-    if (companion) verifyCompanion(document, landings.get(locale), companion);
-    if (route === '/read/') {
-      assert.ok(html.includes(getMessages('en').englishUnavailable), 'English translation status must be explicit');
-      const links = [...html.matchAll(/href="([^"#]+)"/g)].map(([, link]) => link);
-      for (const overviewRoute of overviews.keys()) assert.ok(links.includes(pagesBasePath + overviewRoute), `Missing English overview: ${overviewRoute}`);
-      assert.ok(links.filter(link => link.startsWith(`${pagesBasePath}/read/`) && link !== `${pagesBasePath}/read/`)
-        .every(link => overviews.has(link.slice(pagesBasePath.length))), 'Unexpected English chapter route');
+    const links = linksIn(document);
+    if (route === '/' || route === '/zh/') {
+      const opening = locale === 'en' ? expected.english[0] : expected.chapters[0];
+      const starts = links.filter(({ attrs }) => attrs.class?.split(/\s+/).includes('v4-home-primary') && isAvailable(attrs));
+      assert.deepEqual(starts.map(({ attrs }) => attrs.href), [pagesBasePath + opening.route], `${route}: incorrect first reading destination`);
+      landings.set(locale, document);
     }
-    const adaptation = overview && englishEditions[overview.id];
-    if (overview && adaptation?.source) {
-      assert.ok(document.includes(`data-chapter-id="${overview.id}"`) && document.includes(`data-source-sha256="${adaptation.sha256}"`), `${route}: missing reviewed English body`);
-      assert.ok(document.includes(`href="${pagesBasePath}${overview.route}"`), `${route}: missing Chinese original`);
-    } else if (overview) {
-      assert.ok(html.includes(`data-chapter-overview="${overview.id}"`) && html.includes(getMessages('en').chapterAvailability),
-        `${route}: missing English overview or translation status`);
-      assert.ok(html.includes(`href="${pagesBasePath}${overview.route}"`) && !html.includes('data-source-sha256'),
-        `${route}: incorrect original link or unexpected manuscript`);
+    if (companion) verifyCompanion(document, landings.get(locale), companion);
+    if (route === '/read/' || route === '/zh/read/') {
+      const entries = locale === 'en' ? expected.english : expected.chapters;
+      if (locale === 'en') {
+        assert.ok(document.includes('Overviews link to the full chapters in Chinese.'), 'English translation status must be explicit');
+        assert.ok(links.every(({ attrs: { href } }) => !href?.startsWith(`${pagesBasePath}/read/`) ||
+          href === `${pagesBasePath}/read/` || translations.has(href.slice(pagesBasePath.length))), 'Unexpected English chapter route');
+      }
+      const directory = links.filter(({ attrs }) => attrs['aria-describedby'] === 'directory-availability' && isAvailable(attrs));
+      assert.deepEqual(directory.map(({ attrs }) => attrs.href), entries.map(entry => pagesBasePath + entry.route),
+        `${route}: chapter directory identities or order differ`);
     }
     const chapter = expected.chapters.find(item => item.route === route);
-    if (chapter) assert.ok(html.includes(`data-source-sha256="${chapter.sha256}"`), `${route}: wrong reviewed source hash`);
+    const body = chapter ?? (translation?.kind === 'body' ? translation : undefined);
+    if (body) {
+      const articles = [...document.matchAll(/<article\b([^>]*)>/g)].map(([, tag]) => attributes(tag));
+      assert.deepEqual(articles.filter(tag => Object.hasOwn(tag, 'data-source-sha256')).map(tag => [tag['data-chapter-id'], tag['data-source-sha256']]),
+        [[body.id, body.sha256]], `${route}: wrong reviewed source identity or hash`);
+      searchTargets.set(route, new Set([...document.matchAll(/<h[1-6]\b([^>]*)>/g)]
+        .map(([, tag]) => attributes(tag).id).filter(Boolean)));
+    } else if (translation) {
+      assert.ok(document.includes(`data-chapter-overview="${translation.id}"`) && document.includes(getMessages('en').chapterAvailability),
+        `${route}: missing English overview or translation status`);
+      assert.ok(!document.includes('data-source-sha256'), `${route}: overview contains an unexpected manuscript`);
+    }
+    if (translation) {
+      const chinese = expected.chapters.find(entry => entry.id === translation.id);
+      assert.ok(chinese && links.some(({ attrs }) => isAvailable(attrs) &&
+        attrs.hreflang === 'zh' && attrs.href === pagesBasePath + chinese.route), `${route}: missing paired Chinese route`);
+    }
     for (const match of html.matchAll(/<(script|link)\b[^>]*>/g)) {
       const tag = match[0];
       if (match[1] === 'link' && !/rel="(?:stylesheet|preload|modulepreload|icon)"/.test(tag)) continue;
@@ -139,16 +155,20 @@ export async function smokePublicRelease({ url, commit }: { url?: string | URL; 
   }
   for (const locale of ['en', 'zh'] as const) {
     const index = readSearchIndex(JSON.parse(await get(`/search-index/${locale}.json`, 200, /application\/json/)), locale);
-    const allowed = locale === 'zh' ? expected.chapters : [...overviews].filter(([, c]) => englishEditions[c.id].source)
-      .map(([route, c]) => ({ id: c.id, route, sha256: englishEditions[c.id].sha256 }));
-    {
-      for (const chapter of allowed) assert.ok(index.entries.some(entry => entry.chapterId === chapter.id), `Missing search chapter: ${chapter.id}`);
-      for (const entry of index.entries) assert.ok(allowed.some(chapter =>
-        entry.chapterId === chapter.id && entry.sourceHash === chapter.sha256 && entry.href.startsWith(`${chapter.route}#`)), 'Search contains unapproved identity/hash/route');
+    const allowed = locale === 'zh' ? expected.chapters : expected.english.filter(edition => edition.kind === 'body');
+    const byId = new Map(allowed.map(chapter => [chapter.id, chapter]));
+    const covered = new Set<string>();
+    for (const entry of index.entries) {
+      const chapter = byId.get(entry.chapterId);
+      assert.ok(chapter && entry.sourceHash === chapter.sha256 && entry.href.startsWith(`${chapter.route}#`),
+        'Search contains unapproved identity/hash/route');
+      assert.ok(searchTargets.get(chapter.route)?.has(entry.headingId), `${entry.href}: search heading is missing from the reviewed page`);
+      covered.add(chapter.id);
     }
+    for (const chapter of allowed) assert.ok(covered.has(chapter.id), `Missing search chapter: ${chapter.id}`);
   }
   const missing = await get('/__release-smoke-missing__/', 404);
-  assert.ok(missing.includes('Page not found') && missing.includes('这一页还没找到') && /noindex/.test(missing), 'Expected actual bilingual noindex 404');
+  assert.ok(missing.includes('This page seems to have wandered off') && missing.includes('这一页好像走丢了') && /noindex/.test(missing), 'Expected actual bilingual noindex 404');
   return { commit: expected.commit, routes: routes.length, assets: assets.size, requests };
 }
 

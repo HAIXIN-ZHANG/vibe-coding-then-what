@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 420" fill="none" stroke="var(--fig-ink, #222326)" stroke-width="1.3">
+  <g fill="var(--fig-box, #ffffff)">
+    <rect x="2" y="55" width="260" height="103" rx="9"/>
+    <rect x="2" y="170" width="260" height="82" rx="9" stroke="var(--fig-accent, #1958cf)" stroke-width="2"/>
+    <rect x="2" y="264" width="260" height="82" rx="9"/>
+  </g>
+  <path d="M2 364h260" stroke-dasharray="3 3"/>
+  <g fill="var(--fig-ink, #222326)" stroke="none" font-size="13" font-family="var(--fig-font, 'Songti SC', 'Noto Serif SC', serif)">
+    <text x="2" y="19" font-weight="700">同一份讲义，三种中断</text>
+    <text x="2" y="41">写入产物 → 工单登记 → 队列确认</text>
+
+    <text x="15" y="77" font-weight="700">写入后，尚未登记</text>
+    <text x="15" y="98">工单只认前两页</text>
+    <text x="15" y="119">身份相符且可读 → 认领第三页并登记</text>
+    <text x="15" y="140">查不清或打不开 → 重做第三页</text>
+
+    <text x="15" y="192" font-weight="700">登记后，尚未确认消息</text>
+    <text x="15" y="213">消息重送，前三页已登记且可读</text>
+    <text x="15" y="234" font-weight="700">接手工人从第四页继续</text>
+
+    <text x="15" y="286" font-weight="700">旧工人租约过期后回来</text>
+    <text x="15" y="307">写入发布记录时同时核对编号</text>
+    <text x="15" y="328">旧编号不符 → 拒绝发布</text>
+
+    <text x="2" y="388">工单记录已核对的进度</text>
+    <text x="2" y="409" font-weight="700">课程页等整册核对完才更新</text>
+  </g>
+</svg>

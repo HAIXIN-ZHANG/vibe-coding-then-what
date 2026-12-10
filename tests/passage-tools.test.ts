@@ -45,7 +45,7 @@ test('only an explicitly included excerpt reaches an issue draft; editable conte
 
 test('reading overrides apply independently and resetting sizes leaves appearance intact', () => {
   const props = new Map<string, string>(), attrs = new Map([['data-accent', 'rose']]);
-  const element = { style: { setProperty: (key: string, value: string) => props.set(key, value), removeProperty: (key: string) => props.delete(key) },
+  const element = { dataset: {}, style: { setProperty: (key: string, value: string) => props.set(key, value), removeProperty: (key: string) => props.delete(key) },
     toggleAttribute: (key: string, on: boolean) => on ? attrs.set(key, '') : attrs.delete(key) };
   const root = element as unknown as HTMLElement;
   const options = parseSizes('{"preset":"small","body":"large","notes":"bogus","x":1}');

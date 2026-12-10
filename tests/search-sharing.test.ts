@@ -4,7 +4,7 @@ import test from 'node:test';
 import { loadBook } from '../site/content/load-book.ts';
 import { buildSearchIndex } from '../site/content/build-search-index.ts';
 import { normalizeSearch, searchEntries, readSearchIndex, highlightSearch, type SearchIndex } from '../site/content/search.ts';
-import { sectionUrl, correctionUrl } from '../site/components/reading/sharing.ts';
+import { sectionUrl, correctionUrl, reportBook } from '../site/components/reading/sharing.ts';
 
 const chapters = await loadBook();
 const chinese = buildSearchIndex(chapters, 'zh');
@@ -144,7 +144,7 @@ test('correction drafts encode only explicit public chapter, heading, revision a
   const body = url.searchParams.get('body');
   for (const expected of [context.chapterTitle, context.chapterId, context.sourceHash, '状态？ & API', location]) assert.ok(body!.includes(expected));
   assert.doesNotMatch(body!, /private=|discard=|book\/|docs\/|prompt|logs/);
-  assert.ok(body!.startsWith(`章节：${context.chapterTitle} (${context.chapterId})\n小节：状态？ & API\n链接：${location}\n原稿版本 SHA-256：${context.sourceHash}\n`));
+  assert.ok(body!.startsWith(`书：${reportBook(context)}\n章节：${context.chapterTitle} (${context.chapterId})\n小节：状态？ & API\n链接：${location}\n原稿版本 SHA-256：${context.sourceHash}\n`));
   assert.ok(body!.endsWith('建议修改：\n'));
 });
 

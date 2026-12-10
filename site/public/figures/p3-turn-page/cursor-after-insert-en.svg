@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 436" fill="none" stroke="var(--fig-ink, #222326)" stroke-width="1.3">
+  <g fill="var(--fig-box, #ffffff)">
+    <rect x="2" y="35" width="260" height="56" rx="9"/>
+    <rect x="2" y="108" width="260" height="57" rx="9"/>
+    <rect x="2" y="207" width="124" height="99" rx="9"/>
+    <rect x="138" y="207" width="124" height="99" rx="9" stroke="var(--fig-accent, #1958cf)" stroke-width="2"/>
+  </g>
+  <path d="M132 92v13m-4-4 4 4 4-4M132 166v16H64v22m-4-4 4 4 4-4M132 182h68v22m-4-4 4 4 4-4"/>
+  <g fill="var(--fig-ink, #222326)" stroke="none" font-size="13" font-family="var(--fig-font, 'Songti SC', 'Noto Serif SC', serif)">
+    <text x="2" y="19" font-weight="700">One catalogue, two page turns</text>
+    <text x="15" y="58" font-weight="700">Page one returns A and B</text>
+    <text x="15" y="78">Original order: A · B · C · D</text>
+    <text x="15" y="132" font-weight="700">E is published at the front</text>
+    <text x="15" y="153">New order: E · A · B · C · D</text>
+    <text x="12" y="229" font-weight="700">Offset: skip two</text>
+    <text x="12" y="248">Skip E and A</text>
+    <text x="12" y="272">Returns B and C</text>
+    <text x="148" y="229" font-weight="700">Cursor after B</text>
+    <text x="148" y="246">Same authorised</text>
+    <text x="148" y="264">school, filters</text>
+    <text x="148" y="282">and sort order</text>
+    <text x="148" y="300">Returns C and D</text>
+    <text x="2" y="329">Offset repeats B; the cursor omits E.</text>
+    <text x="2" y="349">Same date: use course ID. No snapshot.</text>
+    <text x="2" y="373">School B: check access again.</text>
+    <text x="2" y="394">Start page one without the old cursor.</text>
+    <text x="2" y="415">Use the new cursor for a later page.</text>
+  </g>
+</svg>

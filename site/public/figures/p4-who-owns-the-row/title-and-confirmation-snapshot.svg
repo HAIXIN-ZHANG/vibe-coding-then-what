@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 322" fill="none" stroke="var(--fig-ink, #222326)" stroke-width="1.3">
+  <g fill="var(--fig-box, #ffffff)">
+    <rect x="2" y="34" width="260" height="67" rx="9"/>
+    <rect x="2" y="145" width="124" height="82" rx="9"/>
+    <rect x="138" y="145" width="124" height="82" rx="9"/>
+    <rect x="2" y="253" width="260" height="57" rx="9" stroke="var(--fig-accent, #1958cf)" stroke-width="2"/>
+  </g>
+  <path d="M132 102v19H64v21m-4-4 4 4 4-4M132 121h68v21m-4-4 4 4 4-4"/>
+  <path d="M2 240h260"/>
+  <g fill="var(--fig-ink, #222326)" stroke="none" font-size="13" font-family="var(--fig-font, 'Songti SC', 'Noto Serif SC', serif)">
+    <text x="2" y="19" font-weight="700">甲校更改课程名</text>
+    <text x="15" y="57" font-weight="700">从有权修改课程的入口改一次</text>
+    <text x="15" y="81">新名：周末摄影：海边实拍</text>
+    <text x="12" y="169" font-weight="700">当前课程目录</text>
+    <text x="12" y="190">按稳定编号读取</text>
+    <text x="12" y="210">显示当前课名</text>
+    <text x="148" y="169" font-weight="700">热门列表卡片</text>
+    <text x="148" y="190">带来源修订号</text>
+    <text x="148" y="210">按当前标题更新</text>
+    <text x="15" y="276" font-weight="700">报名时的历史确认单</text>
+    <text x="15" y="297">保留当时写下的“周末摄影”</text>
+  </g>
+</svg>
