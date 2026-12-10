@@ -65,6 +65,6 @@ export async function ChineseReaderHome({ revisedChapters }: {
         <a href={site.repository} lang="en">GitHub ↗</a>
       </div>
     </div>
-    <ReaderFooter locale="zh" roomyCredits />
+    <ReaderFooter locale="zh" roomyCredits showFeedback />
   </div>;
 }

@@ -16,7 +16,18 @@ async function reader(page: Page) {
   await page.goto(at(chapter));
   await expect(page.locator('.chapter-layout')).toHaveAttribute('data-enhanced','true');
 }
+async function settleContents(page: Page) {
+  const navigation = visibleNavigation(page);
+  await expect(navigation).toBeVisible();
+  // The sheet scales in and the desktop rail slides in before focus and target sizes settle.
+  await navigation.evaluate(async nav => {
+    const surface = nav.closest('dialog, .reader-wide-contents, .reading-disclosure-body')!;
+    await Promise.all(surface.getAnimations().map(animation => animation.finished));
+  });
+}
+
 async function info(page: Page) {
+  await settleContents(page);
   await expect(page.locator('.site-footer')).toBeHidden();
   await expect(page.getByRole('contentinfo')).toHaveCount(0);
   await page.locator('.site-footer a').evaluate(e=>e.focus());
@@ -28,9 +39,26 @@ async function info(page: Page) {
   const feedback=dock.getByRole('link',{name:'提问与纠错',exact:true});
   await expect(feedback).toHaveAttribute('href','https://github.com/HAIXIN-ZHANG/vibe-coding-then-what/issues');
   await expectUsableCredit(dock);
-  await expect(page.locator('#reader-book-navigation')).not.toContainText('缸子太子与世界');
+  await expect(visibleNavigation(page)).not.toContainText('缸子太子与世界');
   await expect(page.locator('article')).toHaveAttribute('data-source-sha256',localEntries.find(entry => entry.id === 'F01')!.sha256);
   return {dock,feedback};
+}
+
+function visibleNavigation(page: Page) {
+  return page.getByRole('navigation', { name: '全书导航', exact: true });
+}
+
+function contentsTrigger(page: Page) {
+  return page.locator('.reader-contents .reader-dock-action');
+}
+
+async function tabToFeedback(page: Page) {
+  await visibleNavigation(page).getByRole('link').last().focus();
+  await page.keyboard.press('Tab');
+  const feedback = page.getByRole('region', { name: '本书信息', exact: true })
+    .getByRole('link', { name: '提问与纠错', exact: true });
+  await expect(feedback).toBeFocused();
+  await expect(feedback).toBeInViewport();
 }
 
 test('desktop book information stays outside the chapter links and is reachable at both ends of the book', async ({ page }, testInfo) => {
@@ -38,11 +66,12 @@ test('desktop book information stays outside the chapter links and is reachable 
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ colorScheme: theme });
     await reader(page);
-    const menu = page.locator('.reader-contents summary');
-    const nav = page.locator('#reader-book-navigation');
+    const menu = contentsTrigger(page);
+    const nav = visibleNavigation(page);
     await menu.press('Enter');
     const { dock, feedback } = await info(page);
-    expect(await dock.evaluate(element => element.previousElementSibling?.id)).toBe('reader-book-navigation');
+    expect(await dock.evaluate(element => Boolean(element.previousElementSibling?.querySelector('nav[aria-label="全书导航"]') ||
+      element.previousElementSibling?.matches('nav[aria-label="全书导航"]')))).toBe(true);
     await nav.locator('a').last().focus();
     await page.keyboard.press('Tab');
     await expect(feedback).toBeFocused();
@@ -51,6 +80,7 @@ test('desktop book information stays outside the chapter links and is reachable 
     await expectVisibleKeyboardFocus(menu);
     await page.locator('.chapter-pagination').scrollIntoViewIfNeeded();
     await menu.press('Enter');
+    await settleContents(page);
     await nav.locator('a').last().focus();
     await page.keyboard.press('Tab');
     await expect(feedback).toBeFocused();
@@ -62,7 +92,7 @@ test('desktop book information stays outside the chapter links and is reachable 
 test('short desktop disclosure scrolls and exposes enlarged book information to wheel and Tab', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 1006, height: 360 });
   await reader(page);
-  const summary = page.locator('.reader-contents summary');
+  const summary = contentsTrigger(page);
   await summary.press('Enter');
   const { feedback } = await info(page);
   const panel = page.locator('.reader-contents .reading-disclosure-body');
@@ -78,7 +108,7 @@ test('short desktop disclosure scrolls and exposes enlarged book information to 
   await page.mouse.wheel(0, 10000);
   await expect(feedback).toBeInViewport();
   expect(await panel.evaluate(element => element.scrollTop)).toBeGreaterThan(0);
-  await page.locator('#reader-book-navigation a').last().focus();
+  await visibleNavigation(page).getByRole('link').last().focus();
   await page.keyboard.press('Tab');
   await expect(feedback).toBeFocused();
   await expect(feedback).toBeInViewport();
@@ -92,8 +122,10 @@ for(const javaScriptEnabled of [true,false]) test(`mobile chapter disclosure kee
     for(const {width,theme} of [{width:320,theme:'dark'},{width:390,theme:'light'}] as const) {
       await page.setViewportSize({width,height:844}); await page.emulateMedia({colorScheme:theme}); await page.goto(at(chapter));
       await expect(page.locator('.site-footer')).toBeHidden(); await expect(page.getByRole('contentinfo')).toHaveCount(0);
-      const summary=page.locator('.reader-contents summary'); await summary.click();
-      const {dock,feedback}=await info(page),panel=page.locator('.reader-contents .reading-disclosure-body');
+      if (javaScriptEnabled) await expect(page.locator('.chapter-layout')).toHaveAttribute('data-enhanced','true');
+      const summary=contentsTrigger(page); await summary.click();
+      const {dock,feedback}=await info(page);
+      const panel=page.locator(javaScriptEnabled ? '.reader-v4-sheet[open] .reader-sheet-body' : '.reader-contents .reading-disclosure-body');
       await panel.locator('nav[aria-label="全书导航"] a').last().focus(); await page.keyboard.press('Tab'); await expect(feedback).toBeFocused(); await expect(feedback).toBeInViewport();
       expect(await panel.evaluate(e=>e.scrollTop)).toBeGreaterThan(0);
       expect(await dock.evaluate(e=>e.previousElementSibling?.querySelector('nav')?.getAttribute('aria-label'))).toBe('全书导航');
@@ -120,18 +152,20 @@ test('English directory retains its footer and opens the actual Chinese reader d
   await page.setViewportSize({width:320,height:844});await page.goto(at('/read/'));
   await expect(page.getByRole('contentinfo').locator('.footer-byline')).toHaveText('Author: Jar & Prince Explore the World');
   await page.locator(`.available-chapters a[href="${at(chapter.replace('/zh/', '/'))}"]`).click();
-  await page.getByRole('link', { name: 'Read the Chinese original', exact: true }).click();
+  await page.locator('article aside a[hreflang="zh"]').click();
   await expect.poll(()=>new URL(page.url()).pathname).toBe(at(chapter));
-  await page.locator('.reader-contents summary').click();await info(page);
+  await expect(page.locator('.chapter-layout')).toHaveAttribute('data-enhanced','true');
+  await contentsTrigger(page).click();await info(page);
 });
 
 test('credit and feedback remain readable and focusable in the desktop disclosure',async({page},testInfo)=>{
   for(const theme of ['light','dark'] as const){
     await page.setViewportSize({width:1261,height:900});await page.emulateMedia({colorScheme:theme});await reader(page);
-    await page.locator('.reader-contents summary').press('Enter');
+    await contentsTrigger(page).press('Enter');
     const {dock,feedback}=await info(page);
-    const lastChapter = page.locator('#reader-book-navigation a').last();
-    await lastChapter.focus();await page.keyboard.press('Tab');await expectVisibleKeyboardFocus(feedback);
+    const lastChapter = visibleNavigation(page).getByRole('link').last();
+    await tabToFeedback(page);
+    await expectVisibleKeyboardFocus(feedback);
     await dock.screenshot({path:testInfo.outputPath(`credit-${theme}-focus.png`)});
     await dock.evaluate(e=>{
       const metrics=[...e.querySelectorAll<HTMLElement>('a,.book-info-label,.book-info-name')].map(e=>({e,size:parseFloat(window.getComputedStyle(e).fontSize),line:parseFloat(window.getComputedStyle(e).lineHeight)}));

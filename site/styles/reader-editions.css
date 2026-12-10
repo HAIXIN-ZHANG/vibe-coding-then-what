@@ -213,6 +213,8 @@ body:has(.v4-zh-directory) > .site-header { display: none; }
   align-items: center;
   gap: 2px 10px;
 }
+.v4-reader-footer-credits p:first-child { display: grid; justify-items: start; }
+.v4-reader-footer-credits p:first-child > span { overflow-wrap: anywhere; }
 .v4-reader-footer-credits a {
   display: inline-flex;
   align-items: center;

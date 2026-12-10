@@ -4,8 +4,8 @@ import { getMessages, localePath, type Locale } from '../config/i18n.ts';
 import { site } from '../config/site.ts';
 import { VolumeOneDownload } from './volume-one-download.tsx';
 
-export function ReaderFooter({ locale, languageHref, mapLink, roomyCredits = false, showLanguage = true, extra }: {
-  locale: Locale; languageHref?: string; mapLink?: ReactNode; roomyCredits?: boolean; showLanguage?: boolean; extra?: ReactNode;
+export function ReaderFooter({ locale, languageHref, mapLink, roomyCredits = false, showLanguage = true, showFeedback = false, extra }: {
+  locale: Locale; languageHref?: string; mapLink?: ReactNode; roomyCredits?: boolean; showLanguage?: boolean; showFeedback?: boolean; extra?: ReactNode;
 }) {
   const messages = getMessages(locale);
   const zh = locale === 'zh';
@@ -25,6 +25,7 @@ export function ReaderFooter({ locale, languageHref, mapLink, roomyCredits = fal
       <Link href={localePath(locale, 'read/')}>{messages.contents}</Link>
       {mapLink}
       <VolumeOneDownload locale={locale} />
+      {showFeedback && <a href={site.issues}>{messages.feedback}</a>}
       {showLanguage && <Link href={languageHref ?? localePath(other)} hrefLang={other} lang={zh ? 'en' : 'zh-CN'}>
         {zh ? languageHref === '/read/' ? 'English contents' : 'English' : '中文'}
       </Link>}

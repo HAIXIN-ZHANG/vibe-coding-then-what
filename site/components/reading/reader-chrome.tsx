@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import type { CSSProperties, ReactNode, RefObject } from 'react';
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { Locale } from '../../config/i18n.ts';
 import { getMessages, localePath } from '../../config/i18n.ts';
 import { withBasePath } from '../../config/deployment.ts';
@@ -59,6 +59,11 @@ export function ReaderChrome({ locale, layout, chapter, navigation, outline, boo
   const header = useRef<HTMLElement>(null);
   const dock = useRef<HTMLDivElement>(null);
   const dockShell = useRef<HTMLDivElement>(null);
+  const contentsControl = useRef<HTMLDivElement>(null);
+  const settingsControl = useRef<HTMLDivElement>(null);
+  const hadContentsFocus = useRef(false);
+  const hadSettingsFocus = useRef(false);
+  const [keepNativeContents, setKeepNativeContents] = useState(false);
   const mobile = useSyncExternalStore(subscribeMobile, readMobile, serverMobile);
   const [collapsed, setCollapsed] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -68,6 +73,37 @@ export function ReaderChrome({ locale, layout, chapter, navigation, outline, boo
   const nextNumber = next?.number === undefined ? undefined : zh ? `第 ${next.number} 章` : `Chapter ${next.number}`;
   const nextAction = zh ? '继续读' : next?.overview ? 'Read overview' : 'Continue reading';
   const nextName = next && [nextAction, nextNumber, next.title].filter(Boolean).join(' · ');
+  const contentsMode = wideContents ? 'wide' : mobile && !keepNativeContents ? 'sheet' : 'native';
+
+  useLayoutEffect(() => {
+    // Preserve a disclosure the reader opened using native HTML while scripts loaded.
+    const details = contentsControl.current?.querySelector('details');
+    hadContentsFocus.current = contentsControl.current?.contains(document.activeElement) ?? false;
+    if (readMobile() && (details?.open || hadContentsFocus.current)) setKeepNativeContents(true);
+    function releaseContentsFocus(event: PointerEvent) {
+      if (!(event.target instanceof Node)) return;
+      if (!contentsControl.current?.contains(event.target)) {
+        hadContentsFocus.current = false;
+        setKeepNativeContents(false);
+      }
+      if (!settingsControl.current?.contains(event.target)) hadSettingsFocus.current = false;
+    }
+    document.addEventListener('pointerdown', releaseContentsFocus, { capture: true, passive: true });
+    return () => document.removeEventListener('pointerdown', releaseContentsFocus, true);
+  }, []);
+
+  useLayoutEffect(() => {
+    const control = contentsControl.current;
+    if (control && hadContentsFocus.current && document.activeElement === document.body) {
+      control.querySelector<HTMLElement>('.reader-dock-action')?.focus({ preventScroll: true });
+    }
+  }, [contentsMode]);
+
+  useLayoutEffect(() => {
+    if (hadSettingsFocus.current && document.activeElement === document.body) {
+      settingsControl.current?.querySelector<HTMLElement>('.reader-dock-action')?.focus({ preventScroll: true });
+    }
+  }, [mobile]);
 
   useEffect(() => {
     const element = header.current;
@@ -147,19 +183,33 @@ export function ReaderChrome({ locale, layout, chapter, navigation, outline, boo
     </Link>
     <div ref={dockShell} className="reader-dock" data-collapsed={collapsed && !showNext} data-next-mode={showNext}>
       <div ref={dock} className="reading-tools reader-dock-controls" role="navigation" aria-label={zh ? '阅读工具' : 'Reading tools'} inert={collapsed || showNext}>
-        <div className="reader-contents">
+        <div ref={contentsControl} className="reader-contents"
+          onFocusCapture={() => { hadContentsFocus.current = true; }}
+          onBlurCapture={event => {
+            if (event.relatedTarget && event.relatedTarget !== document.body && !event.currentTarget.contains(event.relatedTarget)) {
+              hadContentsFocus.current = false;
+              setKeepNativeContents(false);
+            }
+          }}>
           {wideContents ? <button type="button" data-wide-contents-trigger className="reader-dock-action"
             aria-expanded={wideContents.open} aria-controls={wideContents.id} onClick={wideContents.toggle}>
             {contentsIcon}<span>{contentsLabel}</span>
-          </button> : mobile ? <ReaderSheet kind="contents" triggerLabel={contentsLabel} title={contentsLabel} done={done}
+          </button> : contentsMode === 'sheet' ? <ReaderSheet kind="contents" triggerLabel={contentsLabel} title={contentsLabel} done={done}
             icon={contentsIcon} actions={mapLink}>{contents}</ReaderSheet> :
             <ReadingDisclosure label={contentsLabel} dock>{mapLink}{contents}</ReadingDisclosure>}
         </div>
         <SearchControl locale={locale} dock />
-        {mobile ? <ReaderSheet kind="text" triggerLabel={zh ? '字号' : 'Text'} title={zh ? '阅读设置' : 'Text settings'}
-          done={done} icon={<span className="reader-aa" aria-hidden="true">Aa</span>}>
-          <ReaderTextSettings locale={locale} />
-        </ReaderSheet> : <AppearanceControl locale={locale} dock />}
+        <div ref={settingsControl} onFocusCapture={() => { hadSettingsFocus.current = true; }}
+          onBlurCapture={event => {
+            if (event.relatedTarget && event.relatedTarget !== document.body && !event.currentTarget.contains(event.relatedTarget)) {
+              hadSettingsFocus.current = false;
+            }
+          }}>
+          {mobile ? <ReaderSheet kind="text" triggerLabel={zh ? '字号' : 'Text'} title={zh ? '阅读设置' : 'Text settings'}
+            done={done} icon={<span className="reader-aa" aria-hidden="true">Aa</span>}>
+            <ReaderTextSettings locale={locale} />
+          </ReaderSheet> : <AppearanceControl locale={locale} dock />}
+        </div>
         <ReaderBookmarkList locale={locale} bookmarks={bookmarks} continuation={continuation} sheet={mobile} />
       </div>
       {next && <div className="reader-end-dock" inert={!showNext}>

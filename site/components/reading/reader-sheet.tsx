@@ -130,6 +130,7 @@ export function ReaderSheet({ kind, triggerLabel, title, done, icon, actions, on
         if (sheet.current) sheet.current.style.transform = '';
         const selected = landing.current;
         landing.current = null;
+        if (sheet.current?.closest('.reader-dock')?.querySelector('dialog[data-reader-search][open]')) return;
         (selected?.target ?? trigger.current)?.focus({ preventScroll: true });
         if (selected) {
           selected.target.scrollIntoView({ block: 'start', behavior: 'instant' });

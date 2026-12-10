@@ -8,7 +8,7 @@ import { ChapterPagination, chapterEndNext } from './chapter-pagination.tsx';
 import { chapterLanguageOptions } from './chapter-language-options.ts';
 import { ChapterAudio, PassageLanding } from './chapter-media.tsx';
 import { CaseIndex } from './case-index.tsx';
-import { BrowserShortReadingLink, browserShortReadingSection } from './browser-short-reading.tsx';
+import { BrowserShortReadingLink } from './browser-short-reading.tsx';
 import { findRecording } from '../../content/chapter-recordings.ts';
 import { loadReadingFigures } from '../../content/reading-figures.ts';
 import { ChapterFigure } from './chapter-figure.tsx';
@@ -84,10 +84,9 @@ export async function ChapterReader({ chapter, book, navigationBook = book }: {
               <MarkdownContent node={node} sharing={sharing} caption={caption} />
             </details> : <MarkdownContent node={node} sharing={sharing} caption={caption} />}
             {figure?.place === 'after' && <ChapterFigure figure={figure} />}
-            {chapter.entry.id === 'F01' && node.type === 'heading' && node.data?.id === browserShortReadingSection &&
-              <p><BrowserShortReadingLink locale="zh" returning trial={chapter.entry.localPreview} /></p>}
           </Fragment>;
         })}
+        {chapter.entry.id === 'F01' && <p><BrowserShortReadingLink locale="zh" returning trial={chapter.entry.localPreview} /></p>}
       </article>
       {chapter.entry.id === 'opening' && <CaseIndex trial={chapter.entry.localPreview} />}
       <ChapterPagination locale="zh" chapter={chapter.entry} chapters={chapters} bodies={book} source={chapter} />

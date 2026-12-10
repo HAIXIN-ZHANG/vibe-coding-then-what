@@ -14,6 +14,7 @@ import { ChapterNavigation } from './reading/chapter-navigation.tsx';
 import { homeContent } from './home-content.ts';
 import { readingLocator } from '../content/reading-locator.ts';
 import { ContinueReading } from './reading/continue-reading.tsx';
+import { BrowserShortReadingLink } from './reading/browser-short-reading.tsx';
 
 export async function ReadingIndex({ locale, mapLink, localChapters }: {
   locale: Locale; mapLink?: ReactNode; localChapters?: ReadingBook;
@@ -46,6 +47,7 @@ export async function ReadingIndex({ locale, mapLink, localChapters }: {
         <p className="availability-note">{messages.availableNotice(chapters.length)}</p>
         {locale === 'en' ? <p>Available in English: the preface and Chapters 1–{availability.full}. Overviews link to the full chapters in Chinese.</p> : <p><VolumeOneDownload /></p>}
         <ContinueReading locale={locale} english={english} chapters={chapters.map(readingLocator)} />
+        <p><BrowserShortReadingLink locale={locale} trial /></p>
         <section className="directory-chapters home-chapters" aria-labelledby="directory-available">
           <h2 id="directory-available" className={locale === 'zh' ? 'visually-hidden' : undefined}>{locale === 'en' ? 'In English' : messages.directory.available}</h2>
           <p id="directory-availability" className="visually-hidden">{locale === 'en' ? 'English editions' : messages.chineseEdition}</p>

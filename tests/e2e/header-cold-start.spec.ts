@@ -1,10 +1,11 @@
 import { test, expect, type Page, type Route } from '@playwright/test';
 import { withBasePath } from '../../site/config/deployment.ts';
-import { chapterManifest, chapterPath } from '../../site/content/manifest.ts';
+import { chapterPath } from '../../site/content/manifest.ts';
+import { localEntries } from '../../site/content/local-edition.ts';
 import { readingStorageKey } from '../../site/reading-progress/model.ts';
 
 const at = (route: string) => withBasePath(route, process.env.NEXT_PUBLIC_BASE_PATH);
-const browserChapter = chapterManifest.find(chapter => chapter.id === 'F01');
+const browserChapter = localEntries.find(chapter => chapter.id === 'F01');
 const sectionId = '标题怎样出现在屏幕上';
 const sectionPath = chapterPath(browserChapter!) + '#' + encodeURIComponent(sectionId);
 
@@ -17,9 +18,9 @@ function geometry(page: Page) {
       return { top, height, bottom };
     };
     return {
-      header: rectangle('.site-header'), heading: rectangle('main h1'),
+      header: rectangle('.reader-header, .v4-home-bar'), heading: rectangle('main h1'),
       paragraph: rectangle('article > p'), target: rectangle('[id="标题怎样出现在屏幕上"]'),
-      tools: rectangle('.reading-tools'), scrollWidth: document.documentElement.scrollWidth, viewport: window.innerWidth,
+      dock: rectangle('.reader-dock'), scrollWidth: document.documentElement.scrollWidth, viewport: window.innerWidth,
     };
   });
 }
@@ -33,7 +34,7 @@ async function delayScripts(page: Page) {
   await page.route(pattern, handler);
   return {
     requests: () => requests, release,
-    cleanup: async () => { release(); await page.unroute(pattern, handler); },
+    cleanup: async () => { release(); await page.unrouteAll({ behavior: 'wait' }); },
   };
 }
 
@@ -49,19 +50,19 @@ for (const width of [320, 390]) {
         try {
           await page.goto(at(route), { waitUntil: 'commit' });
           await expect(page.locator('main h1')).toBeVisible();
-          await expect(page.locator('.site-header')).toHaveCSS('border-bottom-style', 'solid');
+          await expect(page.locator('.reader-header, .v4-home-bar')).toBeVisible();
           await page.evaluate(() => document.fonts.ready);
           await expect.poll(scripts.requests).toBeGreaterThan(0);
           const before = await geometry(page);
           scripts.release();
-          await expect(page.locator('.chapter-header-menu')).toHaveAttribute('data-compact', 'true');
+          if (route.includes('/read/')) await expect(page.locator('.chapter-layout')).toHaveAttribute('data-enhanced', 'true');
           await page.waitForLoadState('networkidle');
           const after = await geometry(page);
           await testInfo.attach('geometry-' + encodeURIComponent(route), {
             body: JSON.stringify({ route, width, before, after, requests: scripts.requests() }, null, 2),
             contentType: 'application/json',
           });
-          await expect(page.locator('.chapter-header-menu > summary')).toBeVisible();
+          if (route.includes('/read/')) await expect(page.locator('.reader-contents .reader-dock-action')).toBeVisible();
           for (const key of ['header', 'heading', 'paragraph'] as const) {
             const initial = before[key], updated = after[key];
             if (!initial) continue;
@@ -94,95 +95,93 @@ test('a shared fragment and a deliberate Continue keep the real section readable
     await testInfo.attach('shared-fragment', { body: JSON.stringify({ before, after }), contentType: 'application/json' });
     // The initial CSS tool-height fallback is reconciled to the measured sticky bar.
     // Both landings must retain the same visible heading below that bar.
-    expect(before.target!.top).toBeGreaterThanOrEqual(before.tools!.bottom);
-    expect(before.target!.bottom).toBeLessThanOrEqual(760);
-    expect(after.target!.bottom).toBeLessThanOrEqual(760);
-    expect(after.target!.top).toBeGreaterThanOrEqual(after.tools!.bottom);
+    expect(before.target!.top).toBeGreaterThanOrEqual(before.header!.bottom);
+    expect(before.target!.bottom).toBeLessThanOrEqual(before.dock!.top);
+    expect(after.target!.bottom).toBeLessThanOrEqual(after.dock!.top);
+    expect(after.target!.top).toBeGreaterThanOrEqual(after.header!.bottom);
   } finally { await scripts.cleanup(); }
 
   const record = JSON.stringify({ version: 1, chapterId: browserChapter!.id, headingId: sectionId, sourceHash: browserChapter!.sha256 });
   await page.evaluate(({ key, record }) => window.localStorage.setItem(key, record), { key: readingStorageKey, record });
   await page.goto(at('/zh/'));
-  const continueLink = page.locator('.home-reading-action a');
+  const continueLink = page.locator('.v4-home-primary');
   await expect(continueLink).toHaveAttribute('href', at(sectionPath));
   await continueLink.press('Enter');
   await expect(page.locator(`[id="${sectionId}"]`)).toBeFocused();
   await expect(page.locator(`[id="${sectionId}"]`)).toBeInViewport({ ratio: 1 });
   const resumed = await geometry(page);
-  expect(resumed.target!.top).toBeGreaterThanOrEqual(resumed.tools!.bottom);
+  expect(resumed.target!.top).toBeGreaterThanOrEqual(resumed.header!.bottom);
+  expect(resumed.target!.bottom).toBeLessThanOrEqual(resumed.dock!.top);
   expect(await page.evaluate(key => window.localStorage.getItem(key), readingStorageKey)).toBe(record);
   await testInfo.attach('resumed-section', { body: JSON.stringify(resumed), contentType: 'application/json' });
 });
 
-test('native compact navigation opens before hydration and preserves breakpoint focus', async ({ page }) => {
+test('native Contents opens before hydration and retains the reader’s place and focus', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 760 });
   const scripts = await delayScripts(page);
-  const menu = page.locator('.chapter-header-menu');
+  const menu = page.locator('.reader-contents details');
   const summary = menu.locator('summary');
   try {
     await page.goto(at(chapterPath(browserChapter!)), { waitUntil: 'commit' });
     await expect(page.locator('article h1')).toBeVisible();
     await summary.press('Enter');
     await expect(menu).toHaveAttribute('open', '');
-    await expect(menu.getByRole('link', { name: '章节目录', exact: true })).toBeVisible();
+    await expect(menu.getByRole('navigation', { name: '本章目录', exact: true })).toBeVisible();
     scripts.release();
-    await expect(menu).toHaveAttribute('data-compact', 'true');
+    await expect(page.locator('.chapter-layout')).toHaveAttribute('data-enhanced', 'true');
     await expect(menu).toHaveAttribute('open', '');
     await summary.press('Escape');
     await expect(summary).toBeFocused();
     await expect(menu).not.toHaveAttribute('open', '');
-    await page.setViewportSize({ width: 1000, height: 760 });
-    const inline = page.locator('.chapter-header-links a').first();
-    await expect(inline).toBeFocused();
-    await page.setViewportSize({ width: 320, height: 760 });
-    await expect(summary).toBeFocused();
-    await summary.press('Enter');
-    await menu.getByRole('link', { name: '章节目录', exact: true }).focus();
     await page.keyboard.press('Tab');
-    await page.keyboard.press('Tab');
-    await page.keyboard.press('Tab');
-    await expect(menu).not.toHaveAttribute('open', '');
-    await expect(page.locator('.appearance-trigger')).toBeFocused();
+    await expect(page.locator('.reader-dock .search-trigger')).toBeFocused();
+    const contents = page.getByRole('button', { name: '目录', exact: true });
+    await contents.press('Enter');
+    const sheet = page.getByRole('dialog', { name: '目录', exact: true });
+    await expect(sheet.getByRole('navigation', { name: '本章目录', exact: true })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(contents).toBeFocused();
   } finally { await scripts.cleanup(); }
 });
 
-test('focus established before hydration survives a browser blur before resize', async ({ page }) => {
+test('focused Contents survives breakpoint changes without moving the reader', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 760 });
   const scripts = await delayScripts(page);
-  const menu = page.locator('.chapter-header-menu');
-  const summary = menu.locator('summary');
+  const contents = page.locator('.reader-contents .reader-dock-action');
   try {
     await page.goto(at(chapterPath(browserChapter!)), { waitUntil: 'commit' });
     await expect(page.locator('article h1')).toBeVisible();
-    await summary.focus();
-    await expect(summary).toBeFocused();
+    await contents.focus();
+    await expect(contents).toBeFocused();
     scripts.release();
-    await expect(menu).toHaveAttribute('data-compact', 'true');
-    await expect(summary).toBeFocused();
-    // Reproduce CSS hiding a focused element before the resize event is delivered.
-    await summary.evaluate(element => element.blur());
-    await page.setViewportSize({ width: 1000, height: 760 });
-    const inline = page.locator('.chapter-header-links a').first();
-    await expect(inline).toBeFocused();
-    await inline.evaluate(element => element.blur());
+    await expect(page.locator('.chapter-layout')).toHaveAttribute('data-enhanced', 'true');
+    await expect(contents).toBeFocused();
+    await contents.evaluate(element => (element as HTMLElement).blur());
+    await page.setViewportSize({ width: 1280, height: 760 });
+    await expect(page.locator('[data-wide-contents-trigger]')).toBeFocused();
     await page.setViewportSize({ width: 320, height: 760 });
-    await expect(summary).toBeFocused();
+    await expect(contents).toBeFocused();
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   } finally { await scripts.cleanup(); }
 });
 
-test('script-free header retains real inline language and chapter links', async ({ browser, baseURL }) => {
+test('script-free headers retain the real language and chapter links', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false, viewport: { width: 320, height: 760 } });
   try {
     const page = await context.newPage();
-    for (const [route, directory] of [['/', '/read/'], ['/zh/', '/zh/read/'], [chapterPath(browserChapter!), '/zh/read/']]) {
+    for (const [route, directory] of [['/', '/read/'], ['/zh/', '/zh/read/']]) {
       await page.goto(at(route));
-      const links = page.locator('.site-header .chapter-header-links');
-      await expect(links.locator('a[hreflang]')).toBeVisible();
-      await expect(page.locator('.chapter-header-menu')).toBeHidden();
-      const contents = links.locator(`a[href="${at(directory)}"]`);
-      await expect(contents).toBeVisible();
-      await contents.click();
+      await expect(page.locator('.v4-home-bar a[hreflang]')).toBeVisible();
+      await page.locator(`.v4-home-secondary a[href="${at(directory)}"]`).click();
       await expect(page).toHaveURL(new URL(at(directory), page.url()).href);
     }
+    await page.goto(at(chapterPath(browserChapter!)));
+    await expect(page.locator('.reader-header .chapter-language-native')).toHaveAttribute('href', at('/read/browser-foundations/'));
+    await expect(page.locator('.reader-header .chapter-language-native')).toBeVisible();
+    const contents = page.locator('.reader-contents summary');
+    await contents.press('Enter');
+    const outline = page.getByRole('navigation', { name: '本章目录', exact: true });
+    await outline.locator(`a[href="#${encodeURIComponent(sectionId)}"]`).click();
+    await expect(page.locator(`[id="${sectionId}"]`)).toBeFocused();
   } finally { await context.close(); }
 });

@@ -2,7 +2,7 @@ import { expect, type Page, type Locator } from '@playwright/test';
 
 // Compare the article with its actual containing box, including a classic scrollbar gutter.
 export async function expectCenteredReader(page: Page) {
-  const toggles = page.locator('.reading-tools summary');
+  const toggles = page.locator('.reader-contents .reader-dock-action');
   await expect(toggles.first()).toBeVisible();
   const geometry = await page.evaluate(() => {
     const layout = document.querySelector('.chapter-layout')!;

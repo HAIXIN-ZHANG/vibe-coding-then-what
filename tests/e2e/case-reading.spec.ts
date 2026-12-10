@@ -9,9 +9,9 @@ for (const javaScriptEnabled of [true, false]) {
   test.describe(`short reading with JavaScript ${javaScriptEnabled ? 'on' : 'off'}`, () => {
     test.use({ javaScriptEnabled, viewport: { width: javaScriptEnabled ? 390 : 320, height: 760 } });
 
-    test('localized home entries, the existing case index and the short reading preserve real destinations', async ({ page }) => {
+    test('localized contents entries, the existing case index and the short reading preserve real destinations', async ({ page }) => {
       const sampleRoute = at(opening + '#three-waits');
-      await page.goto(at('/'));
+      await page.goto(at('/read/'));
       const englishEntry = page.getByRole('link', { name: 'Read the browser sample in Chinese' });
       await expect(englishEntry).toHaveAttribute('hreflang', 'zh');
       await expect(englishEntry).toHaveAttribute('href', sampleRoute);
@@ -23,7 +23,7 @@ for (const javaScriptEnabled of [true, false]) {
       await expect(sample.getByRole('listitem')).toHaveCount(3);
       await expect(sample.locator('video, iframe')).toHaveCount(0);
 
-      await page.goto(at('/zh/'));
+      await page.goto(at('/zh/read/'));
       await page.getByRole('link', { name: '短读：我就想搜一门课' }).click();
       await expect(heading).toBeInViewport();
 

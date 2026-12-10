@@ -17,7 +17,6 @@ function passagePosition(diagram: Locator) {
     const { top, bottom } = element.getBoundingClientRect();
     return {
       top, bottom, stickyBottom, explanationBottom: explanation!.getBoundingClientRect().bottom,
-      readingLine: stickyBottom + 0.43 * (window.innerHeight - stickyBottom),
     };
   });
 }
@@ -28,7 +27,7 @@ async function readDiagram(page: Page, diagram: Locator, heading: Locator, width
   // The 51-chapter edition places the diagram inside its own H3. On some font
   // stacks centring only the diagram leaves that heading below the reading edge.
   // Read into the subsection intentionally, while keeping the complete figure visible.
-  const centerFigure = (position.top + position.bottom) / 2 - position.readingLine;
+  const centerFigure = (position.top + position.explanationBottom) / 2 - (height + position.stickyBottom) / 2;
   const enterSubsection = headingTop - position.stickyBottom;
   await page.mouse.move(width * 0.6, height * 0.64);
   await page.mouse.wheel(0, Math.round(Math.max(centerFigure, enterSubsection)));
@@ -46,22 +45,23 @@ for (const [from, to] of [[1194, 375], [375, 1194]]) {
   test(`split view ${from}→${to} keeps the diagram in view and reading controls usable`, { tag: '@smoke' }, async ({ page }) => {
     await page.setViewportSize({ width: from, height });
     await page.goto(at('/zh/'));
-    await page.locator('.home-chapters').getByRole('link', {
+    await page.locator('.v4-home-secondary').getByRole('link', { name: '目录 · 51 篇' }).click();
+    await page.getByRole('link', {
       name: '页面出现之前，浏览器在忙什么？', exact: true,
     }).click();
     await expect(page.locator('.chapter-layout')).toHaveAttribute('data-enhanced', 'true');
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
 
-    const outline = page.locator('.reader-contents details');
-    const summary = outline.locator('summary');
+    const outline = page.locator('.reader-contents');
+    const summary = outline.locator('.reader-dock-action');
     const heading = page.getByRole('heading', { name: sectionTitle, exact: true });
     await summary.press('Enter');
-    await outline.getByRole('link', { name: sectionTitle, exact: true }).press('Enter');
+    await outline.locator('.reader-outline').getByRole('link', { name: sectionTitle, exact: true }).press('Enter');
     await expect(heading).toBeFocused();
-    await expect(outline).toHaveJSProperty('open', false);
+    await expect(outline.locator('.reader-outline')).toBeHidden();
     const sectionUrl = page.url();
 
-    const diagram = page.locator('.chapter-prose pre').filter({ hasText: '合成与呈现画面' });
+    const diagram = page.locator('article figure.chapter-figure').filter({ hasText: '图 2-1　浏览器结合文档和样式规则' });
     const diagramHeading = page.getByRole('heading', { level: 3, name: diagramHeadingTitle, exact: true });
     const diagramUrl = await diagramHeading.getByRole('link').evaluate(link => (link as HTMLAnchorElement).href);
     const diagramId = await diagramHeading.getAttribute('id');
@@ -80,10 +80,12 @@ for (const [from, to] of [[1194, 375], [375, 1194]]) {
     await expect(page).toHaveURL(sectionUrl);
     expect(await saved()).toBe(original);
 
+    const pill = page.locator('.reader-progress-pill');
+    if (await pill.isVisible()) await pill.press('Enter');
     await summary.press('Enter');
-    await expect(outline).toHaveJSProperty('open', true);
+    await expect(outline.locator('.reader-outline')).toBeVisible();
     await page.keyboard.press('Escape');
-    await expect(outline).toHaveJSProperty('open', false);
+    await expect(outline.locator('.reader-outline')).toBeHidden();
     await expect(summary).toBeFocused();
     const y = await page.evaluate(() => window.scrollY);
     await page.keyboard.press('PageDown');
@@ -104,8 +106,8 @@ for (const [from, to] of [[1194, 375], [375, 1194]]) {
     await readDiagram(page, diagram, diagramHeading, to);
     await expectReadable(diagram, 'reader can return to the passage after keyboard scrolling');
     await expect.poll(async () => JSON.parse((await saved())!)?.headingId).toBe(diagramId);
-    await page.locator('.site-header .wordmark').click();
-    await page.getByRole('link', { name: '继续上次阅读', exact: true }).press('Enter');
+    await page.locator('.reader-header-title').click();
+    await page.getByRole('link', { name: '继续阅读', exact: true }).press('Enter');
     await expect(page).toHaveURL(diagramUrl);
     await expect(diagramHeading).toBeFocused();
     await expect(diagramHeading).toBeInViewport({ ratio: 1 });
@@ -119,9 +121,9 @@ test('an outline fragment stays below sticky tools across a breakpoint at differ
   // Exercise a different heading wrap and earlier prose height on all hosts.
   await page.addStyleTag({ content: 'html { font-size: 105%; }' });
   const title = '时间：先发生什么，用户要等到哪里？';
-  const outline = page.locator('.reader-contents details');
-  await outline.locator('summary').press('Enter');
-  await outline.getByRole('link', { name: title, exact: true }).press('Enter');
+  const outline = page.locator('.reader-contents');
+  await outline.locator('.reader-dock-action').press('Enter');
+  await outline.locator('.reader-outline').getByRole('link', { name: title, exact: true }).press('Enter');
   const heading = page.getByRole('heading', { name: title, exact: true });
   await expect(heading).toBeFocused();
   const url = page.url();

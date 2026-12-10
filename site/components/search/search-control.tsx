@@ -12,6 +12,7 @@ import { readSearchIndex, searchEntries, normalizeSearch, highlightSearch } from
 import { Button } from '../ui/button.tsx';
 import { searchMessages } from './messages.ts';
 import { searchSource } from './search-source.ts';
+import { keepReaderSearchOpen, startReaderSearchNavigation, takeReaderSearchAt } from './reader-search-navigation.ts';
 import '../../styles/reader-recovery.css';
 import '../../styles/reader-search.css';
 
@@ -23,7 +24,6 @@ export function SearchControl({ locale, dock = false }: { locale: Locale; dock?:
   const dialog = useRef<HTMLDialogElement>(null), input = useRef<HTMLInputElement>(null), results = useRef<HTMLOListElement>(null);
   const incomingSearch = useRef(false);
   const returnFocus = useRef<HTMLElement | null>(null), chapterNavigation = useRef<(() => void) | null>(null);
-  useEffect(() => () => chapterNavigation.current?.(), []);
   const [query, setQuery] = useState(''), [composing, setComposing] = useState(false);
   const [index, setIndex] = useState<SearchIndex | null>(null);
   const [status, setStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
@@ -38,11 +38,32 @@ export function SearchControl({ locale, dock = false }: { locale: Locale; dock?:
   const open = useCallback(() => {
     if (!dialog.current || dialog.current.open) return;
     const active = document.activeElement;
-    returnFocus.current = active instanceof HTMLElement && active !== document.body
-      ? active : dialog.current.previousElementSibling as HTMLElement | null;
+    const trigger = dialog.current.previousElementSibling as HTMLElement | null;
+    const dockElement = dialog.current.closest('.reader-dock');
+    const sheet = dockElement?.querySelector<HTMLDialogElement>('.reader-v4-sheet[open]');
+    const disclosure = dockElement?.querySelector<HTMLDetailsElement>('.reader-contents details[open]');
+    const appearance = dockElement?.querySelector<HTMLElement>('.appearance-panel:popover-open');
+    const inDismissedPanel = [sheet, disclosure, appearance].some(panel => panel?.contains(active));
+    const previousTrigger = sheet?.previousElementSibling ?? disclosure?.querySelector('summary') ?? appearance?.previousElementSibling;
+    sheet?.close();
+    if (disclosure) disclosure.open = false;
+    appearance?.hidePopover();
+    returnFocus.current = inDismissedPanel && previousTrigger instanceof HTMLElement
+      ? previousTrigger : active instanceof HTMLElement && active !== document.body ? active : trigger;
     dialog.current.showModal(); input.current?.focus({ preventScroll: true });
     if (status === 'idle') void loadIndex();
   }, [loadIndex, status]);
+  useEffect(() => {
+    if (!dock) return;
+    const frame = window.requestAnimationFrame(() => {
+      const query = takeReaderSearchAt(window.location.href);
+      if (query !== undefined) {
+        setQuery(query);
+        open();
+      }
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [dock, open]);
   useEffect(() => {
     if (incomingSearch.current || dock || locale !== 'zh' ||
         window.location.pathname !== withBasePath(browse, process.env.NEXT_PUBLIC_BASE_PATH)) return;
@@ -91,6 +112,7 @@ export function SearchControl({ locale, dock = false }: { locale: Locale; dock?:
     } else {
       // Focus belongs only to this exact navigation, not a later section URL or user action.
       const sourceURL = window.location.href, controller = new AbortController();
+      startReaderSearchNavigation(sourceURL, destination.href);
       let expiry = 0;
       const observer = new MutationObserver(() => {
         if (window.location.href !== sourceURL && window.location.href !== destination.href || focusChapter()) cleanup();
@@ -121,7 +143,11 @@ export function SearchControl({ locale, dock = false }: { locale: Locale; dock?:
       : trial ? `没有找到“${query.trim()}”`
       : locale === 'en' && status === 'ready' ? `No results for “${query.trim()}” in English` : m.empty;
   return <>
-    <Button visual="search" className={dock ? 'search-trigger reader-dock-action' : 'search-trigger'} aria-label={m.title} aria-haspopup="dialog" aria-controls={id} onClick={open}>
+    <Button visual="search" className={dock ? 'search-trigger reader-dock-action' : 'search-trigger'} aria-label={m.title} aria-haspopup="dialog" aria-controls={id}
+      onClick={() => {
+        keepReaderSearchOpen(window.location.href, query);
+        open();
+      }}>
       <span className="search-trigger-icon" aria-hidden="true" style={{ maskImage: `url("${withBasePath('/icons/reader/search.svg', process.env.NEXT_PUBLIC_BASE_PATH)}")` }} />
       <span className="search-trigger-label">{dock ? (locale === 'zh' ? '搜索' : 'Search') : m.title}</span>
       {!dock && <kbd aria-hidden="true">⌘ / Ctrl K</kbd>}

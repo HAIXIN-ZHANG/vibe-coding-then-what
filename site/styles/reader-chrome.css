@@ -375,9 +375,25 @@ body:has(.reader-header) > .site-header { display: none; }
 
 @media (scripting: none) {
   .reader-save-bookmark, .reader-dock-controls > :not(.reader-contents) { display: none; }
-  .reader-header.site-header { grid-template-columns: auto minmax(0, 1fr) auto; }
   .reader-dock .reading-tools { grid-template-columns: minmax(0, 1fr); }
   .reader-dock .reader-dock-action { flex-direction: row; gap: 8px; }
+  .reader-header:has(.reader-contents details[open]) { position: relative; }
+  .reader-header:has(.reader-contents details[open]) .reader-dock { position: static; }
+  .reader-dock .reading-disclosure[open] .reading-disclosure-body {
+    position: static;
+    width: 100%;
+  }
+}
+@media (scripting: none) and (width < 600px) {
+  .reader-header.site-header:has(.reader-contents details[open]) {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .reader-header:has(.reader-contents details[open]) .reader-dock {
+    order: 1;
+    width: 100%;
+    translate: none;
+  }
 }
 
 @media (width < 600px) and (prefers-reduced-motion: reduce) {

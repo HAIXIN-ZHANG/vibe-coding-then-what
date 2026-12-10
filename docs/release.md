@@ -94,7 +94,7 @@ Verified against the official GitHub release/tag API and commit-specific `action
 
 The uploader is composite and pins its nested upload-artifact to `bbbca2ddaa5d8feaa63e36b76fdaad77386f024f` (v7.0.0); deploy-pages runs Node24. Existing checkout/setup-node/diagnostic uploader pins remain those documented in the developer guide. This workflow follows [GitHub's separate Pages build/deploy requirements](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages); it does not invoke configure-pages or mutate settings. Official top-level pins do not freeze hosted runner images or the runtime patch. Dependency maintenance remains a separate disposition; this pipeline does not resolve or silently accept advisory findings.
 
-## 8 December 2026 · Volume I release candidate
+## 10 December 2026 · Volume I release candidate RC1
 
 The local candidate includes 49 revised Chinese chapters, the preface, the closing,
 eight part introductions and the book map. The existing Chinese addresses open
@@ -104,4 +104,4 @@ links to their original sections. English includes the preface and Chapters
 
 The 209-page A5 download remains the first edition. After the author reads and
 finalises the revised text, regenerate and independently check the revised A5.
-Publication date and author approval remain pending.
+RC1 is identified by its full Git commit and the verified root and Pages export manifests. The publication date and author approval remain pending.

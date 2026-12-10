@@ -15,27 +15,40 @@ async function reader(page: Page,width=1188,theme: 'light' | 'dark'='light'){
   await page.setViewportSize({width,height:900});await page.emulateMedia({colorScheme:theme});await page.goto(at(route));
   await expect(page.locator('.chapter-layout')).toHaveAttribute('data-enhanced','true');
 }
-async function clearance(page: Page,target: Locator,panel?: string | null){
-  await expect.poll(()=>target.evaluate((e,panelSelector)=>{
-    const tools=document.querySelector('.reading-tools'),header=document.querySelector('.site-header');
-    const sticky=window.getComputedStyle(header!).position==='sticky'?header!.getBoundingClientRect().bottom:0;
-    const panel=panelSelector?document.querySelector(panelSelector):null;
-    return e.getBoundingClientRect().top>=Math.max(tools!.getBoundingClientRect().bottom,sticky,panel?.getBoundingClientRect().bottom??0)-1;
-  },panel)).toBe(true);
+async function clearance(target: Locator, panelSelector?: string) {
+  await expect.poll(() => target.evaluate((element, selector) => {
+    const heading = element.getBoundingClientRect();
+    const header = document.querySelector('.reader-header')!.getBoundingClientRect();
+    const dock = document.querySelector('.reader-dock')!.getBoundingClientRect();
+    const panel = selector ? document.querySelector(selector)!.getBoundingClientRect() : null;
+    const clear = (box: DOMRect) => heading.top >= box.bottom - 1 || heading.bottom <= box.top + 1;
+    return heading.top >= header.bottom - 1 && heading.bottom <= window.innerHeight &&
+      clear(dock) && (!panel || clear(panel));
+  }, panelSelector)).toBe(true);
 }
 
 test('nearby tools preserve native disclosure focus and stay reachable across widths',async({page},testInfo)=>{
   for(const {width,theme} of [{width:1188,theme:'light'},{width:390,theme:'dark'},{width:320,theme:'light'}] as const){
-    await reader(page,width,theme);const status=page.locator('.chapter-context'),tools=page.locator('.reading-tools'),summary=page.locator('.reader-outline summary');
+    await reader(page,width,theme);const status=page.locator('.chapter-context'),tools=page.locator('.reading-tools'),summary=page.locator('.reader-contents .reader-dock-action');
     await expect(status).toHaveText('中文 · 完整版');expect(await status.evaluate(e=>e.closest('.reading-tools'))).toBeNull();
-    await expect(summary).toHaveText('本章目录');expect((await summary.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await expect(summary).toHaveAccessibleName('目录');expect((await summary.boundingBox())!.height).toBeGreaterThanOrEqual(44);
     const position=await page.evaluate(()=>window.scrollY),top=await page.locator('article').evaluate(e=>e.getBoundingClientRect().top);
-    await summary.focus();await summary.press('Enter');await expect(page.locator('.reader-outline details')).toHaveAttribute('open','');
-    await expectVisibleKeyboardFocus(summary);
+    await summary.focus();
+    await summary.press('Enter');
+    await expect(page.locator('.reader-outline nav')).toBeVisible();
+    if (width < 600) {
+      const sheet = page.getByRole('dialog', { name: '目录', exact: true });
+      await expectVisibleKeyboardFocus(sheet.getByRole('button', { name: '完成' }));
+    } else {
+      await expect(page.locator('.reader-contents details')).toHaveAttribute('open', '');
+      await expectVisibleKeyboardFocus(summary);
+    }
     expect(await page.locator('article').evaluate(e=>e.getBoundingClientRect().top)).toBe(top);
     expect(await page.evaluate(()=>window.scrollY)).toBe(position);
     await page.screenshot({path:testInfo.outputPath(`toolbar-${width}-${theme}-open.png`)});
-    await summary.press('Escape');await expect(summary).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.reader-outline nav')).toBeHidden();
+    await expectVisibleKeyboardFocus(summary);
     await page.evaluate(()=>window.scrollTo(0,600));
     expect(await status.evaluate(e=>e.getBoundingClientRect().bottom)).toBeLessThan(0);
     await expect(tools).toBeInViewport();
@@ -43,12 +56,12 @@ test('nearby tools preserve native disclosure focus and stay reachable across wi
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
   }
   await reader(page, 1261);
-  const outline = page.locator('.reader-outline details');
-  const summary = outline.locator('summary');
+  const outline = page.locator('.reader-wide-contents');
+  const summary = page.locator('[data-wide-contents-trigger]');
   await expect(summary).toBeInViewport();
   await summary.press('Enter');
-  await expect(outline.getByRole('navigation')).toBeVisible();
-  await summary.press('Escape');
+  await expect(outline.locator('.reader-current-chapter-outline nav')).toBeVisible();
+  await page.keyboard.press('Escape');
   await expectVisibleKeyboardFocus(summary);
 });
 
@@ -94,15 +107,16 @@ for(const javaScriptEnabled of [true,false])test(`direct fragments and open nati
   try{
     for(const width of [1188,390,320]){
       await page.setViewportSize({width,height:900});await page.goto(at(route));
+      if (javaScriptEnabled) await expect(page.locator('.chapter-layout')).toHaveAttribute('data-enhanced', 'true');
       const href=await page.locator('.reader-outline a').nth(1).getAttribute('href'),id=decodeURIComponent(href!.slice(1));
-      await page.goto(`${at(route)}${href}`);const target=page.locator(`[id="${id}"]`);await expect(target).toBeFocused();await clearance(page,target);
+      await page.goto(`${at(route)}${href}`);const target=page.locator(`[id="${id}"]`);await expect(target).toBeFocused();await clearance(target);
       await page.evaluate(()=>{document.documentElement.style.fontSize='200%';});
-      const summary=page.locator('.reader-outline summary');await summary.focus();await summary.press('Enter');
-      const panel=page.locator('.reader-outline .reading-disclosure-body');await expect(panel).toBeVisible();
+      const summary=page.locator('.reader-contents .reader-dock-action');await summary.focus();await summary.press('Enter');
+      const panel=page.locator(javaScriptEnabled && width < 600 ? 'dialog[data-sheet=contents]' : '.reader-contents .reading-disclosure-body');await expect(panel).toBeVisible();
       const next=page.locator('.reader-outline a').nth(2),nextId=decodeURIComponent((await next.getAttribute('href'))!.slice(1));
       await next.click();const destination=page.locator(`[id="${nextId}"]`);await expect(destination).toBeFocused();
       if(javaScriptEnabled)await expect(panel).toBeHidden();else await expect(panel).toBeVisible();
-      await clearance(page,destination,javaScriptEnabled?null:'.reader-outline .reading-disclosure-body');
+      await clearance(destination, javaScriptEnabled ? undefined : '.reader-contents .reading-disclosure-body');
       expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
       await page.screenshot({path:testInfo.outputPath(`toolbar-fragment-${width}-js-${javaScriptEnabled}.png`)});
     }

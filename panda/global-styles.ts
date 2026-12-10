@@ -516,7 +516,7 @@ export const globalCss = defineGlobalStyles({
   },
   '.footer-identity': { display: 'grid', gap: 'calc(token(spacing.1) / 2)', minWidth: 0, maxWidth: '100%', '& > p:first-child': { textStyle: 'ui', lineHeight: '22px', color: 'token(colors.fg.default)' } },
   '.site-footer p': { margin: 0, overflowWrap: 'anywhere' },
-  '.site-footer > a': { maxWidth: '100%', overflowWrap: 'anywhere' },
+  '.site-footer > a': { display: 'inline-flex', alignItems: 'center', minHeight: '44px', maxWidth: '100%', overflowWrap: 'anywhere' },
   '.skip-link': {
     position: 'fixed', top: 'token(spacing.control.paddingBlock)', left: 'token(spacing.control.paddingInline)',
     paddingBlock: 'token(spacing.control.gap)', paddingInline: 'token(spacing.control.paddingInline)',

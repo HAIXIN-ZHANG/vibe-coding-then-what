@@ -44,6 +44,6 @@ export async function HomePage() {
         </ul>
       </nav>
     </div>
-    <ReaderFooter locale="en" roomyCredits />
+    <ReaderFooter locale="en" roomyCredits showFeedback />
   </div>;
 }

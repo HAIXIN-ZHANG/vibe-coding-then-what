@@ -3,7 +3,9 @@ import test from 'node:test';
 import { mkdtemp, writeFile, readFile, symlink, link, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { chapterManifest } from '../site/content/manifest.ts';
+import { chapterManifest, chapterPath } from '../site/content/manifest.ts';
+import { localEntries } from '../site/content/local-edition.ts';
+import { localEnglishPairs } from '../site/content/local-english-pairs.ts';
 import { createReleaseMetadata, verifyReleaseMetadata, writeReleaseMetadata, inspectReleaseOutput, pagesBasePath } from '../scripts/release-metadata.ts';
 
 const commit = 'd390f53420f88deda0627328d140be058a91feac';
@@ -11,7 +13,22 @@ const commit = 'd390f53420f88deda0627328d140be058a91feac';
 test('release metadata exposes only exact public identities, canonical routes and reviewed hashes', () => {
   const metadata = createReleaseMetadata(commit, pagesBasePath);
   assert.deepEqual(Object.keys(metadata), ['version', 'commit', 'basePath', 'english', 'chapters']);
-  assert.deepEqual(metadata.chapters.map(item => item.sha256), chapterManifest.map(item => item.sha256));
+  assert.equal(metadata.chapters.length, 51);
+  assert.deepEqual(metadata.chapters, localEntries.map(chapter => ({
+    id: chapter.id, locale: 'zh', route: chapterPath(chapter), sha256: chapter.sha256,
+  })));
+  assert.notEqual(metadata.chapters[0].sha256, chapterManifest[0].sha256);
+  assert.equal(localEnglishPairs.length, 22);
+  assert.deepEqual(metadata.english, [
+    ...localEnglishPairs.map(pair => ({
+      id: pair.id, locale: 'en', kind: 'body', route: `/read/${pair.slug}/`,
+      chineseSha256: pair.chineseSha256, sha256: pair.sha256,
+    })),
+    {
+      id: 'P810', locale: 'en', kind: 'overview', route: '/read/after-ai-finishes/',
+      chineseSha256: localEntries.find(entry => entry.id === 'P810')!.sha256,
+    },
+  ]);
   for (const item of metadata.chapters) assert.deepEqual(Object.keys(item), ['id', 'locale', 'route', 'sha256']);
   verifyReleaseMetadata(JSON.parse(JSON.stringify(metadata)), commit);
   const changes: ((value: Omit<typeof metadata, 'basePath'> & { basePath: string; source?: string }) => void)[] = [
@@ -22,6 +39,8 @@ test('release metadata exposes only exact public identities, canonical routes an
     value => { value.chapters[0].route = '/read/invented/'; },
     value => { value.chapters.pop(); },
     value => { value.english[0].kind = 'overview'; },
+    value => { value.english[0].chineseSha256 = chapterManifest[0].sha256; },
+    value => { value.english.reverse(); },
     value => { value.source = '/private/path'; },
   ];
   for (const change of changes) {
