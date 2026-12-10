@@ -1750,10 +1750,14 @@ test('the paper prototype opens its authored states and returns, and the approve
   await page.keyboard.press('Escape'); await expect(illustration).toBeFocused();
 
   await page.goto(at('/zh/read/'));
-  const link = page.locator('main').getByRole('link', { name: '下载初版 A5 PDF（209 页，与网页修订版不同）', exact: true });
-  await expect(link).toHaveAttribute('href', at('/downloads/volume-one-zh-a5.pdf'));
+  const links = page.locator('main').getByRole('link', { name: '下载初版 A5 PDF（209 页，与网页修订版不同）', exact: true });
+  await expect(links).toHaveCount(2);
+  for (const link of await links.all()) {
+    await expect(link).toHaveAttribute('href', at('/downloads/volume-one-zh-a5.pdf'));
+    await expect(link).toHaveAttribute('download', '');
+  }
   const download = page.waitForEvent('download');
-  await link.click();
+  await links.first().click();
   const pdf = await download;
   expect(pdf.suggestedFilename()).toBe('volume-one-zh-a5.pdf');
   expect(await pdf.failure()).toBeNull();
