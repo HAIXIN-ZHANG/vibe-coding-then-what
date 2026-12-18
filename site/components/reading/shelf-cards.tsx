@@ -38,6 +38,10 @@ export function BookEntry({ item, locale, quote }: Props & { quote: string }) {
   const zh = locale === 'zh';
   const title = bookCatalog[item.id].editions[locale].title;
   const start = item.chapters[0].href;
+  // Keep the opening and contents links identifiable if progress arrives after keyboard focus.
+  const opening = <a key="opening" className={saved ? undefined : 'entry-primary'} href={local(start)}>
+    {saved ? zh ? '从头读' : 'Start again' : action}
+  </a>;
   return <header className="entry-hero" data-resume={!!saved}>
     <div className="entry-cover"><ReaderBookCover book={item.id} locale={locale} eager alt={title} /></div>
     <div className="entry-intro">
@@ -53,11 +57,11 @@ export function BookEntry({ item, locale, quote }: Props & { quote: string }) {
         <RecoveredSectionLink locale={locale} result={saved} />
       </div> : <blockquote>{quote}</blockquote>}
       <div className="entry-buttons">
-        <a className="entry-primary" href={local(saved?.href ?? start)} aria-describedby={saved ? 'last-read' : undefined}>
-          {saved && !fallback && !zh ? 'Continue reading' : action}
-        </a>
-        <Link prefetch={false} href={readingRoot(item.id, locale)}>{zh ? '目录' : 'Contents'}</Link>
-        {saved && <a href={local(start)}>{zh ? '从头读' : 'Start again'}</a>}
+        {saved ? <a key="resume" className="entry-primary" href={local(saved.href)} aria-describedby="last-read">
+          {!fallback && !zh ? 'Continue reading' : action}
+        </a> : opening}
+        <Link key="contents" prefetch={false} href={readingRoot(item.id, locale)}>{zh ? '目录' : 'Contents'}</Link>
+        {saved && opening}
       </div>
       <small>{shelfScope(item.id, locale, true)}</small>
     </div>
@@ -68,14 +72,15 @@ export function EditionActions({ item, locale, inline = false }: Props & { inlin
   const { saved, last, fallback, action } = usePlace({ item, locale });
   const start = item.chapters[0].href;
   const title = bookCatalog[item.id].editions[locale].title;
-  const restart = locale === 'zh' ? '从头读' : 'Start again';
+  const startLabel = saved ? locale === 'zh' ? '从头读' : 'Start again' : action;
   return <>
     {(!inline || saved) && <small>{saved ? last : shelfScope(item.id, locale, true)}</small>}
     {saved?.nearby && <small>{locale === 'zh' ? '回到上次读到的附近' : 'Resume near where you left off'}</small>}
     {fallback && <small>{fallback}</small>}
     <div className="entry-actions">
-      <a href={local(saved?.href ?? start)} aria-label={action + ' · ' + title}>{action}</a>
-      {saved && <a href={local(start)} aria-label={restart + ' · ' + title}>{restart}</a>}
+      {/* Keep a focused start link pointing to the opening when saved progress arrives. */}
+      {saved && <a href={local(saved.href)} aria-label={action + ' · ' + title}>{action}</a>}
+      <a href={local(start)} aria-label={startLabel + ' · ' + title}>{startLabel}</a>
     </div>
     <RecoveredSectionLink locale={locale} result={saved} />
   </>;

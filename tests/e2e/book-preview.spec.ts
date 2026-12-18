@@ -1,5 +1,5 @@
 import { tabKey } from './support/keyboard-input.ts';
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Locator, type Page } from '@playwright/test';
 import { readingRoot } from '../../site/config/books.ts';
 import { withBasePath } from '../../site/config/deployment.ts';
 import { bookmarkStorageKey } from '../../site/config/reader-scope.ts';
@@ -200,6 +200,23 @@ for (const js of [true, false]) {
     });
 }
 
+async function focusBeforeRestore(page: Page, url: string, opening: string, first: Locator) {
+  const gate = Promise.withResolvers<void>();
+  await page.route(/\/_next\/static\/.*\.js(?:\?|$)/, async route => {
+    await gate.promise;
+    await route.continue();
+  });
+  try {
+    await page.goto(url, { waitUntil: 'commit' });
+    await expect(first).toHaveAttribute('href', opening);
+    await first.focus();
+    await expect(first).toBeFocused();
+  } finally {
+    gate.resolve();
+    await page.unrouteAll({ behavior: 'wait' });
+  }
+}
+
 if (editions.length) {
   const guideEnabled = editions.some(book => book.bookId === 'guide');
   for (const locale of ['zh', 'en'] as const) {
@@ -239,7 +256,8 @@ if (editions.length) {
         const actions = card.locator('.entry-actions a');
         await expect(actions).toHaveCount(2);
         await expect(actions.first()).toHaveAccessibleName((locale === 'zh' ? '继续阅读 · ' : 'Continue · ') + title);
-        await expect(actions.last()).toHaveAccessibleName((locale === 'zh' ? '从头读 · ' : 'Start again · ') + title);
+        const restartName = (locale === 'zh' ? '从头读 · ' : 'Start again · ') + title;
+        await expect(actions.last()).toHaveAccessibleName(restartName);
         expect((await actions.first().getAttribute('href'))?.split('#')[0]).toBe(root + target.slug + '/');
         await expect(actions.last()).toHaveAttribute('href', root + 'opening/');
         await card.locator('h2 a').press('Enter');
@@ -247,8 +265,20 @@ if (editions.length) {
         if (bookId === 'life') await expect(page.locator('.entry-last')).toContainText(locale === 'zh' ? '回到上次读到的附近' : 'Resume near where you left off');
         await page.locator('.entry-primary').press('Enter');
         await expect(page.locator('article')).toHaveAttribute('data-chapter-id', target.slug);
-        await page.goto(shelf);
-        await actions.last().press('Enter');
+        // Restoring progress must not redirect a reader who focused Start reading before hydration.
+        await focusBeforeRestore(page, home, root + 'opening/', page.locator('.entry-primary'));
+        const opening = page.locator('.entry-buttons a').last();
+        await expect(page.locator('.entry-buttons a')).toHaveCount(3);
+        await expect(opening).toHaveAttribute('href', root + 'opening/');
+        await expect(opening).toBeFocused();
+
+        await focusBeforeRestore(page, shelf, root + 'opening/', actions.first());
+        await expect(actions).toHaveCount(2);
+        const restart = card.getByRole('link', { name: restartName, exact: true });
+        await expect(restart).toHaveAttribute('href', root + 'opening/');
+        await expect(restart).toBeFocused();
+        await page.keyboard.press('Enter');
+        await expect(page).toHaveURL(new URL(root + 'opening/', page.url()).href);
         await expect(page.locator('article')).toHaveAttribute('data-chapter-id', 'opening');
         await page.goto(shelf);
       }
