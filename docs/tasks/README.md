@@ -52,3 +52,5 @@ Ideas that do not belong to the current phase are listed here, not designed or b
 | Idea | Phase | Raised |
 | --- | --- | --- |
 | Link-preview (Open Graph) images | 3 | Designer, 28 Nov |
+| A table that maps classic interview questions to the chapters that answer them. Each case stays a story, not a question bank | Author to decide | Author, 30 Nov |
+| Compare the [November cover study](../design/v4/cover-ideas.md) with the released covers only if the author reopens the design | Historical reference | Author, 30 Nov |
