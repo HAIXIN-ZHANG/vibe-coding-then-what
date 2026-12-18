@@ -42,6 +42,38 @@ Release requires all P0 journeys. P1 journeys should work at release. Disclose a
 | R15 | Make Report a problem easy to find in every chapter. Preview feedback locally with chapter and section. Only include selected text with explicit consent. Open a GitHub draft only when the reader chooses to. Only the reader submits it. | P0 |
 | R16 | Promotional cards retired 11 December 2026. Keep direct links. | Out of scope |
 
+## Two-chapter trial
+
+The bilingual excerpt is live under the project path at `/beta/`. Mark every page `noindex, nofollow`. These hints do not restrict access. Its four pages pair chapters 1 and 2 in Chinese and English. Readers can switch language within the same chapter, turn between the two chapters and open each of six figures in either language. The 18 deployed files are those four pages, twelve SVGs, one stylesheet and one script. Review the generator and export verifier separately as repository source. Neither ships in the excerpt. Keep private paths out of the public branch. Exclude other chapters, the PDF, full-book navigation, indexes, working files and private source metadata.
+
+Use one theme button with its current swatch and name. The six radio options pair a bordered V4 paper swatch with a name and mark the selection with a check. Show System as a split light/dark circle. Arrow keys change selection. Escape or an outside click closes the menu. Escape returns focus to the button. Apply the [accessibility checks](#accessibility).
+
+Explicit theme choices take precedence over the system setting. The selector and the rendered colours must agree after Back and Forward. Closing an enlarged figure restores focus and keeps its trigger visible after a resize. With scripting disabled, chapter links and original SVGs remain usable.
+
+Each chapter must stand alone when opened from a shared link. Identify the excerpt and author in each language. At the end of chapter 2, mark the end of the excerpt, show only the version label (试读版 1 or Preview 1), and ask where readers got stuck and what they would check first next time. Invite replies through the person who shared it. No on-site feedback collection. Keep the actual sharing date in the release record with the full reviewed head. Do not regenerate pages to add a date.
+
+Follow the [two-chapter release checks](../tasks/T-010-v4-reader.md#two-chapter-release). The excerpt neither authorises publication nor establishes full-reader acceptance. The checks below apply to the full revised edition.
+
+## Accessibility
+
+The whole site targets [WCAG 2.2 Level AA](https://www.w3.org/TR/WCAG22/). These product checks guide review. Conformance remains unverified.
+
+- Set page and passage languages. Provide a skip link, landmarks, ordered headings, descriptive figure alternatives and table header associations. Make scrollable code keyboard accessible.
+- Use `rem` for text. Respect user font settings. Check 200% zoom without page-wide horizontal scrolling and test reflow separately at 320 CSS px. Keep horizontal scrolling inside content that needs it, such as a wide table.
+- Require a hit area of at least **44 × 44 CSS px** per control, including each trial theme row. [AA criterion 2.5.8](https://www.w3.org/TR/WCAG22/#target-size-minimum) specifies 24 × 24 CSS px with exceptions including spacing and inline links. Support touch and keyboard without hover.
+- Give `:focus-visible` a 2 px accent outline with a 2 px offset. Check visibility and contrast in all six trial themes. Keep focus clear of fixed bars. Underline links, name colours and express status in words. Announce changes such as a saved bookmark to screen readers.
+- Move focus into modal dialogs and sheets, contain it there, close with Escape and return focus to the opener. Annotate focus order and accessible names on each V4 frame. Give all 13 V4 effects a reduced-motion alternative.
+- Walk all four reading paths by keyboard. Read chapter 1 on iOS with VoiceOver and on Android with TalkBack. Record device, language, zoom and failures. Local axe checks supplement device testing. CI changes require separate approval.
+
+## PDF layout
+
+The revised Chinese A5 edition has 293 pages. Preserve the original 209-page edition. Recheck pagination, contents and indexing for any later edition.
+
+- Keep large chapter numbers, book title on left running heads, chapter title on right, blue folios and sans-serif captions with blue numbers. Use the [web numbering convention](../design/v4/figure-format.md#numbers) in print too, including the hyphen in 图 1-2.
+- Keep each figure and caption together. If they do not fit, move both to the top of the next page and let prose fill the gap.
+- Split long code only with at least two lines on each side of the break. Mark the continuation （续）. Repeat table headers across pages. Supply one grayscale proof to check that blue rules remain legible.
+- Check quotation spacing against the current text. The earlier C-r2 proof used different pagination.
+
 ## Verification
 
 - Check both languages, 3 accents × 4 tones × 2 modes, enlarged text, reduced motion, denied storage and image failure. Include desktop Safari and Chrome plus real iPhone and iPad Safari.

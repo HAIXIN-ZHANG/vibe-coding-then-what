@@ -6,9 +6,9 @@ Updated 18 December 2026 (Australia/Perth). This page sets the order of work and
 
 [**Now That AI Is Here**](decisions/pdr-007-titles-and-positioning.md#series-identity) brings together three questions. What did AI build? How do we work with it? Where does the time go?
 
-- Volume I covers the system behind AI-built software.
-- The guide covers working with AI to make things.
-- Volume II covers everyday life with AI.
+- Volume I is technical. Its core readers are programmers working with AI across frontend, backend, full-stack, cloud and operations, data, security and AI engineering. PMs and designers can follow the product decisions. Assume practical experience in one area and explain the unfamiliar layers. A story earns its space by revealing a mechanism, a failure or a trade-off.
+- Volume II is a conversation about life, careers and the things people enjoy. A scene may end without a lesson.
+- The production guide compares vibe coding, a hybrid of vibe and agentic coding, and agentic coding through this project. Distinguish reconstructed comparisons from actual decisions, mistakes and repairs.
 
 All three keep the same light, story-like voice. The project is the author's personal writing project, maintained over the long term ([PDR-005](decisions/pdr-005-project-purpose.md), [PDR-007](decisions/pdr-007-titles-and-positioning.md)).
 
@@ -34,6 +34,8 @@ All three keep the same light, story-like voice. The project is the author's per
 **Exception approved on 15 December 2026.** The author asked to start six reader improvements before Phase 1 closes. These are the update log, passage links and sharing, Volume I glossary cards and reading routes, cross-book search with ⌘K, the interactive figure pilot and the remaining accepted motion effects. Rules 2–5 still apply. Changes to V4 typography, colours or layout require an approved decision record. The [frozen items](#frozen-and-what-would-thaw-it) keep their existing conditions.
 
 ## Now
+
+The [two-chapter excerpt](product/volume-one-public-edition.md#two-chapter-trial) shipped in [#78](https://github.com/HAIXIN-ZHANG/now-that-ai-is-here/pull/78). Keep its feedback separate from full-reader evidence.
 
 **Phase 1 is the current phase.** The three books share the V4 reader. [Release #89](https://github.com/HAIXIN-ZHANG/now-that-ai-is-here/pull/89) brought the bilingual Volume II beta and the Chinese guide online on 15 December. The [reader roadmap](reader-roadmap.md) lists the editions and both Volume I PDFs, A5-R6 and the 209-page first edition. The author is reading the books again and will send corrections in batches.
 
@@ -71,7 +73,7 @@ General feedback on the three works goes to T-022. Only the agreed Volume I rete
 
 ### Phase 1 milestones
 
-The author asked for these on 1 December, and changed how they are checked on 2 December. **Stages say what the direction group checks. Work does not stop at each stage.** It follows the [working rhythm](../AGENTS.md#working-rhythm): the Tech Lead reviews each step and the work continues. At the end of each segment, the direction group checks every stage the segment completed. A stage marked **Stop** waits for that check, and for any author step shown, before the work that depends on it starts. No reply is not a pass. A pass does not approve a push, pull request, merge or publication. If the same blocking problem returns after two fixes, find the cause before continuing. If the direction group is out of allowance, safety checks and checks that other work is waiting for come first.
+The official Figma connection superseded the M1 bridge. Keep the M2 design checks. For historical context, see the [previous sequence](https://github.com/HAIXIN-ZHANG/now-that-ai-is-here/blob/f72d9a7ff0497ef2899c73c36f49c14ff857b55a/docs/roadmap.md#phase-1-milestones). Use the [current priorities](#now) for new work.
 
 **M1 · Retired Bridge route (historical only)**
 
@@ -144,7 +146,7 @@ Choose later work by what readers need. Examples include English adaptations of 
 | Item | Thaw condition |
 | --- | --- |
 | Web print-edition viewer (facing pages, page turns) | Readers repeatedly ask to read the typeset layout on the web; the PDF link remains |
-| Store app | Returning readers repeatedly ask for something the web and PDF cannot do |
+| Mobile reader app and related products | Revisit only after repeated reader requests establish a need the web and PDF cannot meet. Keep fixed bars clear of device safe areas, honour the [touch target](product/volume-one-public-edition.md#accessibility), avoid hover dependencies and keep local storage behind one replaceable interface. |
 | Listening chapter (script exists) | A voice cleared for distribution and an end-to-end listening review |
 | Explanatory video and three-card short reads | Posts or readers show a passage that needs motion |
 | Topic filters | Enough reviewed chapters and readers asking to browse by question |

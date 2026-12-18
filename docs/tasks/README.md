@@ -1,17 +1,14 @@
 # Tasks
 
-This page is the queue: the only place where task status lives. Each task has one file, `T-xxx-<slug>.md`, made from the [template](TEMPLATE.md), with four sections: **Brief**, by the PM, with the Tech Lead's approach; **Approvals**, recorded by the session the author told; **Handoff**, by the executor, with the Tech Lead's stage report; and **Review**, with the first review and the Final Reviewer's verdict. The rules are in [collaboration](../collaboration.md), and who holds which roles is in the [team file](../team.md).
+The [roadmap](../roadmap.md#now) sets the order. This queue assigns work. Each named deliverable has at most one writer at a time. Record the owner, branch and scope before editing. The Tech Lead coordinates one engineering task at a time alongside writing and design.
 
-**Status values:**
+## Progress
 
-- `Ready`;
-- `In progress · <role> · <branch>`, which is the claim;
-- `In review`, meaning ready for acceptance;
-- `Fix and recheck`;
-- `Done`, with the PR number, or `Done, acceptance pending` for routine work;
-- `Paused` or `Blocked`, each with its reason.
+Use four separate facts per **revision and scope**. Mark only the facts supported by the [task record](TEMPLATE.md). A blank means no claim. Use Depends on for prerequisites and Status for holds, retirement and evidence. Older labels are historical.
 
-**The [Phase 1 milestones](../roadmap.md#phase-1-milestones) list the review stages and their checkpoints**.
+| In production | First reviewed | Accepted | Released |
+| --- | --- | --- | --- |
+| Active owner and branch | Tech Lead checked this revision | Final Reviewer passed this revision | Verified public release ID |
 
 ## Queue · updated 15 December 2026
 
@@ -19,7 +16,7 @@ The Tech Lead coordinates one engineering task at a time alongside writing. Volu
 
 | ID | Task | Executes | Depends on | Status |
 | --- | --- | --- | --- | --- |
-| T-017 | **TypeScript maintenance sources.** Migrate remaining maintained scripts and tests, preserving existing behavior and entry points. | Developer | Author's explicit priority, 2 December | Done · TypeScript migration merged in #76. |
+| T-017 | [TypeScript maintenance sources](T-017-typescript-source.md) | Developer | Author's explicit priority, 2 December | Done · TypeScript migration merged in #76. |
 | T-014 | [Legacy Figma bridge](T-014-figma-bridge.md) | — | — | Retired by the author. Use the official Figma connection. |
 | T-001 | **Integrate the 27–28 November work.** Open a PR for branch `claude/pdr-005-project-purpose`, together with T-004 so that new and old rules are never mixed on main. It contains: PDR-005–009; the new roadmap (T-003), PRD, vision, project index and Chinese stage summary, with the archived originals; team, role cards, personas and task template; the Volume I revision plan and candidates; the guide material; the Writer standard samples and scene-led input brought in from their branches; and the widened content licence. Merge the 27 November delivery-branch roadmap note into the archive history if needed. Prose is not yet admitted to the site. | Developer | Author authorises the PR | Merged to main by PR at the author's instruction on 28 November, ahead of T-004; `AGENTS.md` carries a transition notice until T-004 lands |
 | T-002 | **Settle the old branches and worktrees.** Save unfinished work on local branches that are never pushed, then give the author one list. Nothing is removed without the author's approval. | Developer | Preserve all existing work | Await explicit approval of any removal list. [brief](T-002-settle-old-work.md) |

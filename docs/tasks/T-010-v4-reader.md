@@ -1,12 +1,18 @@
 # T-010 · V4 reader
 
+## Two-chapter release
+
+[PR #78](https://github.com/HAIXIN-ZHANG/now-that-ai-is-here/pull/78) shipped the [bilingual trial](../product/volume-one-public-edition.md#two-chapter-trial) at `c24653d`. The [export verifier](../../scripts/verify-export.ts) checks the four pages and exact 18 files. Review generated files together with any changed digests. After a change open Chapter 1 on a phone, enlarge and close figure 1-1, change appearance, visit Chapter 2 and return. Record the language and device. Full reader acceptance is separate.
+
 ## Brief
 
-*Delivery Lead and Designer, 28 November 2026. Base: main after T-006. The author accepted the design on 28 November 2026 ([PDR-010](../decisions/pdr-010-v4-acceptance-and-edition.md)), with the edition label, browser support and English note decided at the same time.*
+The original implementation plan below records the sequence used for V4. See the [current queue](README.md) for release and device review status. The trial did not waive full-reader checks.
+
+*Delivery Lead and Designer, 28 November 2026. Base: main after T-006. The author accepted the reference design on 28 November 2026 ([PDR-010](../decisions/pdr-010-v4-acceptance-and-edition.md)), with the edition label, browser support and English note decided at the same time.*
 
 - **Goal.** Phase 1's reader interface is live and then frozen (roadmap rule 4). A reader on a phone or a desktop gets a book-like page and a quiet interface: one serif column, a chapter opener, a next-chapter card, a bottom sheet for contents and text settings, one style for figures, code and tables, part openers, honest status labels, and a GitHub route for reporting a problem.
 - **Executor.** Developer.
-- **First source: Figma** ([PDR-011](../decisions/pdr-011-figma-first.md)). Do not start until the author has accepted the full V4 drawing in Figma. Each slice names the snapshot it is built from.
+- **First source: Figma** ([PDR-011](../decisions/pdr-011-figma-first.md)). Each slice names its design snapshot. A local trial does not confer final design acceptance.
 - **Backup.** [`docs/design/v4/reader-v4-design.html`](../design/v4/reader-v4-design.html). Use it for what Figma does not show. Open it in a browser. It has 39 frames with English reviewer captions, the layout and motion tables, and an acceptance table that matches the slices below. Values come from the Editorial Reader design system (author-private artifact), which since 28 November also documents the seven V4 components and the V4 sizes ([status](../design/v4-status.md#design-system-follow-up)). Its tokens are copied into the design file. If the sources disagree, the slice's Figma snapshot comes first, then the design file, then this brief. Report the conflict before building it. The PRD, accessibility rules and browser support still apply.
 - **Inputs.**
   - [PRD](../product/volume-one-public-edition.md): R01–R16.
@@ -16,7 +22,7 @@
 
 ### Slices
 
-Eight slices, one pull request each, in this order. Each slice must be accepted before the next one starts, unless the Tech Lead plans two that do not overlap and the Designer agrees. Every slice is a [checkpoint](../collaboration.md#checkpoints). Slices 1, 5 and 6 also stop after their first working screen ([stage 5.2](../roadmap.md#phase-1-milestones)).
+Eight slices, one pull request each, in this order. Each slice must be accepted before the next one starts, unless the Tech Lead plans two that do not overlap and the Designer agrees. Every slice is a [checkpoint](../collaboration.md#checkpoints). Slices 1, 5 and 6 also stop after their first working screen ([milestone 5.2](../roadmap.md#phase-1-milestones)).
 
 | # | Slice | Design frames | PRD | Main files, as far as can be seen today |
 | --- | --- | --- | --- | --- |
@@ -31,7 +37,7 @@ Eight slices, one pull request each, in this order. Each slice must be accepted 
 
 ### Motion · added 30 November 2026
 
-Build the 12 effects on the [motion page](../design/v4/motion.md), each in the slice listed there. Where it changes an earlier rule, the motion page wins. That includes the header and dock in slice 2, the phone sheet in slice 5 and the cover in slice 6. In every slice, the screens at rest must still match their accepted Figma frames.
+The [motion page](../design/v4/motion.md) covers the first 12 effects. Effect 13 adds a chapter-end Continue dock to V4 only. Consult the current design record before changing it. Follow the [PRD](../product/volume-one-public-edition.md#accessibility) for keyboard access and reduced motion. For effects 1–12, follow the motion page where it supersedes an earlier rule. That includes the header and dock in slice 2, the phone sheet in slice 5 and the cover in slice 6. In every slice, the screens at rest must still match their accepted Figma frames.
 
 **Before slice 3 starts, the Tech Lead checks effects 2, 7 and 9** as the motion page says. If 2 or 9 fails, use a normal page load and tell the Designer.
 
@@ -93,6 +99,8 @@ The earlier reader was strong on behaviour, edge cases, accessibility and tests.
 - English editions stay as they are apart from interface strings. Interface copy follows the URL edition.
 
 ### Acceptance, per slice
+
+These gates apply to each full slice before integration. The [local trial](#approvals) does not satisfy or waive them.
 
 - `npm run check`, `npm run build:pages` and `npm run verify:export` pass. Paste the last lines of each.
 - The existing E2E suites still pass, updated only where the design changed the behaviour. Name each changed assertion and the reason.

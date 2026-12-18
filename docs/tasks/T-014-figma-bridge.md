@@ -1,4 +1,6 @@
-# T-014 · Figma bridge plugin: start once, draw from descriptions
+# T-014 · Retired Figma Bridge
+
+**Retired by the author.** The [current drawing route](../design/v4/figma-plan.md#current-route) supersedes the instructions below. Keep the Bridge stopped. Retirement grants no recovery, deletion, unlocking or design acceptance.
 
 ## Brief
 
