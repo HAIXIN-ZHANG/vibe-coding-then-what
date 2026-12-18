@@ -36,8 +36,9 @@ async function figureAtReadingPosition(page: Page) {
 async function observeFlight(modal: Locator, phase: 'opening' | 'closing') {
   // Observe the first actual transform before the click. A Playwright round trip
   // after opening may already be several spring frames late on a busy machine.
-  return modal.evaluateHandle((element, expected) => ({
-    done: new Promise<number[]>(resolve => {
+  return modal.evaluateHandle((element, expected) => {
+    let observed: string | null = null;
+    const done = new Promise<number[]>(resolve => {
       const flight = element.querySelector('.chapter-figure-flight')!;
       const positions: number[] = [];
       function sample() {
@@ -47,12 +48,14 @@ async function observeFlight(modal: Locator, phase: 'opening' | 'closing') {
       }
       const observer = new MutationObserver(() => {
         if (element.getAttribute('data-figure-motion') !== expected) return;
+        observed = expected;
         observer.disconnect();
         sample();
       });
       observer.observe(element, { attributes: true, attributeFilter: ['data-figure-motion'] });
-    }),
-  }), phase);
+    });
+    return { phase: () => observed, done };
+  }, phase);
 }
 
 async function timedMouseSwipe(page: Page, modal: Locator, x: number, y: number, destinationY: number, intervalMs: number) {
@@ -107,7 +110,7 @@ test('figure 2-1 springs between its real placements and remains reversible and 
   const centre = { x: origin.x + origin.width / 2, y: origin.y + origin.height / 2 };
   expect(await trigger.evaluate((link, { x, y }) => link.contains(document.elementFromPoint(x, y)), centre)).toBe(true);
   await page.mouse.click(centre.x, centre.y);
-  await expect(modal).toHaveAttribute('data-figure-motion', 'opening');
+  await expect.poll(() => sampler.evaluate(trace => trace.phase())).toBe('opening');
   const opening = await sampler.evaluate(({ done }) => done);
   await sampler.dispose();
   const destination = (await image.boundingBox())!;
@@ -174,14 +177,16 @@ test('figure 2-1 springs between its real placements and remains reversible and 
   expect(await page.evaluate(() => document.getSelection()?.isCollapsed)).toBe(true);
 
   // The same 105 px pull rebounds at low velocity and dismisses at high velocity.
+  const rebound = await observeFlight(modal, 'opening');
   await timedMouseSwipe(page, modal, x, y, destination.y, 250);
-  await expect(modal).toHaveAttribute('data-figure-motion', 'opening');
+  await expect.poll(() => rebound.evaluate(trace => trace.phase())).toBe('opening');
+  await rebound.dispose();
   await expect(modal).not.toHaveAttribute('data-figure-motion', /./);
   await expect(modal).toBeVisible();
 
   const returnSampler = await observeFlight(modal, 'closing');
   await timedMouseSwipe(page, modal, x, y, destination.y, 12);
-  await expect(modal).toHaveAttribute('data-figure-motion', 'closing');
+  await expect.poll(() => returnSampler.evaluate(trace => trace.phase())).toBe('closing');
   const closing = await returnSampler.evaluate(({ done }) => done);
   await returnSampler.dispose();
   expect(closing.length).toBeGreaterThan(3);

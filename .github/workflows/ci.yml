@@ -27,11 +27,15 @@ jobs:
     name: Quality
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    outputs:
+      docs_only: ${{ steps.scope.outputs.docs_only }}
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # A PR merge needs its first parent for the shared browser scope.
+          fetch-depth: ${{ github.event_name == 'pull_request' && 2 || 1 }}
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -41,10 +45,23 @@ jobs:
         run: |
           node --version
           npm --version
+      - name: Check whether only documentation changed
+        id: scope
+        if: ${{ github.event_name == 'pull_request' }}
+        run: node scripts/ci-browser-scope.mjs | tee -a "$GITHUB_OUTPUT"
       - name: Install locked dependencies
+        id: packages
         run: npm ci --no-fund
       - name: Run project checks
+        id: checks
         run: npm run check
+      - name: Summarize failed checks
+        if: ${{ failure() }}
+        run: |
+          cat >> "$GITHUB_STEP_SUMMARY" <<'REPORT'
+          ### Quality · ${{ github.sha }} · attempt ${{ github.run_attempt }}
+          Scope **${{ steps.scope.outcome }}** · npm ci **${{ steps.packages.outcome }}** · project checks **${{ steps.checks.outcome }}**
+          REPORT
 
   static-export:
     name: Static export (${{ matrix.deployment }})
@@ -64,13 +81,13 @@ jobs:
     # The same value applies to BOTH the build and its export verification.
     env:
       NEXT_PUBLIC_BASE_PATH: ${{ matrix.base_path }}
+      # An absent or unknown scope must run the tests, as must every main and manual run.
+      DOCS_ONLY: ${{ github.event_name == 'pull_request' && needs.quality.outputs.docs_only == 'true' }}
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          # A pull request is checked out as a merge; its first parent is the base.
-          fetch-depth: 2
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -81,27 +98,39 @@ jobs:
           node --version
           npm --version
       - name: Install locked dependencies
+        id: packages
         run: npm ci --no-fund
       - name: Build static site
+        id: build
         run: npm run ${{ matrix.build_script }}
       - name: Verify exported pages and assets
+        id: verify
         run: npm run verify:export
-      # Only a pull request that changes nothing but documentation skips the browser
-      # tests. Pushes to main and manual runs never set this output, so they always test.
-      - name: Check whether only documentation changed
-        id: scope
-        if: ${{ github.event_name == 'pull_request' }}
-        run: node scripts/ci-browser-scope.mjs | tee -a "$GITHUB_OUTPUT"
+      - name: Ensure Chromium system dependencies
+        id: system
+        if: ${{ env.DOCS_ONLY != 'true' }}
+        run: |
+          # Avoid refreshing unrelated apt sources on an already provisioned runner.
+          pw=./node_modules/.bin/playwright
+          if result=$("$pw" install-deps --dry-run chromium 2>&1) && [[ "$result" == "All system dependencies are installed." ]]; then
+            echo "$result"
+          else
+            "$pw" install-deps chromium
+          fi
       - name: Install Chromium for static reading checks
-        if: ${{ steps.scope.outputs.docs_only != 'true' }}
-        run: npx --no-install playwright install --with-deps chromium
+        id: browser
+        if: ${{ env.DOCS_ONLY != 'true' }}
+        run: ./node_modules/.bin/playwright install chromium
       - name: Test core reading journeys
-        if: ${{ steps.scope.outputs.docs_only != 'true' && github.event_name != 'workflow_dispatch' && matrix.deployment == 'root' }}
+        id: smoke
+        if: ${{ env.DOCS_ONLY != 'true' && github.event_name != 'workflow_dispatch' && matrix.deployment == 'root' }}
         run: npm run test:e2e:smoke
       - name: Run the full reading regression suite
-        if: ${{ steps.scope.outputs.docs_only != 'true' && (github.event_name == 'workflow_dispatch' || matrix.deployment == 'pages') }}
+        id: regression
+        if: ${{ env.DOCS_ONLY != 'true' && (github.event_name == 'workflow_dispatch' || matrix.deployment == 'pages') }}
         run: npm run test:e2e -- --workers=${{ matrix.deployment == 'pages' && 2 || 1 }}
       - name: Retain failed public browser-check evidence
+        id: evidence
         if: ${{ failure() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -113,3 +142,13 @@ jobs:
           include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 7
+      - name: Summarize failed export
+        if: ${{ failure() }}
+        run: |
+          cat >> "$GITHUB_STEP_SUMMARY" <<'REPORT'
+          ### ${{ matrix.deployment }} · ${{ github.sha }} · attempt ${{ github.run_attempt }}
+          - npm ci **${{ steps.packages.outcome }}** · build **${{ steps.build.outcome }}** · verify **${{ steps.verify.outcome }}**
+          - System dependencies **${{ steps.system.outcome }}** · Chromium **${{ steps.browser.outcome }}**
+          - Smoke **${{ steps.smoke.outcome }}** · regression **${{ steps.regression.outcome }}**
+          - Evidence step **${{ steps.evidence.outcome }}** · if captured, see `browser-failure-${{ matrix.deployment }}-${{ github.run_attempt }}` in Artifacts.
+          REPORT
